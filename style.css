@@ -1,0 +1,519 @@
+/* FENUA SELECT • PREMIUM 2026 • STYLE UNIQUEMENT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap');
+
+:root{--bg:#05070b;--card:#0c121c;--text:#f7f9fc;--muted:#9aa7b8;--cyan:#39e7ff;--pink:#ff3cac;--gold:#ffd166;--violet:#7c4dff;--green:#39ff88}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 15%,rgba(57,231,255,.30),transparent 24%),
+    radial-gradient(circle at 92% 20%,rgba(255,60,172,.26),transparent 26%),
+    radial-gradient(circle at 12% 78%,rgba(124,77,255,.24),transparent 26%),
+    radial-gradient(circle at 88% 78%,rgba(57,255,136,.20),transparent 24%),
+    linear-gradient(180deg,#02040a 0%,#070b14 50%,#02040a 100%);
+  background-attachment:fixed;
+  font-family:Inter,Arial,sans-serif;
+  position:relative;
+  isolation:isolate;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.42;
+  background:
+    linear-gradient(135deg,transparent 0 18%,rgba(57,231,255,.16) 18.2%,transparent 18.5% 42%,rgba(255,60,172,.13) 42.2%,transparent 42.5% 68%,rgba(124,77,255,.14) 68.2%,transparent 68.5%),
+    linear-gradient(45deg,transparent 0 27%,rgba(57,255,136,.11) 27.2%,transparent 27.5% 55%,rgba(57,231,255,.10) 55.2%,transparent 55.5% 82%,rgba(255,60,172,.10) 82.2%,transparent 82.5%);
+  background-size:720px 720px,900px 900px;
+  background-position:0 0,180px 120px;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.12;
+  background-image:
+    linear-gradient(rgba(57,231,255,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,60,172,.18) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);
+}
+
+.banner{background:#05070b!important;padding:0!important;overflow:hidden}
+.banner img{width:100%;display:block;object-fit:cover}
+
+.header{position:sticky!important;top:0;z-index:1000;min-height:72px;padding:10px 4%;background:rgba(5,7,11,.86)!important;border-bottom:1px solid rgba(57,231,255,.14);box-shadow:0 8px 35px rgba(0,0,0,.35);backdrop-filter:blur(18px)}
+.header nav a{color:#dce6f3!important;font-weight:700!important;transition:.25s}
+.header nav a:hover{color:#fff!important;text-shadow:0 0 12px rgba(57,231,255,.8)}
+.brand{display:flex;align-items:center}.brand img{max-height:48px;width:auto}
+
+.cart-btn{border:1px solid rgba(57,231,255,.7)!important;border-radius:12px!important;background:linear-gradient(135deg,#0f1926,#080c14)!important;color:#fff!important;font-weight:800!important;box-shadow:0 0 14px rgba(57,231,255,.14);transition:.25s}
+.cart-btn:hover{transform:translateY(-2px);border-color:var(--pink)!important;box-shadow:0 0 18px rgba(255,60,172,.3)}
+
+.hero{position:relative;overflow:hidden;min-height:430px;display:flex;align-items:center;justify-content:center;padding:80px 20px!important;background:radial-gradient(circle at center,rgba(57,231,255,.08),transparent 32%),linear-gradient(180deg,rgba(3,6,11,.3),rgba(3,6,11,.92))}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:950px}
+.hero .eyebrow,.eyebrow{color:var(--cyan)!important;font-size:12px!important;font-weight:800!important;letter-spacing:3px!important}
+.hero h1{margin:12px auto 0!important;font-family:Montserrat,Inter,Arial,sans-serif!important;font-size:clamp(46px,8vw,92px)!important;font-weight:800!important;letter-spacing:3px!important;line-height:.95!important;text-transform:uppercase;background:linear-gradient(90deg,#ff3cac,#ff8a00 25%,#ffe066 42%,#39e7ff 65%,#7c4dff 84%,#ff3cac);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(57,231,255,.18))}
+.hero h1::after{content:"COMMANDE UNIQUEMENT";display:table;margin:18px auto 0;padding:8px 18px;border:1px solid rgba(57,231,255,.72);border-radius:8px;background:rgba(5,9,16,.8);color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:Inter,Arial,sans-serif!important;font-size:11px!important;font-weight:800!important;letter-spacing:3px!important;box-shadow:0 0 16px rgba(57,231,255,.16)}
+.hero .tagline{display:table;margin:20px auto 14px!important;padding:8px 20px;border:1px solid rgba(255,60,172,.6);border-radius:8px;background:rgba(8,11,18,.76);color:#fff!important;font-weight:800!important;letter-spacing:2px!important;box-shadow:0 0 16px rgba(255,60,172,.12)}
+.hero .intro{color:#aeb9c8!important}
+
+.cta,.product-bottom button,.product button:not(.qty-btn){border:1px solid rgba(57,231,255,.72)!important;border-radius:10px!important;background:linear-gradient(135deg,#101b2a,#080d16)!important;color:#fff!important;font-weight:800!important;box-shadow:0 0 12px rgba(57,231,255,.12);transition:.25s}
+.cta:hover,.product-bottom button:hover,.product button:not(.qty-btn):hover{transform:translateY(-2px);border-color:var(--pink)!important;box-shadow:0 0 18px rgba(255,60,172,.28)}
+
+.section{max-width:1500px;margin:0 auto;padding:55px 4%!important}
+.section-head{margin-bottom:22px!important}
+.section-head h2,.promo h2{color:#fff!important;font-family:Montserrat,Inter,Arial,sans-serif!important;font-weight:800!important}
+.categories{display:flex;flex-wrap:wrap;gap:9px!important;margin-bottom:24px!important}
+.categories button{border:1px solid rgba(57,231,255,.35)!important;border-radius:9px!important;background:linear-gradient(135deg,#0e1724,#080d15)!important;color:#dfe9f5!important;font-weight:700!important;box-shadow:0 0 9px rgba(57,231,255,.06);transition:.22s}
+.categories button:hover{color:#fff!important;border-color:var(--cyan)!important;transform:translateY(-1px);box-shadow:0 0 15px rgba(57,231,255,.18)}
+.categories button.active{color:#fff!important;border-color:var(--pink)!important;background:linear-gradient(135deg,#241326,#101827)!important;box-shadow:0 0 14px rgba(255,60,172,.24)}
+
+#search{min-height:44px;border:1px solid rgba(57,231,255,.28)!important;border-radius:11px!important;background:rgba(9,14,23,.9)!important;color:#fff!important;outline:none}
+#search:focus{border-color:var(--cyan)!important;box-shadow:0 0 15px rgba(57,231,255,.15)}
+
+.grid{gap:16px!important}
+.product{position:relative;overflow:hidden;border:1px solid rgba(57,231,255,.15)!important;border-radius:15px!important;background:linear-gradient(180deg,rgba(16,24,37,.96),rgba(8,12,19,.98))!important;box-shadow:0 18px 50px rgba(0,0,0,.42);transition:.28s}
+.product:hover{transform:translateY(-5px);border-color:rgba(57,231,255,.45)!important;box-shadow:0 20px 55px rgba(0,0,0,.55),0 0 20px rgba(57,231,255,.1)}
+.product-img{min-height:190px;background:radial-gradient(circle,rgba(255,255,255,.045),transparent 65%),#080d15!important;border-bottom:1px solid rgba(57,231,255,.1)}
+.product-body{padding:14px!important}
+.product-body h3{color:#fff!important;font-weight:800!important;line-height:1.25!important}
+.product-body p{color:#9eabba!important;line-height:1.45!important}
+.product-body .pill{border:1px solid rgba(57,231,255,.28);border-radius:999px;background:rgba(57,231,255,.06);color:#bfefff!important;font-size:10px;font-weight:800}
+.product-bottom strong,.product-price{color:#fff!important;font-weight:800!important}
+.beauty-options select,.storage-select,.size-select,.color-select,.flavor-select,.finish-select,.order-form input,.order-form textarea,.order-form select{border:1px solid rgba(57,231,255,.22)!important;border-radius:8px!important;background:#080d15!important;color:#fff!important}
+
+.quantity-control{margin-top:12px!important}.quantity-label{color:#aab7c8}
+.qty-btn{width:38px!important;height:38px!important;border:1px solid rgba(57,231,255,.55)!important;background:linear-gradient(135deg,#102333,#11182b)!important;color:#fff!important;box-shadow:0 0 10px rgba(57,231,255,.12)!important}
+.qty-btn:hover{border-color:var(--pink)!important;box-shadow:0 0 15px rgba(255,60,172,.22)!important}
+
+.preorder-btn{border-color:rgba(255,209,102,.8)!important;background:linear-gradient(135deg,#3a1616,#171017)!important;box-shadow:0 0 14px rgba(255,209,102,.12)!important}
+.preorder-btn:hover{border-color:#ffd166!important;box-shadow:0 0 20px rgba(255,209,102,.2)!important}
+
+.pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:30px auto 8px}
+.page-btn{min-width:40px;height:40px;padding:0 11px;border:1px solid rgba(57,231,255,.4)!important;border-radius:9px!important;background:linear-gradient(135deg,#101a28,#080d15)!important;color:#fff!important;font-weight:800!important;cursor:pointer;box-shadow:0 0 9px rgba(57,231,255,.08);transition:.22s}
+.page-btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan)!important;box-shadow:0 0 16px rgba(57,231,255,.2)}
+.page-btn.active{border-color:var(--pink)!important;background:linear-gradient(135deg,#3b1735,#162334)!important;box-shadow:0 0 15px rgba(255,60,172,.25)}
+.page-btn:disabled{opacity:.35;cursor:not-allowed}
+
+.photo-notice{margin-top:22px!important;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.025);color:#8997a8!important}
+.promo{border-top:1px solid rgba(57,231,255,.1);border-bottom:1px solid rgba(255,60,172,.08);background:radial-gradient(circle at 20% 50%,rgba(57,231,255,.06),transparent 35%),radial-gradient(circle at 80% 50%,rgba(255,60,172,.05),transparent 35%),#080c13!important}
+.order-card,.order-form,.modal-card{border:1px solid rgba(57,231,255,.15)!important;border-radius:15px!important;background:linear-gradient(180deg,#0d1520,#080c13)!important;box-shadow:0 18px 50px rgba(0,0,0,.42)}
+.order-form input:focus,.order-form textarea:focus,.order-form select:focus{border-color:var(--cyan)!important;outline:none;box-shadow:0 0 14px rgba(57,231,255,.12)}
+.preorder-info{border:1px solid rgba(255,209,102,.35)!important;border-radius:12px!important;background:linear-gradient(135deg,rgba(52,28,10,.4),rgba(15,13,12,.85))!important}
+.preorder-title{color:#ffd166!important;font-weight:900!important}.preorder-warning{color:#ffc9c9!important}
+.modal{background:rgba(0,0,0,.78)!important;backdrop-filter:blur(8px)}
+footer{margin-top:40px;border-top:1px solid rgba(57,231,255,.12);background:#04060a!important;color:#8f9cad!important}
+footer p:first-of-type{color:#dce6f3!important;font-weight:700}
+
+@media(max-width:900px){.header{min-height:64px;padding:9px 3%}.hero{min-height:390px;padding:65px 16px!important}.section{padding:42px 3%!important}.grid{gap:12px!important}}
+@media(max-width:600px){.header{position:relative!important}.hero h1{font-size:44px!important;letter-spacing:1.5px!important}.hero h1::after{font-size:9px!important;letter-spacing:2px!important;padding:7px 12px}.hero .tagline{font-size:11px!important;letter-spacing:1.2px!important;padding:7px 12px}.categories{gap:7px!important}.categories button{font-size:12px!important}.product{border-radius:12px!important}.product-img{min-height:145px}.product-body{padding:10px!important}.product-body h3{font-size:13px!important}.product-body p{font-size:11px!important}.page-btn{min-width:35px;height:35px;font-size:12px}}
+
+
+/* =========================================================
+   FENUA SELECT • FICHES PRODUITS COMPACTES
+   S'applique à TOUTES les catégories
+   ========================================================= */
+
+/* Grille plus serrée */
+.grid{
+  gap:12px !important;
+}
+
+/* Cartes plus compactes */
+.product{
+  border-radius:12px !important;
+}
+
+/* Image moins haute */
+.product-img{
+  min-height:145px !important;
+  height:145px !important;
+}
+
+/* Corps de fiche réduit */
+.product-body{
+  padding:9px !important;
+}
+
+/* Catégorie */
+.product-body .pill{
+  padding:3px 7px !important;
+  margin-bottom:5px !important;
+  font-size:9px !important;
+}
+
+/* Nom produit */
+.product-body h3{
+  margin:5px 0 !important;
+  font-size:13px !important;
+  line-height:1.18 !important;
+}
+
+/* Description */
+.product-body p{
+  margin:5px 0 !important;
+  font-size:10.5px !important;
+  line-height:1.3 !important;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* Options */
+.beauty-options{
+  margin:5px 0 !important;
+}
+
+.beauty-options label{
+  font-size:10px !important;
+}
+
+.beauty-options select,
+.storage-select,
+.size-select,
+.color-select,
+.flavor-select,
+.finish-select{
+  min-height:30px !important;
+  height:30px !important;
+  padding:3px 7px !important;
+  font-size:10px !important;
+}
+
+/* Ligne prix + bouton */
+.product-bottom{
+  gap:7px !important;
+  margin-top:7px !important;
+}
+
+.product-bottom strong,
+.product-price{
+  font-size:15px !important;
+}
+
+.product-bottom button,
+.product button:not(.qty-btn){
+  min-height:31px !important;
+  padding:6px 9px !important;
+  font-size:10px !important;
+  border-radius:8px !important;
+}
+
+/* Quantité */
+.quantity-control{
+  margin-top:7px !important;
+  gap:4px !important;
+}
+
+.quantity-label{
+  font-size:10px !important;
+}
+
+.quantity-buttons{
+  gap:5px !important;
+}
+
+.qty-btn{
+  width:30px !important;
+  height:30px !important;
+  font-size:18px !important;
+}
+
+.qty-value{
+  min-width:20px !important;
+  font-size:14px !important;
+}
+
+/* Réduit aussi l'espace sous la fiche */
+.photo-notice{
+  margin-top:16px !important;
+}
+
+/* Desktop : 6 colonnes conservées, fiches plus petites */
+@media(min-width:1100px){
+  .grid{
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:12px !important;
+  }
+
+  .product-img{
+    min-height:135px !important;
+    height:135px !important;
+  }
+}
+
+/* Tablette */
+@media(min-width:601px) and (max-width:1099px){
+  .product-img{
+    min-height:150px !important;
+    height:150px !important;
+  }
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .grid{
+    gap:9px !important;
+  }
+
+  .product{
+    border-radius:10px !important;
+  }
+
+  .product-img{
+    min-height:125px !important;
+    height:125px !important;
+  }
+
+  .product-body{
+    padding:8px !important;
+  }
+
+  .product-body h3{
+    font-size:12px !important;
+  }
+
+  .product-body p{
+    font-size:10px !important;
+    -webkit-line-clamp:2;
+  }
+
+  .product-bottom strong,
+  .product-price{
+    font-size:13px !important;
+  }
+
+  .product-bottom button,
+  .product button:not(.qty-btn){
+    font-size:9px !important;
+    padding:5px 7px !important;
+  }
+
+  .qty-btn{
+    width:28px !important;
+    height:28px !important;
+    font-size:17px !important;
+  }
+}
+
+
+/* ===== PAGINATION EN HAUT + EN BAS DES PRODUITS ===== */
+.pagination-top{
+  margin:0 auto 14px !important;
+}
+
+.pagination-bottom{
+  margin:16px auto 8px !important;
+}
+
+@media(max-width:600px){
+  .pagination-top{
+    margin-bottom:10px !important;
+  }
+  .pagination-bottom{
+    margin-top:12px !important;
+  }
+}
+
+
+/* Fonds Fenua Select : PC + mobile */
+body{
+  background-image:url('images/fond-pc.png');
+  background-size:cover;
+  background-position:center top;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+@media (max-width:768px){
+  body{
+    background-image:url('images/fond-mobile.png');
+    background-size:cover;
+    background-position:center top;
+    background-attachment:scroll;
+  }
+}
+
+/* =========================================================
+   DESCRIPTION PRODUIT : BARRE VERTICALE NEON TOUJOURS VISIBLE
+   ========================================================= */
+.product-body > p{
+  max-height:105px !important;
+  overflow-y:scroll !important;
+  overflow-x:hidden !important;
+  display:block !important;
+  -webkit-line-clamp:unset !important;
+  -webkit-box-orient:initial !important;
+  box-sizing:border-box !important;
+  padding:7px 9px !important;
+  margin:6px 0 !important;
+  border:1px solid rgba(57,231,255,.30) !important;
+  border-radius:9px !important;
+  background:rgba(3,8,15,.58) !important;
+  scrollbar-width:thin !important;
+  scrollbar-color:#39e7ff rgba(8,14,24,.95) !important;
+  scrollbar-gutter:stable !important;
+}
+
+/* Chrome / Edge / Safari */
+.product-body > p::-webkit-scrollbar{
+  width:7px !important;
+  display:block !important;
+}
+
+.product-body > p::-webkit-scrollbar-track{
+  background:rgba(8,14,24,.98) !important;
+  border-radius:10px;
+  box-shadow:inset 0 0 4px rgba(57,231,255,.18);
+}
+
+.product-body > p::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#39e7ff 0%,#ff3cac 55%,#ffd166 100%) !important;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 0 7px rgba(57,231,255,.95),0 0 12px rgba(255,60,172,.65);
+}
+
+.product-body > p::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,#ffd166 0%,#ff3cac 50%,#39e7ff 100%) !important;
+}
+
+/* Firefox */
+@supports (scrollbar-color:#39e7ff #080e18){
+  .product-body > p{
+    scrollbar-color:#39e7ff #080e18 !important;
+    scrollbar-width:thin !important;
+  }
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .product-body > p{
+    max-height:95px !important;
+    padding:6px 8px !important;
+    font-size:10.5px !important;
+    line-height:1.35 !important;
+  }
+
+  .product-body > p::-webkit-scrollbar{
+    width:6px !important;
+  }
+}
+/* =========================================================
+   DESCRIPTION PRODUIT - CADRE ADAPTATIF + SCROLL NEON
+   ========================================================= */
+
+.product-body > p {
+  display: block !important;
+
+  /* Le cadre s'adapte au texte */
+  height: auto !important;
+
+  /* Limite pour les très longues descriptions */
+  max-height: 110px !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  /* Désactive l'ancien système de texte coupé */
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+
+  box-sizing: border-box !important;
+
+  padding: 7px 9px !important;
+  margin: 7px 0 !important;
+
+  background: rgba(3, 8, 15, 0.70) !important;
+
+  border: 1px solid rgba(57, 231, 255, 0.35) !important;
+  border-radius: 9px !important;
+
+  line-height: 1.45 !important;
+
+  scrollbar-width: thin !important;
+  scrollbar-color: #39e7ff rgba(8, 14, 24, 0.95) !important;
+}
+
+/* Barre Chrome / Edge */
+.product-body > p::-webkit-scrollbar {
+  width: 7px !important;
+}
+
+.product-body > p::-webkit-scrollbar-track {
+  background: rgba(8, 14, 24, 0.98) !important;
+  border-radius: 10px;
+}
+
+.product-body > p::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #39e7ff 0%,
+    #ff3cac 55%,
+    #ffd166 100%
+  ) !important;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 6px rgba(57, 231, 255, 0.95),
+    0 0 10px rgba(255, 60, 172, 0.65);
+}
+
+.product-body > p::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #ffd166 0%,
+    #ff3cac 50%,
+    #39e7ff 100%
+  ) !important;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  .product-body > p {
+    max-height: 95px !important;
+
+    padding: 6px 8px !important;
+
+    font-size: 10.5px !important;
+
+    line-height: 1.4 !important;
+  }
+
+  .product-body > p::-webkit-scrollbar {
+    width: 6px !important;
+  }
+}
+/* =========================================================
+   IMAGES PRODUITS : REMPLISSENT LE CADRE
+   ========================================================= */
+
+.product-img {
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.product-img img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
