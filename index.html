@@ -3538,6 +3538,50 @@ input,select,textarea{accent-color:#22e6ed !important}
   border:0 !important;
 }
 
+
+
+/* FENUA SELECT — boutons de catégories carrés (format 1:1) */
+.categories.main-categories{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:14px !important;
+  width:100% !important;
+  max-width:1160px !important;
+  margin:22px auto 24px !important;
+  align-items:stretch !important;
+}
+.categories.main-categories > button{
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:1 / 1 !important;
+  padding:10px !important;
+  border-radius:16px !important;
+  background-size:cover !important;
+  background-position:center center !important;
+}
+/* Le premier visuel contient déjà le nom et le logo de la catégorie. */
+.categories.main-categories > button:first-child,
+.categories.main-categories > button:first-child:hover,
+.categories.main-categories > button:first-child.active{
+  background-color:#090018 !important;
+  background-image:url("images/categorie-lunettes.webp") !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+}
+.categories.main-categories > button:first-child::before,
+.categories.main-categories > button:first-child .category-icon,
+.categories.main-categories > button:first-child .category-label{
+  display:none !important;
+}
+@media(max-width:900px){
+  .categories.main-categories{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important}
+}
+@media(max-width:560px){
+  .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  .categories.main-categories > button{border-radius:13px !important;padding:7px !important}
+}
 </style>
 </body>
 </html>
