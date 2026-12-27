@@ -1414,7 +1414,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 
   <div class="categories main-categories" aria-label="Catégories principales">
-    <button type="button" onclick="setCategory('Lunettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 18h5l3 14h9l4-10h3l4 10h9l3-14h4M9 18l2-5h26l2 5M21 22h6"/></svg></span><span class="category-label">Lunettes</span></button>
+    <button type="button" aria-label="Lunettes" onclick="setCategory('Lunettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 18h5l3 14h9l4-10h3l4 10h9l3-14h4M9 18l2-5h26l2 5M21 22h6"/></svg></span><span class="category-label">Lunettes</span></button>
     <button type="button" onclick="setCategory('Casquettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 28c1-11 8-18 17-18 8 0 13 6 14 15l5 4c-7 4-16 6-26 4-5-1-9-2-12-5zM8 28c8 2 18 1 27-3M24 11v8"/></svg></span><span class="category-label">Casquettes</span></button>
     <button type="button" onclick="setCategory('Bijoux',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 7h20l10 12-20 23L4 19 14 7zM4 19h40M14 7l10 35L34 7M14 7l-3 12M34 7l3 12"/></svg></span><span class="category-label">Bijoux</span></button>
     <button type="button" onclick="setCategory('Vêtements & Accessoires',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements &amp; accessoires</span></button>
@@ -3490,6 +3490,31 @@ input,select,textarea{accent-color:#22e6ed !important}
   .categories.main-categories > button{height:112px !important;min-height:112px !important;padding:9px 6px !important;border-radius:13px !important}
   .categories.main-categories .category-icon{width:40px !important;height:40px !important;flex-basis:40px !important}
   .categories.main-categories .category-label{font-size:12px !important}
+}
+
+
+/* Image personnalisée du bouton principal Lunettes — dimensions inchangées. */
+.categories.main-categories > button:first-child,
+.categories.main-categories > button:first-child:hover,
+.categories.main-categories > button:first-child.active{
+  background-image:url("images/categorie-lunettes.webp") !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
+.categories.main-categories > button:first-child .category-icon{
+  display:none !important;
+}
+.categories.main-categories > button:first-child .category-label{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  white-space:nowrap !important;
+  border:0 !important;
 }
 
 </style>
