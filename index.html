@@ -1381,7 +1381,6 @@ document.addEventListener("DOMContentLoaded", function () {
   </a>
 </section>
 <header class="header">
-  <a class="brand" href="#"><img src="images/logo-fenua-select.webp" alt="Fenua Select"></a>
   <nav>
     <a href="#boutique">Boutique</a>
     <a href="#commande">Commander</a>
@@ -1615,7 +1614,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </section>
 
 <footer>
-  <img src="images/logo-fenua-select.webp" alt="Fenua Select">
   <p>FENUA SELECT • LA QUALITÉ • LE CHOIX • LE PRIX</p>
   <p>📧 <a href="mailto:fenuaselect@gmail.com" style="color:inherit;text-decoration:underline;text-decoration-color:#35d9ff;text-underline-offset:3px">fenuaselect@gmail.com</a> • Facebook : Fenua Select</p>
 
@@ -3457,6 +3455,25 @@ updateCart();
   outline-offset:3px !important;
 }
 
+/* Catégorie Lunettes : image fournie, dimensions identiques aux autres boutons. */
+.categories.main-categories > button:first-child{
+  background-image:url("images/categorie-lunettes.webp") !important;
+  background-position:center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+}
+.categories.main-categories > button:first-child:hover,
+.categories.main-categories > button:first-child.active{
+  background-image:url("images/categorie-lunettes.webp") !important;
+  background-position:center !important;
+  background-size:cover !important;
+}
+.categories.main-categories > button:first-child::before,
+.categories.main-categories > button:first-child .category-icon,
+.categories.main-categories > button:first-child .category-label{
+  display:none !important;
+}
+
 /* Sous-catégories : même identité, sans modifier leurs actions. */
 .jewelry-audience-filters.categories,
 .categories:not(.main-categories){
@@ -3525,3 +3542,4 @@ input,select,textarea{accent-color:#22e6ed !important}
 
 
 
+v
