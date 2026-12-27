@@ -738,3 +738,168 @@ input,select,textarea{accent-color:#22e6ed}
   .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .categories.main-categories>button{aspect-ratio:1 / 1!important;min-height:0!important;border-radius:18px!important;padding:12px 8px!important}
 }
+/* =========================================================
+   FENUA SELECT 2 — COUCHE FINALE DE COHÉRENCE VISUELLE
+   Palette noir / bleu profond / turquoise uniquement.
+   Les fonds PC et mobile existants restent inchangés.
+   ========================================================= */
+:root{
+  --bg:#02070c !important;
+  --card:#071522 !important;
+  --text:#f7fcff !important;
+  --muted:#b6c7d2 !important;
+  --cyan:#22e6ed !important;
+  --pink:#22e6ed !important;
+  --violet:#063b50 !important;
+  --green:#22e6ed !important;
+  --fenua-cyan:#22e6ed !important;
+  --fenua-deep:#03111d !important;
+}
+
+/* Neutralise les accents rose/violet de l'ancienne feuille. */
+.cart-btn:hover,
+.cta:hover,
+.product-bottom button:hover,
+.product button:not(.qty-btn):hover,
+.qty-btn:hover,
+.page-btn.active,
+.categories button:hover,
+.categories button.active,
+.jewelry-audience-filters button:hover,
+.jewelry-audience-filters button.active{
+  border-color:#22e6ed !important;
+  box-shadow:0 0 15px rgba(34,230,237,.30) !important;
+}
+.hero h1{
+  background:linear-gradient(90deg,#fff 0%,#22e6ed 50%,#fff 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+}
+
+/* Cinq tuiles de même gabarit sur ordinateur. */
+.categories.main-categories{
+  display:grid !important;
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:12px !important;
+  width:100% !important;
+  max-width:1160px !important;
+  margin:22px auto 24px !important;
+  align-items:stretch !important;
+}
+.categories.main-categories > button{
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:112px !important;
+  min-height:112px !important;
+  padding:10px 8px !important;
+  border:1.5px solid #22e6ed !important;
+  border-radius:14px !important;
+  background-image:linear-gradient(180deg,rgba(0,8,16,.30),rgba(0,8,16,.66)),url("images/fond-boutons-tropicaux.webp") !important;
+  background-position:center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  color:#fff !important;
+  text-align:center !important;
+  box-shadow:0 0 9px rgba(34,230,237,.26),inset 0 0 16px rgba(0,0,0,.22) !important;
+  text-shadow:0 2px 6px #000 !important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease !important;
+}
+.categories.main-categories > button::before{
+  content:"" !important;
+  position:absolute !important;
+  z-index:-1 !important;
+  inset:0 !important;
+  background:linear-gradient(135deg,rgba(34,230,237,.10),transparent 58%) !important;
+  pointer-events:none !important;
+}
+.categories.main-categories > button:hover,
+.categories.main-categories > button.active{
+  transform:translateY(-2px) !important;
+  border-color:#8affff !important;
+  background-image:linear-gradient(180deg,rgba(0,8,16,.20),rgba(0,8,16,.56)),url("images/fond-boutons-tropicaux.webp") !important;
+  box-shadow:0 0 12px rgba(34,230,237,.56),0 0 20px rgba(34,230,237,.22),inset 0 0 16px rgba(0,0,0,.18) !important;
+}
+.categories.main-categories .category-icon{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:42px !important;
+  height:42px !important;
+  flex:0 0 42px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#fff !important;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.9)) !important;
+}
+.categories.main-categories .category-icon svg{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  fill:none !important;
+  stroke:#fff !important;
+  stroke-width:2.2 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+.categories.main-categories .category-label{
+  display:block !important;
+  max-width:100% !important;
+  color:#fff !important;
+  font-size:clamp(11px,1vw,14px) !important;
+  font-weight:900 !important;
+  font-style:italic !important;
+  line-height:1.15 !important;
+  letter-spacing:0 !important;
+  text-align:center !important;
+  text-transform:none !important;
+  text-shadow:0 2px 5px #000,0 0 7px #000 !important;
+}
+.categories.main-categories > button:focus-visible{
+  outline:2px solid #fff !important;
+  outline-offset:3px !important;
+}
+
+/* Sous-catégories : même identité, sans modifier leurs actions. */
+.jewelry-audience-filters.categories,
+.categories:not(.main-categories){
+  gap:9px !important;
+}
+.jewelry-audience-filters.categories button,
+.categories:not(.main-categories) button{
+  border:1px solid rgba(34,230,237,.75) !important;
+  border-radius:10px !important;
+  background:linear-gradient(145deg,rgba(5,35,49,.96),rgba(2,13,23,.98)) !important;
+  color:#fff !important;
+  box-shadow:0 0 9px rgba(34,230,237,.12) !important;
+}
+.jewelry-audience-filters.categories button.active,
+.categories:not(.main-categories) button.active{
+  border-color:#8affff !important;
+  background:linear-gradient(145deg,#07506a,#062334) !important;
+  box-shadow:0 0 13px rgba(34,230,237,.30) !important;
+}
+
+/* Formulaires et paiement : accents turquoise, fonctions inchangées. */
+input,select,textarea{accent-color:#22e6ed !important}
+#commande .payment-option{border-color:rgba(34,230,237,.42) !important}
+#commande .payment-option:has(input:checked){border-color:#22e6ed !important;box-shadow:0 0 12px rgba(34,230,237,.2) !important}
+
+@media(max-width:900px){
+  .categories.main-categories{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}
+}
+@media(max-width:560px){
+  .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important;margin:18px auto 22px !important}
+  .categories.main-categories > button{height:112px !important;min-height:112px !important;padding:9px 6px !important;border-radius:13px !important}
+  .categories.main-categories .category-icon{width:40px !important;height:40px !important;flex-basis:40px !important}
+  .categories.main-categories .category-label{font-size:12px !important}
+}
