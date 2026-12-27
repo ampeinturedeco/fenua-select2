@@ -3455,18 +3455,22 @@ updateCart();
   outline-offset:3px !important;
 }
 
-/* Catégorie Lunettes : image fournie, dimensions identiques aux autres boutons. */
+/* Catégorie Lunettes : image entière visible, sans recadrage ni déformation.
+   La taille du bouton reste identique aux quatre autres catégories. */
 .categories.main-categories > button:first-child{
+  background-color:#090018 !important;
   background-image:url("images/categorie-lunettes.webp") !important;
-  background-position:center !important;
-  background-size:cover !important;
+  background-position:center center !important;
+  background-size:contain !important;
   background-repeat:no-repeat !important;
 }
 .categories.main-categories > button:first-child:hover,
 .categories.main-categories > button:first-child.active{
+  background-color:#090018 !important;
   background-image:url("images/categorie-lunettes.webp") !important;
-  background-position:center !important;
-  background-size:cover !important;
+  background-position:center center !important;
+  background-size:contain !important;
+  background-repeat:no-repeat !important;
 }
 .categories.main-categories > button:first-child::before,
 .categories.main-categories > button:first-child .category-icon,
@@ -3542,4 +3546,3 @@ input,select,textarea{accent-color:#22e6ed !important}
 
 
 
-v
