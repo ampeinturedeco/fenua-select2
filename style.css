@@ -1,7 +1,7 @@
 /* FENUA SELECT • PREMIUM 2026 • STYLE UNIQUEMENT */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap');
 
-:root{--bg:#05070b;--card:#0c121c;--text:#f7f9fc;--muted:#9aa7b8;--cyan:#39e7ff;--pink:#ff3cac;--gold:#ffd166;--violet:#7c4dff;--green:#39ff88}
+:root{--bg:#05070b;--card:#0c121c;--text:#f7f9fc;--muted:#9aa7b8;--cyan:#39e7ff;--pink:#20eaff;--gold:#ffd166;--violet:#075b83;--green:#39ff88}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -9,7 +9,7 @@ body{
   color:var(--text);
   background:
     radial-gradient(circle at 8% 15%,rgba(57,231,255,.30),transparent 24%),
-    radial-gradient(circle at 92% 20%,rgba(255,60,172,.26),transparent 26%),
+    radial-gradient(circle at 92% 20%,rgba(32,234,255,.26),transparent 26%),
     radial-gradient(circle at 12% 78%,rgba(124,77,255,.24),transparent 26%),
     radial-gradient(circle at 88% 78%,rgba(57,255,136,.20),transparent 24%),
     linear-gradient(180deg,#02040a 0%,#070b14 50%,#02040a 100%);
@@ -27,8 +27,8 @@ body::before{
   pointer-events:none;
   opacity:.42;
   background:
-    linear-gradient(135deg,transparent 0 18%,rgba(57,231,255,.16) 18.2%,transparent 18.5% 42%,rgba(255,60,172,.13) 42.2%,transparent 42.5% 68%,rgba(124,77,255,.14) 68.2%,transparent 68.5%),
-    linear-gradient(45deg,transparent 0 27%,rgba(57,255,136,.11) 27.2%,transparent 27.5% 55%,rgba(57,231,255,.10) 55.2%,transparent 55.5% 82%,rgba(255,60,172,.10) 82.2%,transparent 82.5%);
+    linear-gradient(135deg,transparent 0 18%,rgba(57,231,255,.16) 18.2%,transparent 18.5% 42%,rgba(32,234,255,.13) 42.2%,transparent 42.5% 68%,rgba(124,77,255,.14) 68.2%,transparent 68.5%),
+    linear-gradient(45deg,transparent 0 27%,rgba(57,255,136,.11) 27.2%,transparent 27.5% 55%,rgba(57,231,255,.10) 55.2%,transparent 55.5% 82%,rgba(32,234,255,.10) 82.2%,transparent 82.5%);
   background-size:720px 720px,900px 900px;
   background-position:0 0,180px 120px;
 }
@@ -42,7 +42,7 @@ body::after{
   opacity:.12;
   background-image:
     linear-gradient(rgba(57,231,255,.22) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,60,172,.18) 1px,transparent 1px);
+    linear-gradient(90deg,rgba(32,234,255,.18) 1px,transparent 1px);
   background-size:80px 80px;
   mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);
 }
@@ -56,18 +56,18 @@ body::after{
 .brand{display:flex;align-items:center}.brand img{max-height:48px;width:auto}
 
 .cart-btn{border:1px solid rgba(57,231,255,.7)!important;border-radius:12px!important;background:linear-gradient(135deg,#0f1926,#080c14)!important;color:#fff!important;font-weight:800!important;box-shadow:0 0 14px rgba(57,231,255,.14);transition:.25s}
-.cart-btn:hover{transform:translateY(-2px);border-color:var(--pink)!important;box-shadow:0 0 18px rgba(255,60,172,.3)}
+.cart-btn:hover{transform:translateY(-2px);border-color:var(--pink)!important;box-shadow:0 0 18px rgba(32,234,255,.3)}
 
 .hero{position:relative;overflow:hidden;min-height:430px;display:flex;align-items:center;justify-content:center;padding:80px 20px!important;background:radial-gradient(circle at center,rgba(57,231,255,.08),transparent 32%),linear-gradient(180deg,rgba(3,6,11,.3),rgba(3,6,11,.92))}
 .hero-content{position:relative;z-index:2;text-align:center;max-width:950px}
 .hero .eyebrow,.eyebrow{color:var(--cyan)!important;font-size:12px!important;font-weight:800!important;letter-spacing:3px!important}
-.hero h1{margin:12px auto 0!important;font-family:Montserrat,Inter,Arial,sans-serif!important;font-size:clamp(46px,8vw,92px)!important;font-weight:800!important;letter-spacing:3px!important;line-height:.95!important;text-transform:uppercase;background:linear-gradient(90deg,#ff3cac,#ff8a00 25%,#ffe066 42%,#39e7ff 65%,#7c4dff 84%,#ff3cac);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(57,231,255,.18))}
+.hero h1{margin:12px auto 0!important;font-family:Montserrat,Inter,Arial,sans-serif!important;font-size:clamp(46px,8vw,92px)!important;font-weight:800!important;letter-spacing:3px!important;line-height:.95!important;text-transform:uppercase;background:linear-gradient(90deg,#20eaff,#ff8a00 25%,#ffe066 42%,#39e7ff 65%,#075b83 84%,#20eaff);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(57,231,255,.18))}
 .hero h1::after{content:"COMMANDE UNIQUEMENT";display:table;margin:18px auto 0;padding:8px 18px;border:1px solid rgba(57,231,255,.72);border-radius:8px;background:rgba(5,9,16,.8);color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:Inter,Arial,sans-serif!important;font-size:11px!important;font-weight:800!important;letter-spacing:3px!important;box-shadow:0 0 16px rgba(57,231,255,.16)}
-.hero .tagline{display:table;margin:20px auto 14px!important;padding:8px 20px;border:1px solid rgba(255,60,172,.6);border-radius:8px;background:rgba(8,11,18,.76);color:#fff!important;font-weight:800!important;letter-spacing:2px!important;box-shadow:0 0 16px rgba(255,60,172,.12)}
+.hero .tagline{display:table;margin:20px auto 14px!important;padding:8px 20px;border:1px solid rgba(32,234,255,.6);border-radius:8px;background:rgba(8,11,18,.76);color:#fff!important;font-weight:800!important;letter-spacing:2px!important;box-shadow:0 0 16px rgba(32,234,255,.12)}
 .hero .intro{color:#aeb9c8!important}
 
 .cta,.product-bottom button,.product button:not(.qty-btn){border:1px solid rgba(57,231,255,.72)!important;border-radius:10px!important;background:linear-gradient(135deg,#101b2a,#080d16)!important;color:#fff!important;font-weight:800!important;box-shadow:0 0 12px rgba(57,231,255,.12);transition:.25s}
-.cta:hover,.product-bottom button:hover,.product button:not(.qty-btn):hover{transform:translateY(-2px);border-color:var(--pink)!important;box-shadow:0 0 18px rgba(255,60,172,.28)}
+.cta:hover,.product-bottom button:hover,.product button:not(.qty-btn):hover{transform:translateY(-2px);border-color:var(--pink)!important;box-shadow:0 0 18px rgba(32,234,255,.28)}
 
 .section{max-width:1500px;margin:0 auto;padding:55px 4%!important}
 .section-head{margin-bottom:22px!important}
@@ -75,7 +75,7 @@ body::after{
 .categories{display:flex;flex-wrap:wrap;gap:9px!important;margin-bottom:24px!important}
 .categories button{border:1px solid rgba(57,231,255,.35)!important;border-radius:9px!important;background:linear-gradient(135deg,#0e1724,#080d15)!important;color:#dfe9f5!important;font-weight:700!important;box-shadow:0 0 9px rgba(57,231,255,.06);transition:.22s}
 .categories button:hover{color:#fff!important;border-color:var(--cyan)!important;transform:translateY(-1px);box-shadow:0 0 15px rgba(57,231,255,.18)}
-.categories button.active{color:#fff!important;border-color:var(--pink)!important;background:linear-gradient(135deg,#241326,#101827)!important;box-shadow:0 0 14px rgba(255,60,172,.24)}
+.categories button.active{color:#fff!important;border-color:var(--pink)!important;background:linear-gradient(135deg,#241326,#101827)!important;box-shadow:0 0 14px rgba(32,234,255,.24)}
 
 #search{min-height:44px;border:1px solid rgba(57,231,255,.28)!important;border-radius:11px!important;background:rgba(9,14,23,.9)!important;color:#fff!important;outline:none}
 #search:focus{border-color:var(--cyan)!important;box-shadow:0 0 15px rgba(57,231,255,.15)}
@@ -93,7 +93,7 @@ body::after{
 
 .quantity-control{margin-top:12px!important}.quantity-label{color:#aab7c8}
 .qty-btn{width:38px!important;height:38px!important;border:1px solid rgba(57,231,255,.55)!important;background:linear-gradient(135deg,#102333,#11182b)!important;color:#fff!important;box-shadow:0 0 10px rgba(57,231,255,.12)!important}
-.qty-btn:hover{border-color:var(--pink)!important;box-shadow:0 0 15px rgba(255,60,172,.22)!important}
+.qty-btn:hover{border-color:var(--pink)!important;box-shadow:0 0 15px rgba(32,234,255,.22)!important}
 
 .preorder-btn{border-color:rgba(255,209,102,.8)!important;background:linear-gradient(135deg,#3a1616,#171017)!important;box-shadow:0 0 14px rgba(255,209,102,.12)!important}
 .preorder-btn:hover{border-color:#ffd166!important;box-shadow:0 0 20px rgba(255,209,102,.2)!important}
@@ -101,11 +101,11 @@ body::after{
 .pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:30px auto 8px}
 .page-btn{min-width:40px;height:40px;padding:0 11px;border:1px solid rgba(57,231,255,.4)!important;border-radius:9px!important;background:linear-gradient(135deg,#101a28,#080d15)!important;color:#fff!important;font-weight:800!important;cursor:pointer;box-shadow:0 0 9px rgba(57,231,255,.08);transition:.22s}
 .page-btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan)!important;box-shadow:0 0 16px rgba(57,231,255,.2)}
-.page-btn.active{border-color:var(--pink)!important;background:linear-gradient(135deg,#3b1735,#162334)!important;box-shadow:0 0 15px rgba(255,60,172,.25)}
+.page-btn.active{border-color:var(--pink)!important;background:linear-gradient(135deg,#3b1735,#162334)!important;box-shadow:0 0 15px rgba(32,234,255,.25)}
 .page-btn:disabled{opacity:.35;cursor:not-allowed}
 
 .photo-notice{margin-top:22px!important;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.025);color:#8997a8!important}
-.promo{border-top:1px solid rgba(57,231,255,.1);border-bottom:1px solid rgba(255,60,172,.08);background:radial-gradient(circle at 20% 50%,rgba(57,231,255,.06),transparent 35%),radial-gradient(circle at 80% 50%,rgba(255,60,172,.05),transparent 35%),#080c13!important}
+.promo{border-top:1px solid rgba(57,231,255,.1);border-bottom:1px solid rgba(32,234,255,.08);background:radial-gradient(circle at 20% 50%,rgba(57,231,255,.06),transparent 35%),radial-gradient(circle at 80% 50%,rgba(32,234,255,.05),transparent 35%),#080c13!important}
 .order-card,.order-form,.modal-card{border:1px solid rgba(57,231,255,.15)!important;border-radius:15px!important;background:linear-gradient(180deg,#0d1520,#080c13)!important;box-shadow:0 18px 50px rgba(0,0,0,.42)}
 .order-form input:focus,.order-form textarea:focus,.order-form select:focus{border-color:var(--cyan)!important;outline:none;box-shadow:0 0 14px rgba(57,231,255,.12)}
 .preorder-info{border:1px solid rgba(255,209,102,.35)!important;border-radius:12px!important;background:linear-gradient(135deg,rgba(52,28,10,.4),rgba(15,13,12,.85))!important}
@@ -328,7 +328,7 @@ footer p:first-of-type{color:#dce6f3!important;font-weight:700}
 
 /* Fonds Fenua Select : PC + mobile */
 body{
-  background-image:url('images/fond-pc.png');
+  background-image:url('images/fond-pc.webp');
   background-size:cover;
   background-position:center top;
   background-repeat:no-repeat;
@@ -336,7 +336,7 @@ body{
 }
 @media (max-width:768px){
   body{
-    background-image:url('images/fond-mobile.png');
+    background-image:url('images/fond-mobile.webp');
     background-size:cover;
     background-position:center top;
     background-attachment:scroll;
@@ -377,14 +377,14 @@ body{
 }
 
 .product-body > p::-webkit-scrollbar-thumb{
-  background:linear-gradient(180deg,#39e7ff 0%,#ff3cac 55%,#ffd166 100%) !important;
+  background:linear-gradient(180deg,#39e7ff 0%,#20eaff 55%,#ffd166 100%) !important;
   border-radius:10px;
   border:1px solid rgba(255,255,255,.25);
-  box-shadow:0 0 7px rgba(57,231,255,.95),0 0 12px rgba(255,60,172,.65);
+  box-shadow:0 0 7px rgba(57,231,255,.95),0 0 12px rgba(32,234,255,.65);
 }
 
 .product-body > p::-webkit-scrollbar-thumb:hover{
-  background:linear-gradient(180deg,#ffd166 0%,#ff3cac 50%,#39e7ff 100%) !important;
+  background:linear-gradient(180deg,#ffd166 0%,#20eaff 50%,#39e7ff 100%) !important;
 }
 
 /* Firefox */
@@ -458,7 +458,7 @@ body{
   background: linear-gradient(
     180deg,
     #39e7ff 0%,
-    #ff3cac 55%,
+    #20eaff 55%,
     #ffd166 100%
   ) !important;
 
@@ -473,7 +473,7 @@ body{
   background: linear-gradient(
     180deg,
     #ffd166 0%,
-    #ff3cac 50%,
+    #20eaff 50%,
     #39e7ff 100%
   ) !important;
 }
@@ -516,4 +516,225 @@ body{
   object-fit: cover !important;
   object-position: center !important;
   display: block !important;
+}
+
+
+/* ===== NOUVELLE IDENTITÉ OCÉAN PROFOND ===== */
+body{background-color:#03111b!important;background-image:url('images/fond-pc.webp')!important;background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+@media(max-width:768px){body{background-image:url('images/fond-mobile.webp')!important;background-attachment:scroll!important}}
+.banner{background:transparent!important}
+.banner img{width:100%;height:auto;max-height:340px;object-fit:contain}
+.brand img,footer>img{content-visibility:auto}
+.main-categories{display:flex;justify-content:center;align-items:stretch;gap:14px!important;flex-wrap:nowrap!important;margin:26px auto 18px!important}
+.main-categories button{flex:1 1 0;min-width:0;min-height:92px;padding:14px 12px!important;border:1px solid rgba(75,235,255,.78)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(2,24,37,.94),rgba(7,13,30,.94))!important;color:#fff!important;font-size:clamp(12px,1.1vw,16px)!important;font-weight:900!important;letter-spacing:.04em;box-shadow:0 0 12px rgba(36,222,255,.22),inset 0 0 18px rgba(43,210,255,.08)!important;text-shadow:0 0 8px rgba(57,231,255,.45);transition:transform .22s,box-shadow .22s,border-color .22s!important}
+.main-categories button:hover,.main-categories button.active{transform:translateY(-3px);border-color:#20eaff!important;box-shadow:0 0 14px rgba(57,231,255,.45),0 0 24px rgba(32,234,255,.22),inset 0 0 18px rgba(32,234,255,.10)!important}
+.jewelry-audience-filters{justify-content:center;flex-wrap:wrap;margin:0 auto 22px!important}
+.jewelry-audience-filters button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:10px 18px!important;border:1px solid rgba(57,231,255,.55)!important;border-radius:13px!important;background:rgba(3,17,31,.92)!important;color:#fff!important;font-weight:800!important;box-shadow:0 0 12px rgba(57,231,255,.14)!important}
+.jewelry-audience-filters button img{width:34px;height:34px;object-fit:contain}
+@media(max-width:900px){.main-categories{flex-wrap:wrap!important}.main-categories button{flex:1 1 28%;min-height:76px}}
+@media(max-width:600px){.main-categories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important}.main-categories button{min-height:72px;padding:10px 7px!important;border-radius:13px!important;font-size:12px!important}.main-categories button:last-child{grid-column:1/-1}.jewelry-audience-filters button{flex:1 1 42%;font-size:12px!important}}
+
+
+/* BOUTONS CATÉGORIES — TUILES NÉON INSPIRÉES DU MODÈLE FOURNI */
+.main-categories{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important;margin:28px auto 22px!important;}
+.main-categories button{appearance:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-width:0!important;min-height:142px!important;padding:18px 12px!important;border:1.5px solid rgba(55,235,255,.9)!important;border-radius:19px!important;background:linear-gradient(155deg,rgba(4,24,39,.96),rgba(3,9,24,.96))!important;color:#fff!important;font-family:inherit!important;font-size:14px!important;font-weight:900!important;letter-spacing:.07em!important;text-align:center!important;text-transform:uppercase!important;box-shadow:0 0 10px rgba(30,225,255,.25),0 0 25px rgba(30,225,255,.12),inset 0 0 22px rgba(30,225,255,.07)!important;text-shadow:0 0 9px rgba(70,235,255,.45)!important;cursor:pointer!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;}
+.main-categories button .category-icon{display:grid!important;place-items:center!important;width:58px!important;height:58px!important;border:1px solid rgba(69,235,255,.65)!important;border-radius:15px!important;background:rgba(1,14,28,.9)!important;font-size:31px!important;line-height:1!important;filter:drop-shadow(0 0 7px rgba(50,230,255,.35));}
+.main-categories button .category-label{display:block!important;line-height:1.25!important;}
+.main-categories button:hover,.main-categories button.active{transform:translateY(-4px)!important;border-color:#20eaff!important;background:linear-gradient(155deg,rgba(10,35,52,.98),rgba(25,10,39,.98))!important;box-shadow:0 0 13px rgba(40,230,255,.55),0 0 27px rgba(32,234,255,.27),inset 0 0 22px rgba(32,234,255,.09)!important;}
+.main-categories button:focus-visible{outline:3px solid #fff!important;outline-offset:4px!important;}
+.jewelry-audience-filters button{border:1.5px solid rgba(55,235,255,.72)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(4,24,39,.96),rgba(3,9,24,.96))!important;color:#fff!important;box-shadow:0 0 12px rgba(30,225,255,.17),inset 0 0 15px rgba(30,225,255,.06)!important;}
+.jewelry-audience-filters button:hover,.jewelry-audience-filters button.active{border-color:#20eaff!important;box-shadow:0 0 14px rgba(40,230,255,.38),0 0 22px rgba(32,234,255,.2)!important;}
+@media(max-width:900px){.main-categories{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}.main-categories button{min-height:120px!important;}}
+@media(max-width:600px){.main-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:20px auto!important}.main-categories button{min-height:112px!important;padding:12px 8px!important;border-radius:15px!important;font-size:11px!important;gap:9px!important}.main-categories button .category-icon{width:48px!important;height:48px!important;font-size:26px!important;border-radius:12px!important}.main-categories button:last-child{grid-column:auto!important;}}
+
+
+/* FENUA SELECT — catégories fidèles à la référence tropicale néon */
+.main-categories{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:18px!important;
+  max-width:1160px!important;
+  margin:26px auto 24px!important;
+  align-items:stretch!important;
+}
+.main-categories button{
+  position:relative!important; isolation:isolate!important; overflow:hidden!important;
+  display:flex!important; flex-direction:column!important;
+  align-items:center!important; justify-content:center!important;
+  gap:8px!important; min-width:0!important; min-height:118px!important;
+  padding:12px 10px!important;
+  border:2px solid #20eaff!important; border-radius:21px!important;
+  background-image:linear-gradient(180deg,rgba(0,8,18,.38),rgba(0,8,18,.72)),url("images/fond-boutons-tropicaux.webp")!important;
+  background-size:cover!important; background-position:center!important;
+  color:#fff!important; text-align:center!important;
+  box-shadow:0 0 10px rgba(32,234,255,.25),inset 0 0 18px rgba(32,234,255,.08)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.main-categories button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(0,229,255,.08),transparent 48%,rgba(32,234,255,.12));pointer-events:none}
+.main-categories button .category-icon{
+  display:block!important; width:auto!important; height:auto!important;
+  padding:0!important; border:0!important; border-radius:0!important;
+  background:transparent!important; color:#fff!important;
+  font-size:39px!important; line-height:1!important;
+  filter:grayscale(1) brightness(0) invert(1) drop-shadow(0 0 5px rgba(255,255,255,.25))!important;
+}
+.main-categories button .category-label{
+  display:block!important; color:#fff!important;
+  font-size:clamp(12px,1.1vw,16px)!important; font-weight:900!important;
+  font-style:italic!important; letter-spacing:-.02em!important;
+  line-height:1.18!important; text-transform:none!important;
+  text-shadow:0 2px 5px #000,0 0 8px rgba(0,0,0,.9)!important;
+}
+.main-categories button:hover,.main-categories button.active{
+  transform:translateY(-3px)!important; border-color:#20eaff!important;
+  box-shadow:0 0 13px rgba(32,234,255,.55),0 0 23px rgba(32,234,255,.35),inset 0 0 18px rgba(32,234,255,.12)!important;
+}
+.main-categories button:focus-visible{outline:3px solid #fff!important;outline-offset:4px!important}
+.jewelry-audience-filters button{border:1.5px solid rgba(32,234,255,.8)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(3,20,34,.96),rgba(3,9,20,.96))!important;color:#fff!important;font-weight:800!important;box-shadow:0 0 10px rgba(32,234,255,.16)!important}
+.jewelry-audience-filters button:hover,.jewelry-audience-filters button.active{border-color:#20eaff!important;box-shadow:0 0 14px rgba(32,234,255,.35),0 0 18px rgba(32,234,255,.2)!important}
+@media(max-width:900px){.main-categories{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}.main-categories button{min-height:112px!important}}
+@media(max-width:600px){.main-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:18px auto!important}.main-categories button{min-height:105px!important;border-radius:17px!important;padding:10px 7px!important}.main-categories button .category-icon{font-size:33px!important}.main-categories button .category-label{font-size:12px!important}}
+.main-categories button .category-icon svg{display:block!important;width:48px!important;height:48px!important;fill:none!important;stroke:#fff!important;stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 0 5px rgba(255,255,255,.22))!important}
+@media(max-width:600px){.main-categories button .category-icon svg{width:41px!important;height:41px!important}}
+
+
+/* ===== CORRECTION FINALE : PALETTE OCÉAN PROFOND, SANS ROSE NI VIOLET ===== */
+:root{--pink:#20eaff!important;--violet:#075b83!important;--fs-neon-pink:#20eaff!important}
+.main-categories button{
+  border:2px solid #20eaff!important;
+  background-image:linear-gradient(180deg,rgba(0,8,18,.22),rgba(0,8,18,.48)),url("images/fond-boutons-tropicaux.webp")!important;
+  background-size:cover!important;background-position:center!important;
+  box-shadow:0 0 10px rgba(32,234,255,.32),inset 0 0 18px rgba(32,234,255,.08)!important;
+}
+.main-categories button::before{background:linear-gradient(135deg,rgba(0,229,255,.08),transparent 65%)!important}
+.main-categories button:hover,.main-categories button.active{
+  border-color:#20eaff!important;
+  background-image:linear-gradient(180deg,rgba(0,8,18,.12),rgba(0,8,18,.38)),url("images/fond-boutons-tropicaux.webp")!important;
+  box-shadow:0 0 14px rgba(32,234,255,.55),inset 0 0 20px rgba(32,234,255,.12)!important;
+}
+.categories button:hover,.categories button.active,.jewelry-audience-filters button:hover,.jewelry-audience-filters button.active{border-color:#20eaff!important;box-shadow:0 0 14px rgba(32,234,255,.32)!important}
+.cart-btn:hover,.cta:hover,.product-bottom button:hover,.product button:not(.qty-btn):hover,.qty-btn:hover,.page-btn.active{border-color:#20eaff!important;box-shadow:0 0 16px rgba(32,234,255,.28)!important}
+.hero h1{background:linear-gradient(90deg,#fff 0%,#20eaff 48%,#fff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero .tagline{border-color:rgba(32,234,255,.6)!important;box-shadow:0 0 16px rgba(32,234,255,.12)!important}
+
+/* =========================================================
+   FENUA SELECT 2 — NOUVELLE IDENTITÉ VISUELLE
+   Palette : noir / bleu profond / turquoise. Images conservées.
+   ========================================================= */
+:root{
+  --bg:#02070c; --card:#071522; --text:#f7fcff; --muted:#b6c7d2;
+  --cyan:#22e6ed; --pink:#22e6ed; --violet:#063b50; --green:#22e6ed;
+  --fenua-cyan:#20e8ed; --fenua-deep:#03111d;
+}
+html,body{background-color:#02070c;color:#f7fcff}
+body{
+  background-image:linear-gradient(rgba(1,8,14,.72),rgba(1,8,14,.88)),url("images/fond-pc.webp");
+  background-position:center top;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;
+  font-family:Inter,Arial,sans-serif;
+}
+body::before,body::after{content:none!important;display:none!important}
+@media(max-width:700px){body{background-image:linear-gradient(rgba(1,8,14,.68),rgba(1,8,14,.86)),url("images/fond-mobile.webp");background-attachment:scroll;background-position:center top;background-size:cover}}
+.header{background:rgba(2,12,20,.94)!important;border-bottom:1px solid rgba(32,232,237,.48)!important;box-shadow:0 8px 28px rgba(0,0,0,.42)!important}
+.cart-btn,.cta,.product-bottom button,.product button:not(.qty-btn){border-color:rgba(32,232,237,.78)!important;background:linear-gradient(135deg,#092333,#04111d)!important;color:#fff!important}
+.cart-btn:hover,.cta:hover,.product-bottom button:hover,.product button:not(.qty-btn):hover{border-color:#65fbff!important;box-shadow:0 0 18px rgba(32,232,237,.32)!important}
+.section-head h2,.promo h2{color:#f7fcff!important}
+.eyebrow,.hero .eyebrow{color:#45f5f2!important}
+
+/* Catégories principales : cinq tuiles tropicales, icônes blanches. */
+.categories.main-categories{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:14px!important;margin:22px 0 28px!important;
+}
+.categories.main-categories>button{
+  min-height:178px!important;padding:18px 12px!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:14px!important;position:relative!important;overflow:hidden!important;
+  border:1.5px solid #28edf0!important;border-radius:13px!important;
+  background-image:linear-gradient(rgba(1,12,18,.34),rgba(1,12,18,.68)),url("images/fond-boutons-tropicaux.jpg")!important;
+  background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+  color:#fff!important;box-shadow:0 0 12px rgba(32,232,237,.18),inset 0 0 22px rgba(0,0,0,.2)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.categories.main-categories>button:hover,.categories.main-categories>button.active{
+  transform:translateY(-3px)!important;border-color:#8affff!important;
+  box-shadow:0 0 9px rgba(32,232,237,.65),0 0 24px rgba(32,232,237,.28),inset 0 0 24px rgba(0,0,0,.15)!important;
+  color:#fff!important;
+}
+.categories.main-categories .category-icon{display:flex!important;align-items:center!important;justify-content:center!important;width:62px!important;height:62px!important;color:#fff!important}
+.categories.main-categories .category-icon svg{width:100%!important;height:100%!important;fill:none!important;stroke:#fff!important;stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 2px 5px rgba(0,0,0,.85))}
+.categories.main-categories .category-label{display:block!important;color:#fff!important;font-size:clamp(13px,1.2vw,17px)!important;font-weight:900!important;font-style:italic!important;line-height:1.2!important;text-align:center!important;text-shadow:0 2px 7px #000,0 0 8px rgba(0,0,0,.9)!important}
+
+/* Sous-catégories : même palette et lisibilité. */
+.jewelry-audience-filters.categories,.categories:not(.main-categories){gap:10px!important}
+.jewelry-audience-filters.categories button,.categories:not(.main-categories) button{
+  border:1px solid rgba(32,232,237,.72)!important;border-radius:10px!important;
+  background:linear-gradient(145deg,rgba(5,35,49,.96),rgba(2,13,23,.98))!important;
+  color:#fff!important;font-weight:800!important;box-shadow:0 0 10px rgba(32,232,237,.10)!important;
+}
+.jewelry-audience-filters.categories button.active,.categories:not(.main-categories) button.active{
+  border-color:#7effff!important;background:linear-gradient(145deg,#07506a,#062334)!important;
+  box-shadow:0 0 14px rgba(32,232,237,.3)!important;color:#fff!important;
+}
+
+/* Base des futures fiches produits : structure et interactions préservées,
+   photos remplaçables indépendamment. */
+.product,.product-card{
+  overflow:hidden!important;border:1px solid rgba(32,232,237,.38)!important;
+  border-radius:15px!important;background:linear-gradient(160deg,rgba(7,29,43,.97),rgba(2,12,21,.98))!important;
+  color:#f7fcff!important;box-shadow:0 10px 28px rgba(0,0,0,.32)!important;
+}
+.product:hover,.product-card:hover{border-color:rgba(70,248,247,.82)!important;box-shadow:0 12px 30px rgba(0,0,0,.42),0 0 18px rgba(32,232,237,.15)!important}
+.product-img{background:rgba(2,14,23,.88)!important;border-bottom:1px solid rgba(32,232,237,.22)!important}
+.product-body{color:#f7fcff!important}.product h3,.product h2{color:#fff!important}
+.product p,.product .description{color:#c4d5df!important}
+.product-price,.product .price{color:#58f4f0!important;font-weight:900!important}
+.product .pill,.product .badge{background:#0b5263!important;color:#fff!important;border:1px solid #36e8e9!important}
+
+/* Paiement et formulaires dans la palette turquoise. */
+input,select,textarea{accent-color:#22e6ed}
+#commande .payment-option input{accent-color:#22e6ed!important}
+#commande .payment-option{border-color:rgba(32,232,237,.38)!important}
+#commande .payment-option:has(input:checked){border-color:#22e6ed!important;box-shadow:0 0 12px rgba(32,232,237,.18)!important}
+
+@media(max-width:900px){.categories.main-categories{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:560px){
+  .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .categories.main-categories>button{min-height:145px!important;padding:14px 8px!important}
+  .categories.main-categories .category-icon{width:52px!important;height:52px!important}
+  .categories.main-categories .category-label{font-size:13px!important}
+}
+
+
+/* CORRECTION GEOMETRIE — tuiles carrées, distinctes des anciens boutons */
+.categories.main-categories{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:16px!important;
+}
+.categories.main-categories>button{
+  aspect-ratio:1 / 1!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:clamp(12px,1.5vw,22px)!important;
+  border-radius:22px!important;
+  border-width:2px!important;
+  background-position:center!important;
+  background-size:cover!important;
+}
+.categories.main-categories .category-icon{
+  width:clamp(48px,5vw,70px)!important;
+  height:clamp(48px,5vw,70px)!important;
+  flex:0 0 auto!important;
+}
+.categories.main-categories .category-label{
+  max-width:100%!important;
+  font-size:clamp(12px,1.15vw,16px)!important;
+  letter-spacing:.02em!important;
+}
+@media(max-width:900px){
+  .categories.main-categories{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+}
+@media(max-width:560px){
+  .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .categories.main-categories>button{aspect-ratio:1 / 1!important;min-height:0!important;border-radius:18px!important;padding:12px 8px!important}
 }
