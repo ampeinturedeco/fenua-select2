@@ -1353,13 +1353,18 @@ html, body { overflow-x: clip; }
 }
 </style>
 
-<style id="bicolor-color-preview-style">
-.bicolor-color-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+<style id="bicolor-gallery-fix">
+.bicolor-color-preview{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
 .bicolor-color-preview strong{color:#111;font-weight:800}
 .bicolor-color-preview button{border:1px solid #19cbe5;background:#e9fbff;color:#07566a;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
-#products #product-main-image-200{object-fit:contain!important;object-position:center!important}
+.bicolor-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:9px;width:100%}
+.bicolor-gallery[hidden]{display:none!important}
+.bicolor-thumb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:4px;border:1px solid #20cde3;border-radius:8px;background:#fff;color:#111;cursor:pointer}
+.bicolor-thumb img{display:block;width:100%;height:64px;object-fit:contain;background:#fff;border-radius:5px}
+.bicolor-thumb span{font-size:11px;font-weight:800;color:#111}
+@media(max-width:600px){.bicolor-gallery{gap:4px}.bicolor-thumb{padding:3px}.bicolor-thumb img{height:48px}.bicolor-thumb span{font-size:10px}}
 </style>
-</head>
+\n</head>
 <!-- ===== ZOOM PHOTO PRODUIT + ICONE + CLIC + MOLETTE ===== -->
 <style id="product-photo-zoom-final">
 .product-img { position: relative; overflow: hidden; cursor: default; }
@@ -2049,19 +2054,19 @@ function resetCatalogFilters(){
 function updateProductColor(productId, colorName){
   const product = products.find(item => Number(item.id) === Number(productId));
   if (!product || !Array.isArray(product.colors)) return;
-  const selected = product.colors.find(color =>
-    (typeof color === "string" ? color : color.name) === colorName
-  );
+  const selected = product.colors.find(color => color.name === colorName);
   if (!selected) return;
-  const image = typeof selected === "string" ? "" : selected.image;
   const mainImage = document.getElementById(`product-main-image-${productId}`);
   const number = document.getElementById(`bicolor-color-number-${productId}`);
-  if (mainImage && image) {
-    mainImage.src = image;
+  const gallery = document.getElementById(`bicolor-gallery-${productId}`);
+  if (mainImage) {
+    mainImage.src = selected.image;
     mainImage.alt = `${product.name} — coloris ${colorName}`;
-    mainImage.style.display = "";
   }
   if (number) number.textContent = `Coloris ${colorName}`;
+  if (gallery) gallery.hidden = true;
+  const select = document.getElementById(`color-${productId}`);
+  if (select) select.value = colorName;
 }
 
 function resetProductColor(productId){
@@ -2070,13 +2075,14 @@ function resetProductColor(productId){
   const mainImage = document.getElementById(`product-main-image-${productId}`);
   const number = document.getElementById(`bicolor-color-number-${productId}`);
   const select = document.getElementById(`color-${productId}`);
+  const gallery = document.getElementById(`bicolor-gallery-${productId}`);
   if (mainImage) {
     mainImage.src = product.image;
     mainImage.alt = product.name;
-    mainImage.style.display = "";
   }
+  if (number) number.textContent = "Choisis un coloris";
   if (select) select.value = "";
-  if (number) number.textContent = "Vue des 5 coloris";
+  if (gallery) gallery.hidden = false;
 }
 
 function renderProducts(){
@@ -2301,9 +2307,17 @@ function renderProducts(){
 
               </div>
               ${Number(p.id) === 200 ? `
-                <div class="bicolor-color-preview" id="bicolor-preview-${p.id}" aria-live="polite">
-                  <strong id="bicolor-color-number-${p.id}">Vue des 5 coloris</strong>
+                <div class="bicolor-color-preview">
+                  <strong id="bicolor-color-number-${p.id}">Choisis un coloris</strong>
                   <button type="button" onclick="resetProductColor(${p.id})">Voir les 5 coloris</button>
+                </div>
+                <div class="bicolor-gallery" id="bicolor-gallery-${p.id}">
+                  ${p.colors.map(color => `
+                    <button type="button" class="bicolor-thumb" onclick="updateProductColor(${p.id}, '${color.name}')">
+                      <img src="${color.image}" alt="BI COLOR coloris ${color.name}" loading="lazy">
+                      <span>${color.name}</span>
+                    </button>
+                  `).join('')}
                 </div>
               ` : ''}
             </div>
