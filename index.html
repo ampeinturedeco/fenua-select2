@@ -3731,6 +3731,35 @@ input,select,textarea{accent-color:#22e6ed !important}
   .categories.main-categories > button { transition: none !important; }
 }
 </style>
+
+
+<style id="fenua-category-no-scale-final-fix">
+/* Neutralise tout agrandissement des boutons catégories, y compris au toucher. */
+.categories.main-categories > button,
+.categories.main-categories > button:hover,
+.categories.main-categories > button:focus,
+.categories.main-categories > button:focus-visible,
+.categories.main-categories > button:active,
+.categories.main-categories > button.active,
+.categories.main-categories > button:visited {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  scale: 1 !important;
+  zoom: 1 !important;
+  animation: none !important;
+  transition-property: border-color, box-shadow, filter !important;
+  transform-origin: center center !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.categories.main-categories > button:hover,
+.categories.main-categories > button:focus,
+.categories.main-categories > button:active,
+.categories.main-categories > button.active {
+  background-size: cover !important;
+}
+</style>
+
 </body>
 </html>
 
