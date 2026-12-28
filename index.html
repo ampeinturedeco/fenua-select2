@@ -1719,6 +1719,11 @@ function setCategory(c,btn){
   document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   renderProducts();
+  // Après le choix d'une catégorie, afficher directement la zone des cartes.
+  requestAnimationFrame(() => {
+    const productGrid = document.getElementById("products");
+    if (productGrid) productGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 function setCatalogSubcategory(subcategory,btn){
@@ -3707,6 +3712,25 @@ input,select,textarea{accent-color:#22e6ed !important}
 }
 </style>
 
+
+<style id="fenua-category-click-no-zoom">
+/* Les boutons de catégories gardent strictement leur taille au survol et au clic. */
+.categories.main-categories > button,
+.categories.main-categories > button:hover,
+.categories.main-categories > button:active,
+.categories.main-categories > button.active {
+  transform: none !important;
+  scale: none !important;
+}
+.categories.main-categories > button {
+  transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+/* Le défilement amène la grille produits sous la barre de navigation. */
+#products { scroll-margin-top: 90px; }
+@media (prefers-reduced-motion: reduce) {
+  .categories.main-categories > button { transition: none !important; }
+}
+</style>
 </body>
 </html>
 
