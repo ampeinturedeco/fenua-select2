@@ -4687,6 +4687,25 @@ document.addEventListener("DOMContentLoaded",function(){
 }
 </style>
 
+
+<style id="fenua-turquoise-borders-no-numbers">
+/* Bordures turquoise uniquement sur les cartes et les vignettes */
+#products .product,
+#products .bicolor-thumb {
+  border: 1.5px solid #19b9c2 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* Retirer les numéros affichés sous les photos des coloris */
+#products .bicolor-thumb span {
+  display: none !important;
+}
+/* Garder une vignette propre sans espace réservé au numéro */
+#products .bicolor-thumb {
+  gap: 0 !important;
+}
+</style>
+
 </body>
 </html>
 
