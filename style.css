@@ -903,3 +903,16 @@ input,select,textarea{accent-color:#22e6ed !important}
   .categories.main-categories .category-icon{width:40px !important;height:40px !important;flex-basis:40px !important}
   .categories.main-categories .category-label{font-size:12px !important}
 }
+/* FENUA SELECT 2 — rendre les vagues turquoise visibles sur mobile.
+   À ajouter tout à la fin de style.css pour que ces règles soient prioritaires. */
+@media (max-width: 700px) {
+  body {
+    background-image:
+      linear-gradient(rgba(1, 8, 14, .16), rgba(1, 8, 14, .24)),
+      url("images/fond-mobile.webp") !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+  }
+}
