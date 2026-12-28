@@ -4819,6 +4819,70 @@ document.addEventListener("DOMContentLoaded",function(){
 }
 </style>
 
+
+<style id="fenua-mobile-color-select-black">
+@media (max-width: 700px) {
+  #products .product select.color-select,
+  #products .product select#color-200 {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+  #products .product select.color-select option,
+  #products .product select#color-200 option {
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+}
+</style>
+
+
+<style id="fenua-add-button-mobile-fit">
+@media (max-width: 700px) {
+  #products .product,
+  #products .product * {
+    box-sizing: border-box !important;
+  }
+  #products .product-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #products .product-bottom > strong {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+  #products .product-bottom > button {
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 10px 8px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  #products .product-bottom > button:disabled {
+    width: 100% !important;
+  }
+}
+</style>
+
 </body>
 </html>
 
