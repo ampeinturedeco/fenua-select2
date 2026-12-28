@@ -1448,7 +1448,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" onclick="setCategory('Montres connectées',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
   </div>
 
-  <div id="caps-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de casquettes">
+  <div id="caps-subcategories" class="categories jewelry-audience-filters" aria-label="Marques de casquettes" hidden>
     <button type="button" onclick="setCatalogSubcategory('Thug life',this)"><img src="images/marque-thug-life-blanc-transparent.webp" alt="" loading="lazy"> Thug Life</button>
     <button type="button" onclick="setCatalogSubcategory('Volcom',this)"><img src="images/marque-volcom-blanc-transparent.webp" alt="" loading="lazy"> Volcom</button>
     <button type="button" onclick="setCatalogSubcategory('Metal Mulisha',this)"><img src="images/marque-metal-mulisha-blanc-transparent.webp" alt="" loading="lazy"> Metal Mulisha</button>
@@ -3809,6 +3809,29 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
 });
 </script>
+
+<script id="fenuaCategoryBrandToggle">
+document.addEventListener("DOMContentLoaded", function () {
+  const map = {
+    "Lunettes": document.getElementById("lunettes-subcategories"),
+    "Casquettes": document.getElementById("caps-subcategories")
+  };
+  function syncBrands(category) {
+    Object.entries(map).forEach(([name, el]) => {
+      if (el) el.hidden = name !== category;
+    });
+  }
+  document.querySelectorAll("[data-category], .category-btn, .categories button").forEach(btn => {
+    btn.addEventListener("click", function () {
+      const category = this.dataset.category || this.getAttribute("data-cat") || this.textContent.trim();
+      const match = Object.keys(map).find(name => category.includes(name));
+      syncBrands(match || "");
+    });
+  });
+  syncBrands("");
+});
+</script>
+
 </body>
 </html>
 
