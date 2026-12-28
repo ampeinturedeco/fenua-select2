@@ -1860,7 +1860,7 @@ const products = [
     cat: "Lunettes",
     subcat: "SCVCN",
     brand: "SCVCN",
-    name: "LUNETTE BI COLOR UV400",
+    name: "Lunettes de soleil BI COLOR UV400",
     desc: "",
     price: 2500,
 
@@ -4707,36 +4707,115 @@ document.addEventListener("DOMContentLoaded",function(){
 </style>
 
 
-<style id="fenua-coloris-numeros-noirs-mobile">
+<style id="fenua-mobile-cards-match-desktop">
+/* Mobile : conserver la même composition de carte que sur ordinateur,
+   en réduisant les dimensions sans masquer les éléments. */
 @media (max-width: 700px) {
-  #products .bicolor-thumb span {
+  #products.grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  #products .product {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 14px !important;
+  }
+  #products .product-img {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: clamp(125px, 35vw, 165px) !important;
+    min-height: 0 !important;
+    padding: 8px !important;
+  }
+  #products .product-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  #products .product-body {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px !important;
+    gap: 7px !important;
+  }
+  #products .product h3 {
+    font-size: clamp(12px, 3.4vw, 14px) !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #products .product label {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  #products .product select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 35px !important;
+    font-size: 12px !important;
+  }
+  #products .bicolor-color-preview {
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+  }
+  #products .bicolor-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+  #products .bicolor-thumb {
+    min-width: 0 !important;
+    padding: 3px !important;
+    border-radius: 7px !important;
+  }
+  #products .bicolor-thumb img {
     display: block !important;
-    color: #000 !important;
-    font-weight: 800 !important;
-    font-size: 10px !important;
-    line-height: 1.1 !important;
+    width: 100% !important;
+    height: clamp(30px, 9vw, 42px) !important;
+    object-fit: contain !important;
+  }
+  #products .bicolor-thumb span {
+    display: none !important;
+  }
+  #products .product-bottom {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-top: auto !important;
+    padding-top: 7px !important;
+  }
+  #products .product-bottom strong {
+    font-size: clamp(15px, 4vw, 18px) !important;
+    line-height: 1.15 !important;
+  }
+  #products .product-bottom button {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 8px 6px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+  }
+  #products .quantity-control {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
   }
 }
-</style>
-
-
-<style id="fenua-selection-coloris-texte-noir-mobile">
-@media (max-width: 700px) {
-  #products .color-select,
-  #products .color-select option,
-  #products select[id^="color-"],
-  #products select[id^="color-"] option,
-  #products .bicolor-color-preview,
-  #products .bicolor-color-preview strong,
-  #products .bicolor-color-preview button,
-  #products .bicolor-thumb,
-  #products .bicolor-thumb span {
-    color: #000 !important;
-  }
-  #products .color-select,
-  #products select[id^="color-"] {
-    -webkit-text-fill-color: #000 !important;
-  }
+@media (max-width: 360px) {
+  #products.grid { gap: 8px !important; }
+  #products .product-body { padding: 7px !important; }
+  #products .product h3 { font-size: 11.5px !important; }
 }
 </style>
 
@@ -4747,4 +4826,3 @@ document.addEventListener("DOMContentLoaded",function(){
 
 
 
-v
