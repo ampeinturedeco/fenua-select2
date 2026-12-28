@@ -3620,6 +3620,66 @@ input,select,textarea{accent-color:#22e6ed !important}
   display:none !important;
 }
 </style>
+
+<style id="fenua-categories-four-images-fix">
+/* Quatre catégories principales : une image carrée par bouton. */
+.categories.main-categories{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:14px !important;
+  width:100% !important;
+  max-width:1160px !important;
+  margin:22px auto 24px !important;
+  align-items:stretch !important;
+}
+.categories.main-categories > button{
+  position:relative !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  aspect-ratio:1 / 1 !important;
+  padding:0 !important;
+  border-radius:16px !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  overflow:hidden !important;
+}
+.categories.main-categories > button:nth-child(1),
+.categories.main-categories > button:nth-child(1):hover,
+.categories.main-categories > button:nth-child(1).active{
+  background-image:url("images/categorie-lunettes.webp") !important;
+}
+.categories.main-categories > button:nth-child(2),
+.categories.main-categories > button:nth-child(2):hover,
+.categories.main-categories > button:nth-child(2).active{
+  background-image:url("images/categorie-casquettes.webp") !important;
+}
+.categories.main-categories > button:nth-child(3),
+.categories.main-categories > button:nth-child(3):hover,
+.categories.main-categories > button:nth-child(3).active{
+  background-image:url("images/categorie-vetements.webp") !important;
+}
+.categories.main-categories > button:nth-child(4),
+.categories.main-categories > button:nth-child(4):hover,
+.categories.main-categories > button:nth-child(4).active{
+  background-image:url("images/categorie-montres-connectees.webp") !important;
+}
+.categories.main-categories > button .category-icon,
+.categories.main-categories > button .category-label,
+.categories.main-categories > button::before{
+  display:none !important;
+  content:none !important;
+}
+@media(max-width:900px){
+  .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}
+}
+@media(max-width:560px){
+  .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}
+  .categories.main-categories > button{border-radius:13px !important}
+}
+</style>
+
 </body>
 </html>
 
