@@ -2142,7 +2142,7 @@ function renderProducts(){
 
       <div class="product-body">
 
-        <span class="pill">${p.cat}</span>
+        ${p.cat !== "Lunettes" ? `<span class="pill">${p.cat}</span>` : ""}
 
         <h3>${p.name}*</h3>
 
@@ -4470,6 +4470,85 @@ document.addEventListener("DOMContentLoaded",function(){
   #products .product-img img {
     transform: none !important;
   }
+}
+</style>
+
+
+<style id="fenua-compact-product-cards">
+/* Cartes compactes : photo et toutes les commandes restent visibles */
+#products.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+#products .product {
+  height: 270px !important;
+  min-height: 270px !important;
+}
+#products .product-img {
+  flex: 0 0 112px !important;
+  height: 112px !important;
+  min-height: 112px !important;
+  padding: 5px 10px !important;
+}
+#products .product-img > img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+#products .product-body {
+  gap: 4px !important;
+  padding: 6px 11px 9px !important;
+  overflow: visible !important;
+}
+#products .product-body h3 {
+  font-size: 14px !important;
+  line-height: 1.15 !important;
+}
+#products .product-body > p {
+  max-height: 24px !important;
+  font-size: 10px !important;
+}
+#products .product-body label {
+  margin: 1px 0 2px !important;
+  font-size: 10px !important;
+}
+#products .product-body select,
+#products .product-body input:not([type="hidden"]) {
+  min-height: 27px !important;
+  height: 27px !important;
+  padding: 3px 7px !important;
+  font-size: 10px !important;
+}
+#products .product-bottom {
+  gap: 5px !important;
+  padding-top: 2px !important;
+}
+#products .product-bottom > strong {
+  color: #071522 !important;
+  font-size: 18px !important;
+}
+#products .product-bottom > button {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+}
+@media (max-width: 1050px) {
+  #products.grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 700px) {
+  #products.grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  #products .product { height: 258px !important; min-height: 258px !important; }
+  #products .product-img {
+    flex-basis: 100px !important;
+    height: 100px !important;
+    min-height: 100px !important;
+    padding: 5px !important;
+  }
+  #products .product-body { padding: 5px 8px 8px !important; gap: 3px !important; }
+  #products .product-body h3 { font-size: 12px !important; }
+  #products .product-bottom > strong { font-size: 16px !important; }
+  #products .product-bottom > button { height: 30px !important; min-height: 30px !important; font-size: 10px !important; }
 }
 </style>
 
