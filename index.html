@@ -1448,10 +1448,6 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" onclick="window.location.href='montres-connectees.html'"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
   </div>
 
-  <div id="lunettes-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de lunettes">
-    <button type="button" onclick="setCatalogSubcategory('Autres marques',this)"><img src="images/autres-marques.webp" alt="" loading="lazy"> Autres marques</button>
-    <button type="button" onclick="setCatalogSubcategory('SCVCN',this)"><img src="images/marque-scvcn-blanc-transparent.webp" alt="" loading="lazy"> SCVCN</button>
-  </div>
   <div id="caps-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de casquettes">
     <button type="button" onclick="setCatalogSubcategory('Thug life',this)"><img src="images/marque-thug-life-blanc-transparent.webp" alt="" loading="lazy"> Thug Life</button>
     <button type="button" onclick="setCatalogSubcategory('Volcom',this)"><img src="images/marque-volcom-blanc-transparent.webp" alt="" loading="lazy"> Volcom</button>
@@ -1674,7 +1670,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 
-const products = [];
+const products = [
+  {
+    id: 200,
+    cat: "Lunettes",
+    subcat: "SCVCN",
+    brand: "SCVCN",
+    name: "Lunettes de soleil BI COLOR",
+    desc: "",
+    price: 2500,
+    image: "images/lunettes-scvcn-bi-color-5-coloris-fenua-select.webp",
+    colors: ["01", "02", "03", "05", "06"]
+  }
+];
 
 
 let category="";
