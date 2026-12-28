@@ -1450,7 +1450,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   <div id="lunettes-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de lunettes">
     <button type="button" onclick="setCatalogSubcategory('Autres marques',this)"><img src="images/autres-marques.webp" alt="" loading="lazy"> Autres marques</button>
-    <button type="button" onclick="setCatalogSubcategory('SCVCN',this)"><img src="images/marque-scvcn.webp" alt="" loading="lazy"> SCVCN</button>
+    <button type="button" onclick="setCatalogSubcategory('SCVCN',this)"><img src="images/marque-scvcn-blanc-transparent.png" alt="" loading="lazy"> SCVCN</button>
   </div>
   <div id="caps-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de casquettes">
     <button type="button" onclick="setCatalogSubcategory('Thug life',this)"><img src="images/marque-thug-life.webp" alt="" loading="lazy"> Thug Life</button>
@@ -3775,6 +3775,18 @@ input,select,textarea{accent-color:#22e6ed !important}
   object-position: center center !important;
   background: #fff !important;
 }
+</style>
+
+
+<style id="fenua-marques-style-final">
+/* Boutons marques : même fond bleu nuit que le site, texte blanc, sans panneau blanc ni contour noir. */
+#lunettes-subcategories{background:transparent!important;border:0!important;box-shadow:none!important;justify-content:center!important;padding:12px!important;}
+#lunettes-subcategories button{position:relative!important;width:clamp(130px,18vw,210px)!important;height:112px!important;min-height:112px!important;padding:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;overflow:hidden!important;border:1px solid rgba(32,234,255,.75)!important;border-radius:18px!important;background:linear-gradient(145deg,#071a2d,#061326)!important;color:#fff!important;box-shadow:0 0 12px rgba(32,234,255,.18),inset 0 0 16px rgba(32,234,255,.04)!important;font-size:0!important;text-shadow:none!important;transform:none!important;}
+#lunettes-subcategories button:hover,#lunettes-subcategories button.active{background:linear-gradient(145deg,#0a2035,#061326)!important;border-color:#20eaff!important;box-shadow:0 0 16px rgba(32,234,255,.3)!important;transform:none!important;color:#fff!important;}
+#lunettes-subcategories button img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;background:transparent!important;}
+#lunettes-subcategories button:first-child img{display:none!important;}
+#lunettes-subcategories button:first-child::after{content:"AUTRES MARQUES"!important;display:block!important;color:#fff!important;font-size:clamp(16px,2vw,23px)!important;font-weight:900!important;line-height:1.12!important;letter-spacing:.2px!important;text-align:center!important;text-shadow:0 2px 8px rgba(0,0,0,.35)!important;}
+#lunettes-subcategories button:nth-child(2) img{width:94%!important;height:90%!important;object-fit:contain!important;}
 </style>
 
 </body>
