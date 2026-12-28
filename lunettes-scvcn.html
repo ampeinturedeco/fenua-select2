@@ -4613,6 +4613,80 @@ document.addEventListener("DOMContentLoaded",function(){
 }
 </style>
 
+
+<style id="fenua-card-fit-all-content">
+/* Cartes produits : hauteur automatique pour ne couper aucun contrôle */
+#products.grid { align-items: stretch !important; }
+#products .product {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#products .product-img {
+  flex: 0 0 150px !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  padding: 8px !important;
+}
+#products .product-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+#products .product-body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  gap: 6px !important;
+  padding: 10px !important;
+}
+#products .product h3 {
+  font-size: 14px !important;
+  line-height: 1.22 !important;
+  overflow-wrap: anywhere !important;
+}
+#products .product .beauty-options { margin-top: 2px !important; }
+#products .product label { margin-bottom: 3px !important; }
+#products .product select { min-height: 34px !important; padding: 6px 8px !important; }
+#products .bicolor-color-preview { margin-top: 5px !important; gap: 5px !important; }
+#products .bicolor-color-preview button { padding: 6px 9px !important; font-size: 11px !important; }
+#products .bicolor-gallery {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  margin-top: 5px !important;
+}
+#products .bicolor-thumb {
+  min-width: 0 !important;
+  padding: 3px !important;
+  gap: 2px !important;
+}
+#products .bicolor-thumb img {
+  width: 100% !important;
+  height: 48px !important;
+  object-fit: contain !important;
+}
+#products .bicolor-thumb span { font-size: 10px !important; line-height: 1.1 !important; }
+#products .product-bottom {
+  margin-top: 6px !important;
+  padding-top: 5px !important;
+  gap: 7px !important;
+}
+#products .product-bottom strong { font-size: 20px !important; }
+#products .product-bottom button { min-height: 38px !important; padding: 8px 10px !important; }
+#products .quantity-control { margin-top: 4px !important; }
+@media (max-width: 700px) {
+  #products.grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  #products .product-img { flex-basis: 112px !important; height: 112px !important; min-height: 112px !important; }
+  #products .product-body { padding: 8px !important; gap: 5px !important; }
+  #products .product h3 { font-size: 12px !important; }
+  #products .product-bottom strong { font-size: 17px !important; }
+  #products .product-bottom button { min-height: 34px !important; font-size: 11px !important; }
+  #products .bicolor-thumb img { height: 38px !important; }
+  #products .bicolor-thumb span { font-size: 9px !important; }
+}
+</style>
+
 </body>
 </html>
 
