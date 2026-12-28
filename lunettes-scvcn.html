@@ -2072,11 +2072,14 @@ function renderProducts(){
                   id="color-${p.id}"
                   class="color-select"
                 >
-                  ${p.colors.map(color => `
-                    <option value="${color}">
-                      ${color}
-                    </option>
-                  `).join('')}
+                  ${p.colors.map(color => {
+                    const colorName = typeof color === "string" ? color : color.name;
+                    return `
+                      <option value="${colorName}">
+                        ${colorName}
+                      </option>
+                    `;
+                  }).join('')}
                 </select>
 
               </div>
