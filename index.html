@@ -1443,9 +1443,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   <div class="categories main-categories" aria-label="Catégories principales">
     <button type="button" aria-label="Lunettes" onclick="window.location.href='lunettes.html'"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 18h5l3 14h9l4-10h3l4 10h9l3-14h4M9 18l2-5h26l2 5M21 22h6"/></svg></span><span class="category-label">Lunettes</span></button>
-    <button type="button" onclick="window.location.href='casquettes.html'"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 28c1-11 8-18 17-18 8 0 13 6 14 15l5 4c-7 4-16 6-26 4-5-1-9-2-12-5zM8 28c8 2 18 1 27-3M24 11v8"/></svg></span><span class="category-label">Casquettes</span></button>
-    <button type="button" onclick="window.location.href='vetements.html'"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements</span></button>
-    <button type="button" onclick="window.location.href='montres-connectees.html'"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
+    <button type="button" onclick="setCategory('Casquettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 28c1-11 8-18 17-18 8 0 13 6 14 15l5 4c-7 4-16 6-26 4-5-1-9-2-12-5zM8 28c8 2 18 1 27-3M24 11v8"/></svg></span><span class="category-label">Casquettes</span></button>
+    <button type="button" onclick="setCategory('Vêtements',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements</span></button>
+    <button type="button" onclick="setCategory('Montres connectées',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
   </div>
 
   <div id="caps-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de casquettes">
@@ -1670,19 +1670,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 
-const products = [
-  {
-    id: 200,
-    cat: "Lunettes",
-    subcat: "SCVCN",
-    brand: "SCVCN",
-    name: "Lunettes de soleil BI COLOR",
-    desc: "",
-    price: 2500,
-    image: "images/lunettes-scvcn-bi-color-5-coloris-fenua-select.webp",
-    colors: ["01", "02", "03", "05", "06"]
-  }
-];
+const products = [];
 
 
 let category="";
@@ -3805,22 +3793,20 @@ input,select,textarea{accent-color:#22e6ed !important}
 #caps-subcategories button:hover,#caps-subcategories button.active{background:linear-gradient(145deg,#0a2035,#061326)!important;border-color:#20eaff!important;box-shadow:0 0 16px rgba(32,234,255,.3)!important;transform:none!important;color:#fff!important;}
 #caps-subcategories button img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important;}
 </style>
-
 <script id="fenua-category-deep-link">
+// Permet à la page des marques de revenir au catalogue avec la marque choisie.
 document.addEventListener("DOMContentLoaded",()=>{
-  const params=new URLSearchParams(location.search);
+  const params=new URLSearchParams(window.location.search);
   const cat=params.get("categorie");
-  const sub=params.get("souscategorie") || params.get("marque");
-  if(!cat) return;
-  const categoryButton=[...document.querySelectorAll(".main-categories button")].find(b=>b.textContent.trim().toLowerCase().includes(cat.toLowerCase()));
-  setCategory(cat,categoryButton);
-  if(sub){
-    const buttons=[...document.querySelectorAll("#lunettes-subcategories button,#caps-subcategories button,#clothing-subcategories button,#multimedia-subcategories button")];
-    const subButton=buttons.find(b=>b.textContent.trim().toLowerCase().includes(sub.toLowerCase()));
-    setCatalogSubcategory(sub,subButton || null);
+  const brand=params.get("marque");
+  if(cat==="Lunettes"){
+    const button=document.querySelector('.main-categories button[aria-label="Lunettes"]');
+    setCategory("Lunettes",button);
+    if(brand){
+      const brandButton=[...document.querySelectorAll("#lunettes-subcategories button")].find(b=>b.textContent.trim().toLowerCase()===brand.toLowerCase());
+      if(brandButton) setCatalogSubcategory(brand,brandButton);
+    }
   }
-  const target=document.getElementById("products");
-  if(target) setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),150);
 });
 </script>
 </body>
