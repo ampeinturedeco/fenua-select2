@@ -1678,31 +1678,38 @@ const products = [
   {
     id: 200,
     cat: "Lunettes",
+    subcat: "SCVCN",
     brand: "SCVCN",
-    name: "SCVCN - Lunettes de soleil BI COLOR",
+    name: "Lunettes de soleil BI COLOR",
     desc: "",
     price: 2500,
 
     image: "images/lunettes-scvcn-bi-color-5-coloris-fenua-select.webp",
 
     colors: [
-      "01",
-      "02",
-      "03",
-      "05",
-      "06"
-    ],
-
-    colorImages: {
-      "01": "images/fenua_select_lunettes_coloris_01_1200x1200.webp",
-      "02": "images/fenua_select_lunettes_coloris_02_1200x1200.webp",
-      "03": "images/fenua_select_lunettes_coloris_03_1200x1200.webp",
-      "05": "images/fenua_select_lunettes_coloris_05_1200x1200.webp",
-      "06": "images/fenua_select_lunettes_coloris_06_1200x1200.webp"
-    }
+      {
+        name: "01",
+        image: "images/fenua_select_lunettes_coloris_01_1200x1200.webp"
+      },
+      {
+        name: "02",
+        image: "images/fenua_select_lunettes_coloris_02_1200x1200.webp"
+      },
+      {
+        name: "03",
+        image: "images/fenua_select_lunettes_coloris_03_1200x1200.webp"
+      },
+      {
+        name: "05",
+        image: "images/fenua_select_lunettes_coloris_05_1200x1200.webp"
+      },
+      {
+        name: "06",
+        image: "images/fenua_select_lunettes_coloris_06_1200x1200.webp"
+      }
+    ]
   }
 ];
-
 
 let category="";
 let jewelryAudience="";
