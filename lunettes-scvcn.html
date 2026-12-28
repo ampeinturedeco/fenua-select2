@@ -1353,6 +1353,12 @@ html, body { overflow-x: clip; }
 }
 </style>
 
+<style id="bicolor-color-preview-style">
+.bicolor-color-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.bicolor-color-preview strong{color:#111;font-weight:800}
+.bicolor-color-preview button{border:1px solid #19cbe5;background:#e9fbff;color:#07566a;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+#products #product-main-image-200{object-fit:contain!important;object-position:center!important}
+</style>
 </head>
 <!-- ===== ZOOM PHOTO PRODUIT + ICONE + CLIC + MOLETTE ===== -->
 <style id="product-photo-zoom-final">
@@ -2040,6 +2046,39 @@ function resetCatalogFilters(){
 
 
 
+function updateProductColor(productId, colorName){
+  const product = products.find(item => Number(item.id) === Number(productId));
+  if (!product || !Array.isArray(product.colors)) return;
+  const selected = product.colors.find(color =>
+    (typeof color === "string" ? color : color.name) === colorName
+  );
+  if (!selected) return;
+  const image = typeof selected === "string" ? "" : selected.image;
+  const mainImage = document.getElementById(`product-main-image-${productId}`);
+  const number = document.getElementById(`bicolor-color-number-${productId}`);
+  if (mainImage && image) {
+    mainImage.src = image;
+    mainImage.alt = `${product.name} — coloris ${colorName}`;
+    mainImage.style.display = "";
+  }
+  if (number) number.textContent = `Coloris ${colorName}`;
+}
+
+function resetProductColor(productId){
+  const product = products.find(item => Number(item.id) === Number(productId));
+  if (!product) return;
+  const mainImage = document.getElementById(`product-main-image-${productId}`);
+  const number = document.getElementById(`bicolor-color-number-${productId}`);
+  const select = document.getElementById(`color-${productId}`);
+  if (mainImage) {
+    mainImage.src = product.image;
+    mainImage.alt = product.name;
+    mainImage.style.display = "";
+  }
+  if (select) select.value = "";
+  if (number) number.textContent = "Vue des 5 coloris";
+}
+
 function renderProducts(){
 
   const searchEl = document.getElementById('search');
@@ -2132,6 +2171,7 @@ function renderProducts(){
           aria-pressed="${isProductFavorite(p.id) ? "true" : "false"}"
           title="Ajouter aux favoris">${isProductFavorite(p.id) ? "♥" : "♡"}</button>
         <img
+          id="product-main-image-${p.id}"
           src="${p.image}"
           alt="${p.name}"
           loading="lazy"
@@ -2247,6 +2287,7 @@ function renderProducts(){
                 <select
                   id="color-${p.id}"
                   class="color-select"
+                  onchange="updateProductColor(${p.id}, this.value)"
                 >
                   ${p.colors.map(color => {
                     const colorName = typeof color === "string" ? color : color.name;
@@ -2259,6 +2300,12 @@ function renderProducts(){
                 </select>
 
               </div>
+              ${Number(p.id) === 200 ? `
+                <div class="bicolor-color-preview" id="bicolor-preview-${p.id}" aria-live="polite">
+                  <strong id="bicolor-color-number-${p.id}">Vue des 5 coloris</strong>
+                  <button type="button" onclick="resetProductColor(${p.id})">Voir les 5 coloris</button>
+                </div>
+              ` : ''}
             </div>
           `
           : ''
