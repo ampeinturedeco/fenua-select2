@@ -1415,9 +1415,8 @@ document.addEventListener("DOMContentLoaded", function () {
   <div class="categories main-categories" aria-label="Catégories principales">
     <button type="button" aria-label="Lunettes" onclick="setCategory('Lunettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 18h5l3 14h9l4-10h3l4 10h9l3-14h4M9 18l2-5h26l2 5M21 22h6"/></svg></span><span class="category-label">Lunettes</span></button>
     <button type="button" onclick="setCategory('Casquettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 28c1-11 8-18 17-18 8 0 13 6 14 15l5 4c-7 4-16 6-26 4-5-1-9-2-12-5zM8 28c8 2 18 1 27-3M24 11v8"/></svg></span><span class="category-label">Casquettes</span></button>
-    <button type="button" onclick="setCategory('Bijoux',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 7h20l10 12-20 23L4 19 14 7zM4 19h40M14 7l10 35L34 7M14 7l-3 12M34 7l3 12"/></svg></span><span class="category-label">Bijoux</span></button>
-    <button type="button" onclick="setCategory('Vêtements & Accessoires',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements &amp; accessoires</span></button>
-    <button type="button" onclick="setCategory('Multimédia & Téléphonie',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Multimédia &amp; téléphonie</span></button>
+    <button type="button" onclick="setCategory('Vêtements',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements</span></button>
+    <button type="button" onclick="setCategory('Montres connectées',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
   </div>
 
   <div id="lunettes-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de lunettes">
@@ -1445,9 +1444,8 @@ document.addEventListener("DOMContentLoaded", function () {
           <option value="">Toutes les catégories</option>
           <option value="Lunettes">🕶️ Lunettes</option>
           <option value="Casquettes">🧢 Casquettes</option>
-          <option value="Bijoux">💎 Bijoux</option>
-          <option value="Vêtements &amp; Accessoires">👕 Vêtements &amp; accessoires</option>
-          <option value="Multimédia &amp; Téléphonie">📱 Multimédia &amp; téléphonie</option>
+          <option value="Vêtements">👕 Vêtements</option>
+          <option value="Montres connectées">📱 Montres connectées</option>
         </select>
       </label>
 
@@ -1677,8 +1675,8 @@ function setCategory(c,btn){
   const multimediaFilters=document.getElementById("multimedia-subcategories");
   const glassesFilters=document.getElementById("lunettes-subcategories");
   const capsFilters=document.getElementById("caps-subcategories");
-  if(clothingFilters) clothingFilters.hidden=(c!=="Vêtements & Accessoires");
-  if(multimediaFilters) multimediaFilters.hidden=(c!=="Multimédia & Téléphonie");
+  if(clothingFilters) clothingFilters.hidden=(c!=="Vêtements");
+  if(multimediaFilters) multimediaFilters.hidden=(c!=="Montres connectées");
   if(glassesFilters) glassesFilters.hidden=(c!=="Lunettes");
   if(capsFilters) capsFilters.hidden=(c!=="Casquettes");
   document.querySelectorAll("#clothing-subcategories button, #multimedia-subcategories button, #lunettes-subcategories button, #caps-subcategories button").forEach(b=>b.classList.remove("active"));
@@ -1749,13 +1747,13 @@ function applyCatalogFilters(){
   catalogFilterPrice = document.getElementById("catalogPriceFilter")?.value || "all";
   catalogFilterSort = document.getElementById("catalogSortFilter")?.value || "relevance";
   category = catalogFilterCategory;
-  if(category!=="Vêtements & Accessoires" && category!=="Sports & Loisirs") catalogSubcategory="";
+  if(category!=="Vêtements" && category!=="Sports & Loisirs") catalogSubcategory="";
   const clothingFilters=document.getElementById("clothing-subcategories");
   const sportsFilters=document.getElementById("sports-subcategories");
   const multimediaFilters=document.getElementById("multimedia-subcategories");
-  if(clothingFilters) clothingFilters.hidden=(category!=="Vêtements & Accessoires");
+  if(clothingFilters) clothingFilters.hidden=(category!=="Vêtements");
   if(sportsFilters) sportsFilters.hidden=(category!=="Sports & Loisirs");
-  if(multimediaFilters) multimediaFilters.hidden=(category!=="Multimédia & Téléphonie");
+  if(multimediaFilters) multimediaFilters.hidden=(category!=="Montres connectées");
   const jewelryFilters=document.getElementById("jewelry-audience-filters");
   const beautyFilters=document.getElementById("beauty-audience-filters");
   if(jewelryFilters) jewelryFilters.hidden=(category!=="Bijoux");
@@ -3581,6 +3579,45 @@ input,select,textarea{accent-color:#22e6ed !important}
 @media(max-width:560px){
   .categories.main-categories{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
   .categories.main-categories > button{border-radius:13px !important;padding:7px !important}
+}
+
+
+/* Visuels carrés personnalisés des catégories principales.
+   Les images incluent déjà leurs titres : on masque les anciens pictogrammes et libellés. */
+.categories.main-categories > button:nth-child(2),
+.categories.main-categories > button:nth-child(2):hover,
+.categories.main-categories > button:nth-child(2).active {
+  background-color:#101010 !important;
+  background-image:url("images/categorie-casquettes.webp") !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+}
+.categories.main-categories > button:nth-child(4),
+.categories.main-categories > button:nth-child(4):hover,
+.categories.main-categories > button:nth-child(4).active {
+  background-color:#001c1a !important;
+  background-image:url("images/categorie-vetements.webp") !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+}
+.categories.main-categories > button:nth-child(5),
+.categories.main-categories > button:nth-child(5):hover,
+.categories.main-categories > button:nth-child(5).active {
+  background-color:#241000 !important;
+  background-image:url("images/categorie-montres-connectees.webp") !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+}
+.categories.main-categories > button:nth-child(2) .category-icon,
+.categories.main-categories > button:nth-child(2) .category-label,
+.categories.main-categories > button:nth-child(4) .category-icon,
+.categories.main-categories > button:nth-child(4) .category-label,
+.categories.main-categories > button:nth-child(5) .category-icon,
+.categories.main-categories > button:nth-child(5) .category-label {
+  display:none !important;
 }
 </style>
 </body>
