@@ -4247,3 +4247,20 @@ document.addEventListener("DOMContentLoaded",()=>{
   border-radius:25px !important;min-width:132px !important;min-height:44px !important;
 }
 </style>
+
+<style id="product-201-remove-empty-description">
+/* La carte 201 ne doit pas réserver d'espace à sa description vide. */
+#products .product-id-201 .product-body > p,
+#products .product-id-201 .product-body p:empty {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+#products .product-id-201 .product-body {
+  gap: 6px !important;
+}
+</style>
