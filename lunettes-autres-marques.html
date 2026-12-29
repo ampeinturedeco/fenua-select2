@@ -1983,7 +1983,7 @@ function renderProducts(){
           src="${p.image}"
           alt="${p.name}"
           loading="lazy"
-          onclick="${Number(p.id) === 201 ? `openProductImage(p.image, p.name)` : ''}"
+          onclick="${Number(p.id) === 201 ? `openProductImage(this.src, this.alt)` : ''}"
           onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')"
         >
         ${outOfStockIds.has(p.id) ? '<div class="stock-overlay"><img src="images/rupture-de-stock.png" alt="Rupture de stock"></div>' : ''}
@@ -2111,11 +2111,11 @@ function renderProducts(){
               </div>
               ${Number(p.id) === 201 ? `
                 <div class="bicolor-color-preview">
-                  <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="bicolor-gallery-${p.id}" onclick="toggleProductColors(${p.id}, this)">Voir les 5 coloris</button>
+                  <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="bicolor-gallery-${p.id}" onclick="toggleProductColors(${p.id}, this)">Voir les 4 coloris</button>
                 </div>
                 <div class="bicolor-gallery" id="bicolor-gallery-${p.id}" hidden>
                   ${p.colors.map(color => `
-                    <button type="button" class="bicolor-thumb" aria-label="Agrandir le coloris ${color.name}" onclick="openProductImage('${color.image}', 'Lunettes Sport UV400 — coloris ${color.name}')">
+                    <button type="button" class="bicolor-thumb" aria-label="Sélectionner le coloris ${color.name}" aria-pressed="false" onclick="selectSportUv400Color('${color.name}', this)">
                       <img src="${color.image}" alt="Lunettes Sport UV400 — coloris ${color.name}" loading="lazy">
                     </button>
                   `).join('')}
@@ -4170,6 +4170,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 #products .product-id-201 .product-img img{cursor:zoom-in}
 #products .product-id-201 .bicolor-show-colors{display:block;width:100%;border:0;border-radius:9px;padding:9px 12px;background:#13cbd3;color:#06232a;font-weight:800;font-size:12px;cursor:pointer}
 #products .product-id-201 .bicolor-gallery[hidden]{display:none!important}
+#products .product-id-201 .bicolor-thumb.is-selected{border:2px solid #13cbd3!important;background:#eaffff!important;box-shadow:0 0 0 1px #13cbd3!important}
 </style>
 <script>
 function toggleProductColors(productId, button){
@@ -4178,7 +4179,18 @@ function toggleProductColors(productId, button){
   const willOpen=gallery.hidden;
   gallery.hidden=!willOpen;
   button.setAttribute('aria-expanded', String(willOpen));
-  button.textContent=willOpen ? 'Masquer les coloris' : 'Voir les 5 coloris';
+  button.textContent=willOpen ? 'Masquer les coloris' : 'Voir les 4 coloris';
+}
+function selectSportUv400Color(colorName, button){
+  const select=document.getElementById('color-201');
+  if(!select) return;
+  select.value=colorName;
+  select.dispatchEvent(new Event('change', {bubbles:true}));
+  document.querySelectorAll('#bicolor-gallery-201 .bicolor-thumb').forEach(item=>{
+    const active=item===button;
+    item.classList.toggle('is-selected', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
 }
 function openProductImage(src, alt){
   const viewer=document.getElementById('product-image-lightbox-201');
