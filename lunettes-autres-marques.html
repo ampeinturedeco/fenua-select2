@@ -1855,15 +1855,33 @@ function resetCatalogFilters(){
 
 
 
+// Favoris : fonctions présentes sur cette page dédiée.
+const fenuaFavoriteIds = new Set();
+function isProductFavorite(productId){
+  return fenuaFavoriteIds.has(Number(productId));
+}
+function toggleProductFavorite(button, productId){
+  const id = Number(productId);
+  if (fenuaFavoriteIds.has(id)) fenuaFavoriteIds.delete(id);
+  else fenuaFavoriteIds.add(id);
+  const active = fenuaFavoriteIds.has(id);
+  if (button) {
+    button.classList.toggle("is-active", active);
+    button.textContent = active ? "♥" : "♡";
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+    button.setAttribute("aria-label", active ? "Retirer des favoris" : "Ajouter aux favoris");
+  }
+}
+
 function updateProductColor(productId, colorName){
   const product = products.find(item => Number(item.id) === Number(productId));
-  if (!product || !Array.isArray(product.colors)) return;
-  const selected = product.colors.find(color => color.name === colorName);
-  if (!selected) return;
+  if (!product || !product.colorImages) return;
+  const image = product.colorImages[colorName];
+  if (!image) return;
   const mainImage = document.getElementById(`product-main-image-${productId}`);
   const select = document.getElementById(`color-${productId}`);
   if (mainImage) {
-    mainImage.src = selected.image;
+    mainImage.src = image;
     mainImage.alt = `${product.name} — coloris ${colorName}`;
   }
   if (select) select.value = colorName;
@@ -2099,11 +2117,14 @@ function renderProducts(){
                   <button type="button" onclick="toggleSport201Gallery()">Voir les 4 coloris</button>
                 </div>
                 <div class="sport-uv400-gallery" id="sport-uv400-gallery">
-                  ${p.colors.map(color => `
-                    <button type="button" class="sport-uv400-thumb ${color.name === "SC2" ? "active" : ""}" onclick="updateProductColor(201, '${color.name}')" aria-label="Choisir ${color.name}">
-                      <img src="${color.image}" alt="Coloris ${color.name}" loading="lazy">
-                    </button>
-                  `).join('')}
+                  ${p.colors.map(color => {
+                    const colorName = typeof color === "string" ? color : color.name;
+                    const colorImage = p.colorImages ? p.colorImages[colorName] : color.image;
+                    return `
+                    <button type="button" class="sport-uv400-thumb ${colorName === "SC2" ? "active" : ""}" onclick="updateProductColor(201, '${colorName}')" aria-label="Choisir ${colorName}">
+                      <img src="${colorImage}" alt="Coloris ${colorName}" loading="lazy">
+                    </button>`;
+                  }).join('')}
                 </div>
               ` : ""}
             </div>
