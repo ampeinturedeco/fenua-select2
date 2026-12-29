@@ -4976,9 +4976,13 @@ function selectBicolorColor(colorName, button){
     item.classList.toggle('is-selected',active);
     item.setAttribute('aria-pressed',String(active));
   });
-  // Ouvre en grand le coloris cliqué sans remplacer la photo principale de la carte.
+  // Affiche le coloris choisi à la place de la photo principale dans la carte.
   const thumbImage=button ? button.querySelector('img') : null;
-  if(thumbImage) openBicolorImage(thumbImage.src, thumbImage.alt || ('BI COLOR coloris '+colorName));
+  const mainImage=document.getElementById('product-main-image-200');
+  if(thumbImage && mainImage){
+    mainImage.src=thumbImage.src;
+    mainImage.alt='Lunettes de soleil BI COLOR UV400 — coloris '+colorName;
+  }
 }
 function openBicolorImage(src,alt){
   const viewer=document.getElementById('bicolor-lightbox-200');
