@@ -1184,6 +1184,236 @@ html, body { overflow-x: clip; }
 }
 </style>
 
+<style id="bicolor-gallery-fix-201">
+.bicolor-color-preview{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bicolor-color-preview strong{color:#111;font-weight:800}
+.bicolor-color-preview button{border:1px solid #19cbe5;background:#e9fbff;color:#07566a;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+.bicolor-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px;width:100%}
+.bicolor-gallery[hidden]{display:none!important}
+.bicolor-thumb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:4px;border:1px solid #20cde3;border-radius:8px;background:#fff;color:#111;cursor:pointer}
+.bicolor-thumb img{display:block;width:100%;height:64px;object-fit:contain;background:#fff;border-radius:5px}
+.bicolor-thumb span{font-size:11px;font-weight:800;color:#111}
+@media(max-width:600px){.bicolor-gallery{gap:4px}.bicolor-thumb{padding:3px}.bicolor-thumb img{height:48px}.bicolor-thumb span{font-size:10px}}
+</style>
+
+<style id="product-201-reference-card-final">
+/* Produit 201 : reproduction du gabarit blanc du produit 200 */
+#products.grid {
+  display:grid !important;
+  grid-template-columns:minmax(0,422px) !important;
+  justify-content:center !important;
+  align-items:start !important;
+  gap:18px !important;
+}
+#products .product-id-201 {
+  width:100% !important;
+  max-width:422px !important;
+  min-width:0 !important;
+  min-height:475px !important;
+  height:auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#fff !important;
+  color:#071522 !important;
+  box-shadow:0 0 12px rgba(0,231,245,.25) !important;
+}
+#products .product-id-201::before { display:none !important; content:none !important; }
+#products .product-id-201 .product-img {
+  position:relative !important;
+  flex:0 0 190px !important;
+  height:190px !important;
+  min-height:190px !important;
+  padding:10px 18px !important;
+  margin:0 !important;
+  border:0 !important;
+  background:#fff !important;
+  overflow:hidden !important;
+}
+#products .product-id-201 .product-img img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  object-fit:contain !important;
+  filter:none !important;
+}
+#products .product-id-201 .product-favorite {
+  position:absolute !important;
+  top:12px !important;
+  right:12px !important;
+  z-index:6 !important;
+  width:42px !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  background:#fff !important;
+  color:#111 !important;
+  box-shadow:0 2px 12px rgba(0,0,0,.16) !important;
+  font-size:27px !important;
+  line-height:1 !important;
+}
+#products .product-id-201 .product-body {
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  gap:7px !important;
+  padding:10px 13px 12px !important;
+  background:#fff !important;
+  color:#071522 !important;
+  box-sizing:border-box !important;
+}
+#products .product-id-201 h3 {
+  display:block !important;
+  min-height:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  margin:0 0 7px !important;
+  overflow:visible !important;
+  color:#071522 !important;
+  font-size:17px !important;
+  font-weight:900 !important;
+  line-height:1.25 !important;
+  letter-spacing:0 !important;
+}
+#products .product-id-201 .beauty-options,
+#products .product-id-201 .beauty-option { width:100% !important; margin:0 !important; color:#071522 !important; }
+#products .product-id-201 label {
+  display:block !important;
+  margin:0 0 5px !important;
+  color:#071522 !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+}
+#products .product-id-201 select {
+  display:block !important;
+  width:100% !important;
+  min-height:42px !important;
+  height:42px !important;
+  padding:8px 12px !important;
+  border:1px solid #c8dadd !important;
+  border-radius:12px !important;
+  background:#f8fcfd !important;
+  color:#071522 !important;
+  font-size:14px !important;
+  box-sizing:border-box !important;
+}
+#products .product-id-201 .bicolor-color-preview {
+  display:flex !important;
+  justify-content:flex-end !important;
+  align-items:center !important;
+  margin:0 !important;
+  min-height:34px !important;
+}
+#products .product-id-201 .bicolor-color-preview strong { display:none !important; }
+#products .product-id-201 .bicolor-color-preview button {
+  min-height:36px !important;
+  padding:8px 13px !important;
+  border:0 !important;
+  border-radius:12px !important;
+  background:#071522 !important;
+  color:#fff !important;
+  font-size:13px !important;
+  font-weight:900 !important;
+  box-shadow:none !important;
+}
+#products .product-id-201 .bicolor-gallery {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:7px !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#products .product-id-201 .bicolor-thumb {
+  display:flex !important;
+  min-width:0 !important;
+  min-height:72px !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:2px !important;
+  padding:3px !important;
+  border:2px solid #0a2730 !important;
+  border-radius:10px !important;
+  background:#fff !important;
+  color:#071522 !important;
+  box-shadow:none !important;
+}
+#products .product-id-201 .bicolor-thumb img {
+  display:block !important;
+  width:100% !important;
+  height:54px !important;
+  padding:0 !important;
+  margin:0 !important;
+  object-fit:contain !important;
+  background:#fff !important;
+}
+#products .product-id-201 .bicolor-thumb span { color:#071522 !important; font-size:10px !important; font-weight:900 !important; }
+#products .product-id-201 .product-bottom {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+  width:100% !important;
+  margin-top:auto !important;
+  padding:2px 0 0 !important;
+  box-sizing:border-box !important;
+}
+#products .product-id-201 .product-bottom strong,
+#products .product-id-201 .product-bottom #price-201 {
+  display:block !important;
+  flex:0 1 auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#071522 !important;
+  font-size:24px !important;
+  font-weight:950 !important;
+  line-height:1.1 !important;
+  text-shadow:none !important;
+  white-space:nowrap !important;
+}
+#products .product-id-201 .product-bottom button {
+  flex:0 0 148px !important;
+  width:148px !important;
+  min-height:46px !important;
+  height:46px !important;
+  padding:10px 14px !important;
+  border:0 !important;
+  border-radius:26px !important;
+  background:#50cbd0 !important;
+  color:#071522 !important;
+  font-size:14px !important;
+  font-weight:950 !important;
+  box-shadow:none !important;
+  text-transform:uppercase !important;
+}
+#products .product-id-201 .quantity-control { display:none !important; }
+@media(max-width:600px){
+  #products.grid { grid-template-columns:minmax(0,422px) !important; padding:0 10px !important; }
+  #products .product-id-201 { width:100% !important; min-height:475px !important; }
+  #products .product-id-201 .product-img { flex-basis:190px !important; height:190px !important; min-height:190px !important; }
+  #products .product-id-201 .product-body { padding:10px 13px 12px !important; }
+  #products .product-id-201 h3 { font-size:17px !important; }
+  #products .product-id-201 .bicolor-thumb { min-height:68px !important; }
+  #products .product-id-201 .bicolor-thumb img { height:50px !important; }
+  #products .product-id-201 .product-bottom strong { font-size:23px !important; }
+  #products .product-id-201 .product-bottom button { flex-basis:148px !important; width:148px !important; }
+}
+</style>
+
 </head>
 <!-- ===== ZOOM PHOTO PRODUIT + ICONE + CLIC + MOLETTE ===== -->
 <style id="product-photo-zoom-final">
@@ -1682,13 +1912,12 @@ const products = [
     desc: "",
     price: 2500,
     image: "images/Sport UV400 – Anti-Vent_SC5_SC3_SC2_SC4.webp",
-    colors: ["SC2", "SC3", "SC4", "SC5"],
-    colorImages: {
-      SC2: "images/Sport UV400 – Anti-Vent_SC2.webp",
-      SC3: "images/Sport UV400 – Anti-Vent_SC3.webp",
-      SC4: "images/Sport UV400 – Anti-Vent_SC4.webp",
-      SC5: "images/Sport UV400 – Anti-Vent_SC5.webp"
-    }
+    colors: [
+      { name: "SC2", image: "images/Sport UV400 – Anti-Vent_SC2.webp" },
+      { name: "SC3", image: "images/Sport UV400 – Anti-Vent_SC3.webp" },
+      { name: "SC4", image: "images/Sport UV400 – Anti-Vent_SC4.webp" },
+      { name: "SC5", image: "images/Sport UV400 – Anti-Vent_SC5.webp" }
+    ]
   }
 ];
 
@@ -1875,24 +2104,33 @@ function toggleProductFavorite(button, productId){
 
 function updateProductColor(productId, colorName){
   const product = products.find(item => Number(item.id) === Number(productId));
-  if (!product || !product.colorImages) return;
-  const image = product.colorImages[colorName];
-  if (!image) return;
+  if (!product || !Array.isArray(product.colors)) return;
+  const selected = product.colors.find(color => color.name === colorName);
+  if (!selected) return;
   const mainImage = document.getElementById(`product-main-image-${productId}`);
-  const select = document.getElementById(`color-${productId}`);
+  const number = document.getElementById(`bicolor-color-number-${productId}`);
+  const gallery = document.getElementById(`bicolor-gallery-${productId}`);
   if (mainImage) {
-    mainImage.src = image;
+    mainImage.src = selected.image;
     mainImage.alt = `${product.name} — coloris ${colorName}`;
   }
+  if (number) number.textContent = `Coloris ${colorName}`;
+  if (gallery) gallery.hidden = true;
+  const select = document.getElementById(`color-${productId}`);
   if (select) select.value = colorName;
-  document.querySelectorAll(".sport-uv400-thumb").forEach(button => {
-    button.classList.toggle("active", button.getAttribute("aria-label") === `Choisir ${colorName}`);
-  });
 }
 
-function toggleSport201Gallery(){
-  const gallery = document.getElementById("sport-uv400-gallery");
-  if (gallery) gallery.classList.toggle("is-open");
+function resetProductColor(productId){
+  const product = products.find(item => Number(item.id) === Number(productId));
+  if (!product) return;
+  const mainImage = document.getElementById(`product-main-image-${productId}`);
+  const select = document.getElementById(`color-${productId}`);
+  const label = document.getElementById(`bicolor-color-number-${productId}`);
+  const gallery = document.getElementById(`bicolor-gallery-${productId}`);
+  if (mainImage) { mainImage.src = product.image; mainImage.alt = product.name; }
+  if (select) select.value = product.colors && product.colors[0] ? product.colors[0].name : "";
+  if (label) label.textContent = "Choisis un coloris";
+  if (gallery) gallery.hidden = false;
 }
 
 function renderProducts(){
@@ -1976,7 +2214,7 @@ function renderProducts(){
 
         return `
 
-    <article class="product ${p.cat === "Précommande" ? "precommande-card" : ""} ${Number(p.id) === 201 ? "sport-uv400-card" : ""}">
+    <article class="product product-id-${p.id} ${p.cat === "Précommande" ? "precommande-card" : ""}">
 
       <div class="product-img">
         <button
@@ -1991,18 +2229,18 @@ function renderProducts(){
           src="${p.image}"
           alt="${p.name}"
           loading="lazy"
-          onerror="this.style.display='none';this.parentElement.textContent='${p.emoji}'"
+          onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')"
         >
         ${outOfStockIds.has(p.id) ? '<div class="stock-overlay"><img src="images/rupture-de-stock.png" alt="Rupture de stock"></div>' : ''}
       </div>
 
       <div class="product-body">
 
-        ${Number(p.id) === 201 ? "" : `<span class="pill">${p.cat}</span>`}
+        ${p.cat !== "Lunettes" ? `<span class="pill">${p.cat}</span>` : ""}
 
-        <h3>${p.name}${Number(p.id) === 201 ? "" : "*"}</h3>
+        <h3>${p.name}*</h3>
 
-        ${Number(p.id) === 201 ? "" : `<p>${p.desc}</p>`}
+        <p>${p.desc || ""}</p>
 
         ${Number(p.id) === 36 && p.extraImage ? `
           <div class="product-size-guide" style="margin:10px 0;width:100%;">
@@ -2113,20 +2351,19 @@ function renderProducts(){
 
               </div>
               ${Number(p.id) === 201 ? `
-                <div class="sport-uv400-color-preview">
-                  <button type="button" onclick="toggleSport201Gallery()">Voir les 4 coloris</button>
+                <div class="bicolor-color-preview">
+                  <strong id="bicolor-color-number-${p.id}">Choisis un coloris</strong>
+                  <button type="button" onclick="resetProductColor(${p.id})">Voir les 4 coloris</button>
                 </div>
-                <div class="sport-uv400-gallery" id="sport-uv400-gallery">
-                  ${p.colors.map(color => {
-                    const colorName = typeof color === "string" ? color : color.name;
-                    const colorImage = p.colorImages ? p.colorImages[colorName] : color.image;
-                    return `
-                    <button type="button" class="sport-uv400-thumb ${colorName === "SC2" ? "active" : ""}" onclick="updateProductColor(201, '${colorName}')" aria-label="Choisir ${colorName}">
-                      <img src="${colorImage}" alt="Coloris ${colorName}" loading="lazy">
-                    </button>`;
-                  }).join('')}
+                <div class="bicolor-gallery" id="bicolor-gallery-${p.id}">
+                  ${p.colors.map(color => `
+                    <button type="button" class="bicolor-thumb" onclick="updateProductColor(${p.id}, '${color.name}')">
+                      <img src="${color.image}" alt="Lunettes Sport UV400 — coloris ${color.name}" loading="lazy">
+                      <span>${color.name}</span>
+                    </button>
+                  `).join('')}
                 </div>
-              ` : ""}
+              ` : ''}
             </div>
           `
           : ''
@@ -3914,112 +4151,31 @@ input,select,textarea{accent-color:#22e6ed !important}
 </style>
 
 
-<style id="sport-uv400-scvcn-card-layout">
-#products .sport-uv400-card {
-  box-sizing:border-box !important; display:flex !important; flex-direction:column !important;
-  height:auto !important; min-height:0 !important; overflow:visible !important;
-  padding:0 !important; border:1.5px solid #19b9c2 !important; border-radius:0 !important;
-  background:#fff !important; color:#071522 !important; box-shadow:none !important;
-}
-#products .sport-uv400-card .product-img {
-  position:relative !important; flex:0 0 205px !important; width:100% !important;
-  height:205px !important; min-height:205px !important; padding:12px !important;
-  margin:0 !important; overflow:hidden !important; border:0 !important;
-  border-radius:0 !important; background:#fff !important; cursor:default !important;
-}
-#products .sport-uv400-card .product-img > img {
-  display:block !important; width:100% !important; height:100% !important;
-  max-height:none !important; padding:0 !important; object-fit:contain !important;
-  cursor:default !important; transform:none !important; transition:none !important;
-}
-#products .sport-uv400-card .product-favorite {
-  z-index:3 !important; top:10px !important; right:10px !important;
-  width:38px !important; height:38px !important; border-radius:50% !important;
-  background:#fff !important; color:#071522 !important; border:0 !important;
-  box-shadow:0 2px 9px #0002 !important; font-size:25px !important;
-}
-#products .sport-uv400-card .product-body {
-  box-sizing:border-box !important; display:flex !important; flex:1 1 auto !important;
-  flex-direction:column !important; align-items:stretch !important; gap:7px !important;
-  width:100% !important; min-width:0 !important; padding:10px 12px 12px !important;
-  border:0 !important; border-radius:0 !important; background:#fff !important; color:#071522 !important;
-}
-#products .sport-uv400-card h3 {
-  display:block !important; height:auto !important; min-height:0 !important;
-  margin:2px 0 7px !important; padding:0 !important; color:#071522 !important;
-  font-size:17px !important; font-weight:900 !important; line-height:1.25 !important;
-}
-#products .sport-uv400-card .beauty-options,
-#products .sport-uv400-card .beauty-option {
-  display:flex !important; flex-direction:column !important; align-items:stretch !important;
-  gap:5px !important; width:100% !important; margin:0 !important; padding:0 !important;
-  background:transparent !important; border:0 !important;
-}
-#products .sport-uv400-card label {
-  margin:0 !important; color:#071522 !important; font-size:13px !important; font-weight:800 !important;
-}
-#products .sport-uv400-card select {
-  box-sizing:border-box !important; width:100% !important; min-height:42px !important;
-  padding:8px 11px !important; border:1px solid #b8dfe3 !important; border-radius:10px !important;
-  background:#f7fcfd !important; color:#071522 !important; font-size:14px !important;
-}
-#products .sport-uv400-color-preview { display:flex !important; justify-content:flex-end !important; margin:0 0 2px !important; }
-#products .sport-uv400-color-preview button {
-  width:max-content !important; max-width:100% !important; padding:9px 13px !important;
-  border:0 !important; border-radius:11px !important; background:#061c27 !important;
-  color:#fff !important; font-size:12px !important; font-weight:900 !important;
-}
-#products .sport-uv400-gallery {
-  display:none !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  gap:6px !important; width:100% !important; margin:0 !important; padding:0 !important;
-}
-#products .sport-uv400-gallery.is-open { display:grid !important; }
-#products .sport-uv400-thumb {
-  display:block !important; box-sizing:border-box !important; min-width:0 !important;
-  width:100% !important; height:auto !important; padding:3px !important;
-  border:2px solid #19b9c2 !important; border-radius:9px !important;
-  background:#fff !important; box-shadow:none !important;
-}
-#products .sport-uv400-thumb.active { border-width:3px !important; }
-#products .sport-uv400-thumb img {
-  display:block !important; width:100% !important; height:58px !important;
-  padding:0 !important; object-fit:contain !important; transform:none !important;
-}
-#products .sport-uv400-card .product-bottom {
-  display:flex !important; flex-direction:row !important; align-items:center !important;
-  justify-content:space-between !important; gap:10px !important; width:100% !important;
-  margin:auto 0 0 !important; padding:5px 0 0 !important; border:0 !important; background:#fff !important;
-}
-#products .sport-uv400-card .product-bottom strong {
-  flex:0 1 auto !important; margin:0 !important; color:#071522 !important;
-  font-size:23px !important; font-weight:950 !important; line-height:1.1 !important; white-space:nowrap !important;
-}
-#products .sport-uv400-card .product-bottom button {
-  flex:0 0 auto !important; width:auto !important; min-width:145px !important;
-  min-height:48px !important; height:auto !important; margin:0 !important; padding:10px 22px !important;
-  border:0 !important; border-radius:25px !important; background:linear-gradient(100deg,#04dce8,#00c8d8) !important;
-  color:#00141c !important; font-size:14px !important; font-weight:950 !important; box-shadow:none !important;
-}
-#products .sport-uv400-card .quantity-control { display:none !important; }
-@media(max-width:700px) {
-  #products .sport-uv400-card { width:100% !important; min-width:0 !important; border-radius:0 !important; }
-  #products .sport-uv400-card .product-img {
-    flex-basis:clamp(155px,42vw,205px) !important; height:clamp(155px,42vw,205px) !important;
-    min-height:clamp(155px,42vw,205px) !important; padding:10px !important;
-  }
-  #products .sport-uv400-card .product-body { padding:9px 11px 11px !important; gap:7px !important; }
-  #products .sport-uv400-card h3 { font-size:clamp(14px,3.8vw,17px) !important; }
-  #products .sport-uv400-card label { font-size:12px !important; }
-  #products .sport-uv400-card select { min-height:39px !important; font-size:13px !important; }
-  #products .sport-uv400-thumb img { height:clamp(42px,11vw,58px) !important; }
-  #products .sport-uv400-card .product-bottom { gap:7px !important; }
-  #products .sport-uv400-card .product-bottom strong { font-size:clamp(18px,5vw,23px) !important; }
-  #products .sport-uv400-card .product-bottom button {
-    min-width:0 !important; min-height:43px !important; padding:9px 15px !important; font-size:12px !important;
-  }
-}
+
+<style id="product-201-gallery-match-scvcn">
+.bicolor-color-preview{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bicolor-color-preview strong{color:#111;font-weight:800}
+.bicolor-color-preview button{border:1px solid #19cbe5;background:#e9fbff;color:#07566a;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+.bicolor-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px;width:100%}
+.bicolor-gallery[hidden]{display:none!important}
+.bicolor-thumb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:4px;border:1px solid #20cde3;border-radius:8px;background:#fff;color:#111;cursor:pointer}
+.bicolor-thumb img{display:block;width:100%;height:64px;object-fit:contain;background:#fff;border-radius:5px}
+.bicolor-thumb span{font-size:11px;font-weight:800;color:#111}
+@media(max-width:600px){.bicolor-gallery{gap:4px}.bicolor-thumb{padding:3px}.bicolor-thumb img{height:48px}.bicolor-thumb span{font-size:10px}}
 </style>
 
+<script id="fenua-category-deep-link">
+document.addEventListener("DOMContentLoaded",()=>{
+  category = "Lunettes";
+  catalogFilterCategory = "Lunettes";
+  catalogSubcategory = "Autres marques";
+  sunglassesBrand = "";
+  currentPage = 1;
+  const categorySelect=document.getElementById("catalogCategoryFilter");
+  if(categorySelect) categorySelect.value="Lunettes";
+  renderProducts();
+});
+</script>
 </body>
 </html>
 
