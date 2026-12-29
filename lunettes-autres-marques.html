@@ -2114,7 +2114,7 @@ function renderProducts(){
                 </div>
                 <div class="bicolor-gallery" id="bicolor-gallery-${p.id}">
                   ${p.colors.map(color => `
-                    <button type="button" class="bicolor-thumb" onclick="updateProductColor(${p.id}, '${color.name}')">
+                    <button type="button" class="bicolor-thumb" onclick="openProductImage('${color.image}', 'Lunettes Sport UV400 — coloris ${color.name}')">
                       <img src="${color.image}" alt="Lunettes Sport UV400 — coloris ${color.name}" loading="lazy">
                     </button>
                   `).join('')}
@@ -4154,3 +4154,36 @@ document.addEventListener("DOMContentLoaded",()=>{
   #products .product-id-201 .product-bottom{padding:8px 7px 10px !important;}
 }
 </style>
+
+
+<!-- Agrandissement des photos des coloris du produit 201 -->
+<div id="product-image-lightbox-201" class="product-image-lightbox" aria-hidden="true" onclick="closeProductImage()">
+  <button type="button" class="product-image-lightbox-close" aria-label="Fermer" onclick="event.stopPropagation();closeProductImage()">×</button>
+  <img id="product-image-lightbox-201-img" src="" alt="" onclick="event.stopPropagation()">
+</div>
+<style id="product-image-lightbox-201-style">
+.product-image-lightbox{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.product-image-lightbox.is-open{display:flex}
+.product-image-lightbox img{display:block;max-width:min(94vw,1100px);max-height:90vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:12px;cursor:default}
+.product-image-lightbox-close{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:32px;line-height:1;cursor:pointer}
+</style>
+<script>
+function openProductImage(src, alt){
+  const viewer=document.getElementById('product-image-lightbox-201');
+  const image=document.getElementById('product-image-lightbox-201-img');
+  if(!viewer || !image) return;
+  image.src=src;
+  image.alt=alt || 'Photo du produit';
+  viewer.classList.add('is-open');
+  viewer.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function closeProductImage(){
+  const viewer=document.getElementById('product-image-lightbox-201');
+  if(!viewer) return;
+  viewer.classList.remove('is-open');
+  viewer.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(event){if(event.key==='Escape') closeProductImage();});
+</script>
