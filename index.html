@@ -1670,7 +1670,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 
-const products = [];
+const products = [
+  {
+    id: 201,
+    cat: "Lunettes",
+    subcat: "Autres marques",
+    brand: "AUTRES MARQUES",
+    name: "Lunettes de Soleil Sport UV400 – Anti-Vent",
+    desc: "",
+    price: 2500,
+    image: "images/Sport UV400 – Anti-Vent_SC5_SC3_SC2_SC4.webp",
+    colors: ["SC2", "SC3", "SC4", "SC5"],
+    colorImages: {
+      SC2: "images/Sport UV400 – Anti-Vent_SC2.webp",
+      SC3: "images/Sport UV400 – Anti-Vent_SC3.webp",
+      SC4: "images/Sport UV400 – Anti-Vent_SC4.webp",
+      SC5: "images/Sport UV400 – Anti-Vent_SC5.webp"
+    }
+  }
+];
 
 
 let category="";
@@ -1925,6 +1943,16 @@ function renderProducts(){
         >
         ${outOfStockIds.has(p.id) ? '<div class="stock-overlay"><img src="images/rupture-de-stock.png" alt="Rupture de stock"></div>' : ''}
       </div>
+      ${Number(p.id) === 201 && p.colorImages ? `
+        <div class="sport-uv400-colors" aria-label="Les quatre coloris disponibles">
+          ${p.colors.map(color => `
+            <button type="button" class="sport-uv400-color" onclick="selectSportUv400Color('${color}', this)">
+              <img src="${p.colorImages[color]}" alt="Coloris ${color}" loading="lazy">
+              <span>${color}</span>
+            </button>
+          `).join("")}
+        </div>
+      ` : ''}
 
       <div class="product-body">
 
@@ -2257,6 +2285,20 @@ function renderProducts(){
   renderPagination(totalPages);
 }
 
+
+function selectSportUv400Color(color, button){
+  const productCard = button.closest(".product");
+  if(!productCard) return;
+  const productImage = productCard.querySelector(".product-img > img");
+  const colorSelect = productCard.querySelector("#color-201");
+  const product = products.find(item => Number(item.id) === 201);
+  if(product && product.colorImages && product.colorImages[color] && productImage){
+    productImage.src = product.colorImages[color];
+    productImage.alt = `${product.name} - coloris ${color}`;
+  }
+  if(colorSelect) colorSelect.value = color;
+  productCard.querySelectorAll(".sport-uv400-color").forEach(item => item.classList.toggle("active", item === button));
+}
 
 function goToPage(page){
   currentPage=page;
@@ -3832,6 +3874,18 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+
+<style id="sport-uv400-card-style">
+.sport-uv400-card{border:1px solid #22e6ed!important;background:#fff!important;color:#10202a!important;border-radius:16px!important;overflow:hidden}
+.sport-uv400-card .product-body h3,.sport-uv400-card .product-body p{color:#10202a!important}
+.sport-uv400-card .product-body .pill{display:none!important}
+.sport-uv400-card .sport-uv400-colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:8px 12px;background:#fff}
+.sport-uv400-card .sport-uv400-color{min-width:0;padding:4px;border:1px solid #b9dfe2;border-radius:9px;background:#fff;color:#123;cursor:pointer;font-size:12px;font-weight:700}
+.sport-uv400-card .sport-uv400-color img{display:block;width:100%;height:58px;object-fit:contain}
+.sport-uv400-card .sport-uv400-color.active{border:2px solid #12bfc8;background:#eaffff}
+.sport-uv400-card .product-bottom button{background:#13cbd3!important;color:#06232a!important;font-weight:800}
+@media(max-width:420px){.sport-uv400-card .sport-uv400-color img{height:45px}}
+</style>
 </body>
 </html>
 
