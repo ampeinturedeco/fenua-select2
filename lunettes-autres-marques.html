@@ -1449,10 +1449,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" onclick="window.location.href='montres-connectees.html'"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
   </div>
 
-  <div id="lunettes-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de lunettes">
-    <button type="button" onclick="setCatalogSubcategory('Autres marques',this)"><img src="images/autres-marques.webp" alt="" loading="lazy"> Autres marques</button>
-    <button type="button" onclick="setCatalogSubcategory('SCVCN',this)"><img src="images/marque-scvcn-blanc-transparent.webp" alt="" loading="lazy"> SCVCN</button>
-  </div>
+  <!-- Choix de marques retirés de cette page dédiée. -->
   <div id="caps-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Marques de casquettes">
     <button type="button" onclick="setCatalogSubcategory('Thug life',this)"><img src="images/marque-thug-life-blanc-transparent.webp" alt="" loading="lazy"> Thug Life</button>
     <button type="button" onclick="setCatalogSubcategory('Volcom',this)"><img src="images/marque-volcom-blanc-transparent.webp" alt="" loading="lazy"> Volcom</button>
@@ -1901,13 +1898,13 @@ function renderProducts(){
   const getPrice = p => Number(p.storages && p.storages.length ? p.storages[0].price : p.price) || 0;
 
   const list = products.filter(p => {
+    // Page dédiée Autres marques : ne garder que le produit 201.
+    if (Number(p.id) !== 201) return false;
     // Par défaut, le catalogue affiche tous les produits classiques.
     // Les précommandes ne sont affichées que lorsqu'elles sont choisies.
-    if (activeCategory) {
-      if (p.cat !== activeCategory) return false;
-    }
-
-    if (catalogSubcategory && p.subcat !== catalogSubcategory) return false;
+    // Le produit 201 est le seul produit de cette page dédiée.
+    // Ses catégories sont fixées ci-dessous et les filtres généraux ne le masquent pas.
+    if (Number(p.id) !== 201) return false;
     if (sunglassesBrand) {
       const isSCVCN = /SCVCN/i.test(String(p.name || ""));
       if (sunglassesBrand === "SCVCN" && !isSCVCN) return false;
@@ -3180,7 +3177,27 @@ if(addressForDelivery){
   });
 }
 
-// Au chargement, la boutique reste vide jusqu'au choix d'une catégorie.
+// Page dédiée « Autres marques » : appliquer les filtres AVANT le premier rendu.
+// Le tableau products de cette page contient le produit 201.
+category = "Lunettes";
+catalogFilterCategory = "Lunettes";
+catalogSubcategory = "Autres marques";
+sunglassesBrand = "";
+currentPage = 1;
+const dedicatedSearch = document.getElementById("search");
+if (dedicatedSearch) dedicatedSearch.value = "";
+const dedicatedCategorySelect = document.getElementById("catalogCategoryFilter");
+if (dedicatedCategorySelect) dedicatedCategorySelect.value = "Lunettes";
+const dedicatedPriceSelect = document.getElementById("catalogPriceFilter");
+if (dedicatedPriceSelect) dedicatedPriceSelect.value = "all";
+const dedicatedBrandChoices = document.getElementById("lunettes-subcategories");
+if (dedicatedBrandChoices) {
+  dedicatedBrandChoices.hidden = true;
+  dedicatedBrandChoices.style.setProperty("display", "none", "important");
+  dedicatedBrandChoices.setAttribute("aria-hidden", "true");
+}
+
+// Premier rendu : le produit 201 apparaît automatiquement.
 renderProducts();
 updateCart();
 </script>
@@ -3868,47 +3885,11 @@ input,select,textarea{accent-color:#22e6ed !important}
 }
 </style>
 
-<script id="fenua-category-deep-link">
-/* Page dédiée « Lunettes – Autres marques » : afficher la carte dès l'ouverture. */
-document.addEventListener("DOMContentLoaded",()=>{
-  const cat = "Lunettes";
-  const sub = "Autres marques";
-  const categoryButton = [...document.querySelectorAll(".main-categories button")]
-    .find(b => b.textContent.trim().toLowerCase().includes(cat.toLowerCase()));
-  const subButtons = [...document.querySelectorAll("#lunettes-subcategories button")];
-  const subButton = subButtons.find(b => b.textContent.trim().toLowerCase().includes(sub.toLowerCase()));
+<style id="fenua-dedicated-autres-marques">
+/* Page dédiée : les choix de marques restent sur lunettes.html. */
+#lunettes-subcategories, #lunettes-subcategories[hidden] { display:none !important; visibility:hidden !important; }
+</style>
 
-  // Fixer directement les filtres de cette page (sans basculer/toggle la sous-catégorie).
-  category = cat;
-  catalogFilterCategory = cat;
-  catalogSubcategory = sub;
-  sunglassesBrand = "";
-  currentPage = 1;
-
-  const categorySelect = document.getElementById("catalogCategoryFilter");
-  if (categorySelect) categorySelect.value = cat;
-  // Cette page est la destination finale du choix « Autres marques » :
-  // les deux boutons de marque restent uniquement sur lunettes.html.
-  const lunettesSubcategories = document.getElementById("lunettes-subcategories");
-  if (lunettesSubcategories) {
-    lunettesSubcategories.hidden = true;
-    lunettesSubcategories.style.setProperty("display", "none", "important");
-    lunettesSubcategories.setAttribute("aria-hidden", "true");
-  }
-
-  document.querySelectorAll(".main-categories button, #lunettes-subcategories button")
-    .forEach(button => button.classList.remove("active"));
-  if (categoryButton) categoryButton.classList.add("active");
-
-  // Appliquer le filtre de la page et afficher le produit dès l'ouverture.
-  category = cat;
-  catalogFilterCategory = cat;
-  catalogSubcategory = sub;
-  sunglassesBrand = "";
-  currentPage = 1;
-  renderProducts();
-});
-</script>
 
 <style id="sport-uv400-scvcn-card-layout">
 #products .sport-uv400-card {
