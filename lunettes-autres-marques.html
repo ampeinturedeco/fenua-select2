@@ -3859,6 +3859,15 @@ input,select,textarea{accent-color:#22e6ed !important}
 #caps-subcategories button img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important;}
 </style>
 
+<style id="fenua-hide-brand-choices-on-dedicated-page">
+/* Sur cette page dédiée, les boutons de marque ne doivent jamais apparaître.
+   Le style précédent leur imposait display:flex !important, ce qui neutralisait hidden. */
+#lunettes-subcategories[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+}
+</style>
+
 <script id="fenua-category-deep-link">
 /* Page dédiée « Lunettes – Autres marques » : afficher la carte dès l'ouverture. */
 document.addEventListener("DOMContentLoaded",()=>{
@@ -3881,7 +3890,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   // Cette page est la destination finale du choix « Autres marques » :
   // les deux boutons de marque restent uniquement sur lunettes.html.
   const lunettesSubcategories = document.getElementById("lunettes-subcategories");
-  if (lunettesSubcategories) lunettesSubcategories.hidden = true;
+  if (lunettesSubcategories) {
+    lunettesSubcategories.hidden = true;
+    lunettesSubcategories.style.setProperty("display", "none", "important");
+    lunettesSubcategories.setAttribute("aria-hidden", "true");
+  }
 
   document.querySelectorAll(".main-categories button, #lunettes-subcategories button")
     .forEach(button => button.classList.remove("active"));
