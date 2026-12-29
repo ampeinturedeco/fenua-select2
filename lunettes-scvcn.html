@@ -2069,6 +2069,8 @@ function updateProductColor(productId, colorName){
     if (number) number.textContent = `Coloris ${colorName}`;
     if (gallery) gallery.hidden = true;
   }
+  const selectedLabel = document.getElementById(`bicolor-selected-label-${productId}`);
+  if (selectedLabel) selectedLabel.textContent = `Coloris sélectionné : ${colorName}`;
   const select = document.getElementById(`color-${productId}`);
   if (select) select.value = colorName;
   // Synchronise aussi le contour turquoise de la miniature avec le menu Couleur.
@@ -2322,6 +2324,7 @@ function renderProducts(){
               </div>
               ${Number(p.id) === 200 ? `
                 <div class="bicolor-color-preview">
+                  <span class="bicolor-selected-label" id="bicolor-selected-label-${p.id}" aria-live="polite">Coloris sélectionné : ${p.colors[0].name}</span>
                   <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="bicolor-gallery-${p.id}" onclick="toggleBicolorColors(${p.id}, this)">Voir les 5 coloris</button>
                 </div>
                 <div class="bicolor-gallery" id="bicolor-gallery-${p.id}" hidden>
@@ -4941,6 +4944,7 @@ document.addEventListener("DOMContentLoaded",function(){
 #products .product img#product-main-image-200{cursor:zoom-in}
 #products .product-id-200{border-radius:16px!important;overflow:hidden!important}#products .product-id-200 .bicolor-show-colors{display:block;width:100%;border:0;border-radius:9px;padding:9px 12px;background:#000!important;color:#fff!important;font-weight:800;font-size:12px;cursor:pointer}
 #products .product-id-200 .bicolor-gallery[hidden]{display:none!important}
+#products .product-id-200 .bicolor-selected-label{display:block;margin:0 0 6px;color:#111;font-size:12px;font-weight:700;text-align:center}
 #products .product-id-200 .bicolor-thumb.is-selected{border:2px solid #13cbd3!important;background:#eaffff!important;box-shadow:0 0 0 1px #13cbd3!important}
 </style>
 <script>
@@ -4965,6 +4969,8 @@ function selectBicolorColor(colorName, button){
     select.dispatchEvent(new Event('change', {bubbles:true}));
     window.bicolorThumbSelecting = false;
   }
+  const selectedLabel=document.getElementById('bicolor-selected-label-200');
+  if(selectedLabel) selectedLabel.textContent='Coloris sélectionné : '+colorName;
   document.querySelectorAll('#bicolor-gallery-200 .bicolor-thumb').forEach(item=>{
     const active=item===button;
     item.classList.toggle('is-selected',active);
