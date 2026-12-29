@@ -1875,12 +1875,15 @@ function resetProductColor(productId){
   const product = products.find(item => Number(item.id) === Number(productId));
   if (!product) return;
   const mainImage = document.getElementById(`product-main-image-${productId}`);
+  const number = document.getElementById(`bicolor-color-number-${productId}`);
   const select = document.getElementById(`color-${productId}`);
-  const label = document.getElementById(`bicolor-color-number-${productId}`);
   const gallery = document.getElementById(`bicolor-gallery-${productId}`);
-  if (mainImage) { mainImage.src = product.image; mainImage.alt = product.name; }
-  if (select) select.value = product.colors && product.colors[0] ? product.colors[0].name : "";
-  if (label) label.textContent = "Choisis un coloris";
+  if (mainImage) {
+    mainImage.src = product.image;
+    mainImage.alt = product.name;
+  }
+  if (number) number.textContent = "Choisis un coloris";
+  if (select) select.value = "";
   if (gallery) gallery.hidden = false;
 }
 
@@ -1980,11 +1983,6 @@ function renderProducts(){
           src="${p.image}"
           alt="${p.name}"
           loading="lazy"
-          onclick="openProductPhoto(this)"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductPhoto(this)}"
-          tabindex="0"
-          role="button"
-          aria-label="Ouvrir la photo du produit en grand"
           onerror="this.style.display='none';this.parentElement.classList.add('image-unavailable')"
         >
         ${outOfStockIds.has(p.id) ? '<div class="stock-overlay"><img src="images/rupture-de-stock.png" alt="Rupture de stock"></div>' : ''}
@@ -2101,7 +2099,11 @@ function renderProducts(){
                 >
                   ${p.colors.map(color => {
                     const colorName = typeof color === "string" ? color : color.name;
-                    return `<option value="${colorName}">${colorName}</option>`;
+                    return `
+                      <option value="${colorName}">
+                        ${colorName}
+                      </option>
+                    `;
                   }).join('')}
                 </select>
 
@@ -2109,13 +2111,11 @@ function renderProducts(){
               ${Number(p.id) === 201 ? `
                 <div class="bicolor-color-preview">
                   <strong id="bicolor-color-number-${p.id}">Choisis un coloris</strong>
-                  <button type="button" onclick="resetProductColor(${p.id})">Voir les 4 coloris</button>
                 </div>
                 <div class="bicolor-gallery" id="bicolor-gallery-${p.id}">
                   ${p.colors.map(color => `
                     <button type="button" class="bicolor-thumb" onclick="updateProductColor(${p.id}, '${color.name}')">
                       <img src="${color.image}" alt="Lunettes Sport UV400 — coloris ${color.name}" loading="lazy">
-                      <span>${color.name}</span>
                     </button>
                   `).join('')}
                 </div>
@@ -3932,48 +3932,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   renderProducts();
 });
 </script>
-
-
-<style id="fenua-product-photo-lightbox-styles">
-  #fenua-photo-lightbox{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(0,0,0,.92);cursor:zoom-out}
-  #fenua-photo-lightbox.is-open{display:flex}
-  #fenua-photo-lightbox img{display:block;max-width:min(94vw,1400px);max-height:90vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:8px;box-shadow:0 18px 70px rgba(0,0,0,.55);cursor:default}
-  #fenua-photo-lightbox-close{position:absolute;top:14px;right:18px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#111;font-size:32px;line-height:1;cursor:pointer}
-  #products .product-id-201 .product-img img[role="button"]{cursor:zoom-in}
-  #products .product-id-201 .product-img img[role="button"]:focus-visible{outline:3px solid #00cfe8;outline-offset:-3px}
-  @media(max-width:600px){#fenua-photo-lightbox{padding:12px}#fenua-photo-lightbox img{max-width:96vw;max-height:86vh}#fenua-photo-lightbox-close{top:8px;right:8px;width:42px;height:42px}}
-</style>
-<div id="fenua-photo-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo du produit en grand" onclick="if(event.target===this)closeProductPhoto()">
-  <button id="fenua-photo-lightbox-close" type="button" aria-label="Fermer la photo" onclick="closeProductPhoto()">×</button>
-  <img id="fenua-photo-lightbox-image" alt="Photo du produit agrandie">
-</div>
-<script id="fenua-product-photo-lightbox-script">
-  function openProductPhoto(image){
-    if(!image || !image.src) return;
-    const overlay=document.getElementById('fenua-photo-lightbox');
-    const largeImage=document.getElementById('fenua-photo-lightbox-image');
-    if(!overlay || !largeImage) return;
-    largeImage.src=image.currentSrc || image.src;
-    largeImage.alt=image.alt || 'Photo du produit agrandie';
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden','false');
-    document.body.style.overflow='hidden';
-    document.getElementById('fenua-photo-lightbox-close').focus();
-  }
-  function closeProductPhoto(){
-    const overlay=document.getElementById('fenua-photo-lightbox');
-    const largeImage=document.getElementById('fenua-photo-lightbox-image');
-    if(!overlay) return;
-    overlay.classList.remove('is-open');
-    overlay.setAttribute('aria-hidden','true');
-    if(largeImage) largeImage.removeAttribute('src');
-    document.body.style.overflow='';
-  }
-  document.addEventListener('keydown',function(event){
-    if(event.key==='Escape') closeProductPhoto();
-  });
-</script>
-
 </body>
 </html>
 
@@ -4161,5 +4119,38 @@ document.addEventListener("DOMContentLoaded",()=>{
   #products .product-id-201 .product-bottom{flex-wrap:wrap !important;justify-content:space-between !important;gap:5px !important;}
   #products .product-id-201 .product-bottom > strong{font-size:13px !important;}
   #products .product-id-201 .product-bottom > button{min-height:32px !important;padding:7px 8px !important;font-size:9px !important;}
+}
+</style>
+
+
+<style id="product-201-final-card-cleanup">
+/* Ajustements finaux : miniatures sans libellés et prix entièrement dans la carte. */
+#products .product-id-201{
+  box-sizing:border-box !important;
+  border:1px solid #d8e5e8 !important;
+  border-radius:16px !important;
+  overflow:hidden !important;
+  background:#fff !important;
+}
+#products .product-id-201 .bicolor-thumb span{display:none !important;}
+#products .product-id-201 .bicolor-thumb{
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  padding:4px !important; min-height:0 !important;
+}
+#products .product-id-201 .bicolor-thumb img{
+  display:block !important; width:100% !important; height:58px !important;
+  object-fit:contain !important; margin:0 !important;
+}
+#products .product-id-201 .product-bottom{
+  box-sizing:border-box !important; width:100% !important;
+  margin:4px 0 0 !important; padding:10px 12px 13px !important;
+  background:#fff !important;
+}
+#products .product-id-201 .product-bottom > strong{
+  display:block !important; max-width:55% !important; white-space:nowrap !important;
+}
+@media(max-width:700px){
+  #products .product-id-201 .bicolor-thumb img{height:38px !important;}
+  #products .product-id-201 .product-bottom{padding:8px 7px 10px !important;}
 }
 </style>
