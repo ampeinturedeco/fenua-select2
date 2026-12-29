@@ -1673,7 +1673,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
 
 const products = [
-  {
+   {
     id: 201,
     cat: "Lunettes",
     subcat: "Autres marques",
@@ -1681,26 +1681,16 @@ const products = [
     name: "Lunettes de Soleil Sport UV400 – Anti-Vent",
     desc: "",
     price: 2500,
-     image: "images/Sport UV400 – Anti-Vent_SC5_SC3_SC2_SC4.webp",
-
-    colors: [
-      {
-        name: "SC2",
-        image: "images/Sport UV400 – Anti-Vent_SC5_SC3_SC2_SC4.webp"
-      },
-      {
-        name: "SC3",
-        image: "images/Sport UV400 – Anti-Vent_SC3.webp"
-      },
-      {
-        name: "SC4",
-        image: "images/Sport UV400 – Anti-Vent_SC4.webp"
-      },
-      {
-        name: "SC5",
-        image: "images/Sport UV400 – Anti-Vent_SC5.webp"
-      }
-     ];
+    image: "images/Sport UV400 – Anti-Vent_SC5_SC3_SC2_SC4.webp",
+    colors: ["SC2", "SC3", "SC4", "SC5"],
+    colorImages: {
+      SC2: "images/Sport UV400 – Anti-Vent_SC2.webp",
+      SC3: "images/Sport UV400 – Anti-Vent_SC3.webp",
+      SC4: "images/Sport UV400 – Anti-Vent_SC4.webp",
+      SC5: "images/Sport UV400 – Anti-Vent_SC5.webp"
+    }
+  
+];
 
 
 
