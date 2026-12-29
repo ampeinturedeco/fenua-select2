@@ -2059,12 +2059,16 @@ function updateProductColor(productId, colorName){
   const mainImage = document.getElementById(`product-main-image-${productId}`);
   const number = document.getElementById(`bicolor-color-number-${productId}`);
   const gallery = document.getElementById(`bicolor-gallery-${productId}`);
-  if (mainImage) {
-    mainImage.src = selected.image;
-    mainImage.alt = `${product.name} — coloris ${colorName}`;
+  // Lorsqu'un coloris est choisi depuis une miniature, on synchronise le menu
+  // sans remplacer la photo principale ni refermer la galerie.
+  if (!window.bicolorThumbSelecting) {
+    if (mainImage) {
+      mainImage.src = selected.image;
+      mainImage.alt = `${product.name} — coloris ${colorName}`;
+    }
+    if (number) number.textContent = `Coloris ${colorName}`;
+    if (gallery) gallery.hidden = true;
   }
-  if (number) number.textContent = `Coloris ${colorName}`;
-  if (gallery) gallery.hidden = true;
   const select = document.getElementById(`color-${productId}`);
   if (select) select.value = colorName;
   // Synchronise aussi le contour turquoise de la miniature avec le menu Couleur.
@@ -4952,8 +4956,14 @@ function selectBicolorColor(colorName, button){
   const select=document.getElementById('color-200');
   // Met à jour la sélection du menu sans remplacer la photo principale de la carte.
   if(select){
-    select.value=colorName;
+    // Déclenche le vrai événement de changement pour que le choix soit
+    // enregistré comme une sélection native du menu Couleur.
+    // Le garde-fou empêche updateProductColor de remplacer la photo principale.
+    window.bicolorThumbSelecting = true;
+    select.value = colorName;
     select.dispatchEvent(new Event('input', {bubbles:true}));
+    select.dispatchEvent(new Event('change', {bubbles:true}));
+    window.bicolorThumbSelecting = false;
   }
   document.querySelectorAll('#bicolor-gallery-200 .bicolor-thumb').forEach(item=>{
     const active=item===button;
