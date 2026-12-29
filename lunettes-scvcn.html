@@ -2067,6 +2067,15 @@ function updateProductColor(productId, colorName){
   if (gallery) gallery.hidden = true;
   const select = document.getElementById(`color-${productId}`);
   if (select) select.value = colorName;
+  // Synchronise aussi le contour turquoise de la miniature avec le menu Couleur.
+  if (Number(productId) === 200) {
+    document.querySelectorAll('#bicolor-gallery-200 .bicolor-thumb').forEach(button => {
+      const image = button.querySelector('img');
+      const isSelected = button.getAttribute('aria-label') === `Sélectionner le coloris ${colorName}`;
+      button.classList.toggle('is-selected', isSelected);
+      button.setAttribute('aria-pressed', String(isSelected));
+    });
+  }
 }
 
 function resetProductColor(productId){
@@ -4942,7 +4951,10 @@ function toggleBicolorColors(productId, button){
 function selectBicolorColor(colorName, button){
   const select=document.getElementById('color-200');
   // Met à jour la sélection du menu sans remplacer la photo principale de la carte.
-  if(select){select.value=colorName;}
+  if(select){
+    select.value=colorName;
+    select.dispatchEvent(new Event('input', {bubbles:true}));
+  }
   document.querySelectorAll('#bicolor-gallery-200 .bicolor-thumb').forEach(item=>{
     const active=item===button;
     item.classList.toggle('is-selected',active);
