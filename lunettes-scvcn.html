@@ -4941,7 +4941,8 @@ function toggleBicolorColors(productId, button){
 }
 function selectBicolorColor(colorName, button){
   const select=document.getElementById('color-200');
-  if(select){select.value=colorName;select.dispatchEvent(new Event('change',{bubbles:true}));}
+  // Met à jour la sélection du menu sans remplacer la photo principale de la carte.
+  if(select){select.value=colorName;}
   document.querySelectorAll('#bicolor-gallery-200 .bicolor-thumb').forEach(item=>{
     const active=item===button;
     item.classList.toggle('is-selected',active);
