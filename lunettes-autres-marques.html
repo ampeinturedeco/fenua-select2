@@ -4064,3 +4064,55 @@ document.addEventListener("DOMContentLoaded",()=>{
   gap: 6px !important;
 }
 </style>
+
+<style id="product-cards-responsive-201">
+/* Grille responsive : plusieurs cartes visibles sans modifier les autres fiches. */
+#products.grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:16px !important;
+  justify-content:stretch !important;
+  align-items:stretch !important;
+}
+#products .product-id-201{
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  margin:0 !important;
+  justify-self:stretch !important;
+  border-radius:14px !important;
+  overflow:hidden !important;
+}
+#products .product-id-201 .product-img{
+  flex:0 0 145px !important;
+  height:145px !important;
+  min-height:145px !important;
+  padding:7px !important;
+}
+#products .product-id-201 .product-body{padding:8px !important;gap:6px !important;}
+#products .product-id-201 h3{font-size:14px !important;line-height:1.25 !important;}
+#products .product-id-201 .bicolor-color-preview button{font-size:11px !important;padding:7px 9px !important;}
+#products .product-id-201 .bicolor-gallery{gap:4px !important;}
+#products .product-id-201 .bicolor-thumb{padding:2px !important;border-width:1.5px !important;border-radius:8px !important;}
+#products .product-id-201 .bicolor-thumb img{height:42px !important;}
+#products .product-id-201 .bicolor-thumb span{font-size:9px !important;}
+#products .product-id-201 .product-bottom{gap:5px !important;}
+#products .product-id-201 .product-bottom > strong{font-size:16px !important;}
+#products .product-id-201 .product-bottom > button{min-width:0 !important;min-height:36px !important;padding:8px 11px !important;font-size:11px !important;}
+@media(max-width:1050px){
+  #products.grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important;}
+}
+@media(max-width:700px){
+  #products.grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important;}
+  #products .product-id-201{max-width:none !important;width:100% !important;}
+  #products .product-id-201 .product-img{flex-basis:105px !important;height:105px !important;min-height:105px !important;padding:5px !important;}
+  #products .product-id-201 .product-body{padding:7px !important;gap:5px !important;}
+  #products .product-id-201 h3{font-size:11px !important;line-height:1.2 !important;}
+  #products .product-id-201 .bicolor-color-preview button{font-size:9px !important;padding:6px 7px !important;}
+  #products .product-id-201 .bicolor-thumb img{height:31px !important;}
+  #products .product-id-201 .bicolor-thumb span{font-size:8px !important;}
+  #products .product-id-201 .product-bottom{flex-wrap:wrap !important;justify-content:space-between !important;gap:5px !important;}
+  #products .product-id-201 .product-bottom > strong{font-size:13px !important;}
+  #products .product-id-201 .product-bottom > button{min-height:32px !important;padding:7px 8px !important;font-size:9px !important;}
+}
+</style>
