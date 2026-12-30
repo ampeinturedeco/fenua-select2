@@ -1651,45 +1651,10 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
+<script src="produits.js"></script>
 <script>
 
-const products = [
-   {
-    id: 201,
-    cat: "Lunettes",
-    subcat: "Autres marques",
-    brand: "AUTRES MARQUES",
-    name: "Lunettes de Soleil Sport UV400 – Anti-Vent",
-    desc: "",
-    price: 2500,
-    image: "images/Sport UV400 – Anti-Vent_SC5_SC3_SC2_SC4.webp",
-    colors: [
-      { name: "SC2", image: "images/Sport UV400 – Anti-Vent_SC2.webp" },
-      { name: "SC3", image: "images/Sport UV400 – Anti-Vent_SC3.webp" },
-      { name: "SC4", image: "images/Sport UV400 – Anti-Vent_SC4.webp" },
-      { name: "SC5", image: "images/Sport UV400 – Anti-Vent_SC5.webp" }
-    ]
-  },
- {
-  id: 203,
-  cat: "Lunettes",
-  subcat: "Autres marques",
-  brand: "AUTRES MARQUES",
-  name: "Lunettes Vélo UV400 Miroir",
-  desc: "",
-  price: 2500,
-  image: "images/Lunettes UV400 Miroir 7_modeles.webp",
-  colors: [
-    { name: "1", image: "images/Lunettes UV400 Miroir numero_1.webp" },
-    { name: "2", image: "images/Lunettes UV400 Miroir numero_2.webp" },
-    { name: "3", image: "images/Lunettes UV400 Miroir numero_3.webp" },
-    { name: "4", image: "images/Lunettes UV400 Miroir numero_4.webp" },
-    { name: "5", image: "images/Lunettes UV400 Miroir numero_5.webp" },
-    { name: "6", image: "images/Lunettes UV400 Miroir numero_6.webp" },
-    { name: "7", image: "images/Lunettes UV400 Miroir numero_7.webp" }
-  ]
-},
-  ];
+const products = window.FENUA_PRODUCTS;
 
 let category="";
 let jewelryAudience="";
@@ -1927,13 +1892,10 @@ function renderProducts(){
   const getPrice = p => Number(p.storages && p.storages.length ? p.storages[0].price : p.price) || 0;
 
   const list = products.filter(p => {
-    // Page dédiée Autres marques : ne garder que le produit 201.
-    if (Number(p.id) !== 201) return false;
+    // Page dédiée Autres marques : afficher tous les produits de cette marque.
+    if (p.subcat !== "Autres marques") return false;
     // Par défaut, le catalogue affiche tous les produits classiques.
     // Les précommandes ne sont affichées que lorsqu'elles sont choisies.
-    // Le produit 201 est le seul produit de cette page dédiée.
-    // Ses catégories sont fixées ci-dessous et les filtres généraux ne le masquent pas.
-    if (Number(p.id) !== 201) return false;
     if (sunglassesBrand) {
       const isSCVCN = /SCVCN/i.test(String(p.name || ""));
       if (sunglassesBrand === "SCVCN" && !isSCVCN) return false;
