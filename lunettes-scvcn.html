@@ -1852,52 +1852,10 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
+<script src="produits.js"></script>
 <script>
 
-const products = [
-  {
-    id: 200,
-    cat: "Lunettes",
-    subcat: "SCVCN",
-    brand: "SCVCN",
-    name: "Lunettes de soleil BI COLOR UV400",
-    desc: "",
-    price: 2500,
-    image: "images/lunettes-scvcn-bi-color-5-coloris-fenua-select.webp",
-    colors: [
-      { name: "01", image: "images/fenua_select_lunettes_coloris_01_1200x1200.webp" },
-      { name: "02", image: "images/fenua_select_lunettes_coloris_02_1200x1200.webp" },
-      { name: "03", image: "images/fenua_select_lunettes_coloris_03_1200x1200.webp" },
-      { name: "05", image: "images/fenua_select_lunettes_coloris_05_1200x1200.webp" },
-      { name: "06", image: "images/fenua_select_lunettes_coloris_06_1200x1200.webp" }
-    ]
-  },
-  {
-    id: 202,
-    cat: "Lunettes",
-    subcat: "SCVCN",
-    brand: "SCVCN",
-    name: "Lunettes de Sport UV400 Model 1",
-    desc: "",
-    price: 2500,
-    image: "images/Modele 1 - coloris 1- 13.webp",
-    colors: [
-      { name: "1", image: "images/model 1.webp" },
-      { name: "2", image: "images/model 2.webp" },
-      { name: "3", image: "images/model 3.webp" },
-      { name: "4", image: "images/model 4.webp" },
-      { name: "5", image: "images/model 5.webp" },
-      { name: "6", image: "images/model 6.webp" },
-      { name: "7", image: "images/model 7.webp" },
-      { name: "8", image: "images/model 8.webp" },
-      { name: "9", image: "images/model 9.webp" },
-      { name: "10", image: "images/model 10.webp" },
-      { name: "11", image: "images/model 11.webp" },
-      { name: "12", image: "images/model 12.webp" },
-      { name: "13", image: "images/model 13.webp" }
-    ]
-  }
-];
+const products = window.FENUA_PRODUCTS;
 
 let category="";
 let jewelryAudience="";
