@@ -1720,6 +1720,11 @@ document.addEventListener("DOMContentLoaded", function () {
         </select>
       </label>
 
+      <label>🏷️ Marque
+        <select id="catalogBrandFilter">
+          <option value="">Toutes les marques</option>
+        </select>
+      </label>
       <label>💰 Prix
         <select id="catalogPriceFilter">
           <option value="all">Tous les prix</option>
@@ -1920,6 +1925,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const products = window.FENUA_PRODUCTS;
 
+function populateCatalogBrandFilter(){
+  const select = document.getElementById("catalogBrandFilter");
+  if(!select || !Array.isArray(products)) return;
+  const brands = [...new Set(products.map(p => String(p.brand || p.subcat || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+  select.innerHTML = '<option value="">Toutes les marques</option>' + brands.map(brand => `<option value="${brand.replace(/&/g,"&amp;").replace(/\"/g,"&quot;")}">${brand}</option>`).join("");
+}
+populateCatalogBrandFilter();
+
 let category="";
 let jewelryAudience="";
 let beautyAudience="";
@@ -2016,11 +2029,13 @@ function setBeautyAudience(audience,btn){
 }
 
 let catalogFilterCategory = "";
+let catalogFilterBrand = "";
 let catalogFilterPrice = "all";
 let catalogFilterSort = "relevance";
 
 function applyCatalogFilters(){
   catalogFilterCategory = document.getElementById("catalogCategoryFilter")?.value || "";
+  catalogFilterBrand = document.getElementById("catalogBrandFilter")?.value || "";
   catalogFilterPrice = document.getElementById("catalogPriceFilter")?.value || "all";
   catalogFilterSort = document.getElementById("catalogSortFilter")?.value || "relevance";
   category = catalogFilterCategory;
@@ -2062,13 +2077,16 @@ function resetCatalogFilters(){
   if(beautyFilters) beautyFilters.hidden=true;
   document.querySelectorAll("#jewelry-audience-filters button, #beauty-audience-filters button").forEach(b=>b.classList.remove("active"));
   catalogFilterCategory = "";
+  catalogFilterBrand = "";
   catalogFilterPrice = "all";
   catalogFilterSort = "relevance";
   category = "";
   const cat=document.getElementById("catalogCategoryFilter");
+  const brand=document.getElementById("catalogBrandFilter");
   const price=document.getElementById("catalogPriceFilter");
   const sort=document.getElementById("catalogSortFilter");
   if(cat) cat.value="";
+  if(brand) brand.value="";
   if(price) price.value="all";
   if(sort) sort.value="relevance";
   document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
@@ -2158,6 +2176,7 @@ function renderProducts(){
     }
 
     if (catalogSubcategory && p.subcat !== catalogSubcategory) return false;
+    if (catalogFilterBrand && String(p.brand || p.subcat || "").trim() !== catalogFilterBrand) return false;
     if (sunglassesBrand) {
       const isSCVCN = /SCVCN/i.test(String(p.name || ""));
       if (sunglassesBrand === "SCVCN" && !isSCVCN) return false;
