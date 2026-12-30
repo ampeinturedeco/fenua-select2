@@ -171,4 +171,20 @@ window.FENUA_PRODUCTS = [
     { name: "Vert olive", image: "images/vert_olive.webp" }
   ]
 },
+    {
+  id: 209,
+  cat: "Casquettes",
+  subcat: "Volcom",
+  brand: "VOLCOM",
+  name: "Casquette Volcom Mesh",
+  desc: "",
+  price: 2000,
+  image: "images/Volcom-4-casquettes.webp",
+  colors: [
+    { name: "Bleu", image: "images/Volcom-bleu.webp" },
+    { name: "Noir", image: "images/Volcom-noir.webp" },
+    { name: "Orange", image: "images/Volcom-orange.webp" },
+    { name: "Vert", image: "images/Volcom-vert.webp" }
+  ]
+},
 ];
