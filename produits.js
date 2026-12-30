@@ -142,4 +142,33 @@ window.FENUA_PRODUCTS = [
     { name: "11", image: "images/TR90_11.webp" }
   ]
 },
+    {
+  id: 208,
+  cat: "Casquettes",
+  subcat: "Thug life",
+  brand: "THUG LIFE",
+  name: "Casquettes Thug Life Outlaw",
+  desc: "",
+  price: 2500,
+  image: "images/THUG LIFE 17coloris.webp",
+  colors: [
+    { name: "Blanc", image: "images/blanc.webp" },
+    { name: "Blanc / Noir", image: "images/blanc_noir.webp" },
+    { name: "Blanc / Noir (Bicolore)", image: "images/blanc_noir_bicolore.webp" },
+    { name: "Blanc / Noir (Mesh)", image: "images/blanc_noir_mesh.webp" },
+    { name: "Bleu ciel", image: "images/bleu_ciel.webp" },
+    { name: "Bordeaux", image: "images/bordeaux.webp" },
+    { name: "Camouflage", image: "images/camouflage.webp" },
+    { name: "Gris", image: "images/gris.webp" },
+    { name: "Marron", image: "images/marron.webp" },
+    { name: "Noir", image: "images/noir.webp" },
+    { name: "Noir (Mesh)", image: "images/noir_mesh.webp" },
+    { name: "Noir / Blanc", image: "images/noir-blanc(1).webp" },
+    { name: "Rouge", image: "images/rouge.webp" },
+    { name: "Rouge / Blanc", image: "images/rouge_blanc.webp" },
+    { name: "Rouge / Bleu", image: "images/rouge_bleu.webp" },
+    { name: "Rouge / Noir", image: "images/rouge-noir(1).webp" },
+    { name: "Vert olive", image: "images/vert_olive.webp" }
+  ]
+},
 ];
