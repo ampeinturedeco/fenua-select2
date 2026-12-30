@@ -107,5 +107,21 @@ window.FENUA_PRODUCTS = [
     { name: "C3", image: "images/REXXAR C3.webp" },
     { name: "C4", image: "images/REXXAR C4.webp" }
   ]
-}
+},
+    {
+  id: 206,
+  cat: "Lunettes",
+  subcat: "Autres marques",
+  brand: "AUTRES MARQUES",
+  name: "Lunettes de soleil Cyclisme UV400",
+  desc: "",
+  price: 2500,
+  image: "images/black_blue.webp",
+  colors: [
+    { name: "Black Blue", image: "images/black_blue.webp" },
+    { name: "Purple Violet", image: "images/purple_violet.webp" },
+    { name: "Red Red", image: "images/red_red.webp" },
+    { name: "White Green", image: "images/white_green.webp" }
+  ]
+},
 ];
