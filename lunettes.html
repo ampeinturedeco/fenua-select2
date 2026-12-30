@@ -5283,8 +5283,24 @@ document.addEventListener('keydown', event => { if(event.key === 'Escape') close
 }
 </style>
 
-<style id="lunettes-electric-blue-final">
-#lunettes-subcategories.categories button:not(.active){border-color:#168bff!important;background:#071a2d!important;box-shadow:0 0 12px rgba(22,139,255,.25)!important;}
-#lunettes-subcategories.categories button.active,#lunettes-subcategories.categories button.active:hover{background:#006eff!important;border:2px solid #55aaff!important;box-shadow:0 0 20px rgba(0,110,255,.75)!important;}
-#lunettes-subcategories.categories button:not(.active):hover{border-color:#55aaff!important;}
+<style id="marques-cyan-final">
+#lunettes-subcategories.categories button:not(.active),
+#caps-subcategories.categories button:not(.active) {
+  background: #041426 !important;
+  color: #fff !important;
+  border: 1px solid #00d9ff !important;
+  box-shadow: 0 0 12px rgba(0,217,255,.25) !important;
+}
+#lunettes-subcategories.categories button.active,
+#caps-subcategories.categories button.active {
+  background: #007bff !important;
+  color: #fff !important;
+  border: 1px solid #00d9ff !important;
+  box-shadow: 0 0 22px rgba(0,217,255,.75) !important;
+}
+#lunettes-subcategories.categories button:hover,
+#caps-subcategories.categories button:hover {
+  border-color: #00ffff !important;
+  box-shadow: 0 0 25px rgba(0,217,255,.85) !important;
+}
 </style>
