@@ -56,7 +56,7 @@ button.preorder-btn:hover{
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FENUA SELECT 2 — Thug Life</title>
+<title>FENUA SELECT 2 — Casquettes</title>
 <meta name="description" content="Fenua Select - La qualité • Le choix • Le prix. Découvrez notre sélection de produits à Tahiti.">
 <link rel="stylesheet" href="style.css?v=20261227-2">
 
@@ -1184,6 +1184,298 @@ html, body { overflow-x: clip; }
 }
 </style>
 
+
+<style id="fenua-product-card-reference-style">
+/* Cartes produits inspirées du visuel FENUA SELECT fourni */
+#products.grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+#products .product {
+  position: relative !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  border: 2px solid #18e8f2 !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  color: #071522 !important;
+  box-shadow: 0 0 10px rgba(0, 231, 245, .32), 0 8px 22px rgba(0, 0, 0, .25) !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+#products .product:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 0 18px rgba(0, 231, 245, .55), 0 12px 28px rgba(0, 0, 0, .28) !important;
+}
+#products .product-img {
+  position: relative !important;
+  flex: 0 0 205px !important;
+  height: 205px !important;
+  min-height: 205px !important;
+  padding: 12px !important;
+  background: #fff !important;
+  border: 0 !important;
+}
+#products .product-img img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+}
+#products .product-body {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  padding: 13px 14px 14px !important;
+  background: #fff !important;
+  color: #071522 !important;
+}
+#products .product .pill,
+#products .product .badge {
+  align-self: flex-start !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 25px !important;
+  padding: 5px 12px !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: #08dce8 !important;
+  color: #00141c !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+#products .product h3 {
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 2px 0 0 !important;
+  color: #071522 !important;
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+}
+#products .product p {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #53616d !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  overflow: visible !important;
+}
+#products .product .beauty-options,
+#products .product .beauty-option {
+  width: 100% !important;
+  margin: 2px 0 0 !important;
+  color: #172b38 !important;
+}
+#products .product label {
+  display: block !important;
+  margin: 0 0 5px !important;
+  color: #172b38 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+#products .product select,
+#products .product input:not([type="hidden"]) {
+  width: 100% !important;
+  min-height: 38px !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  border: 1px solid #b8dfe3 !important;
+  border-radius: 10px !important;
+  background: #f7fcfd !important;
+  color: #071522 !important;
+  font-size: 13px !important;
+}
+#products .product-bottom {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  margin-top: auto !important;
+  padding-top: 9px !important;
+}
+#products .product-bottom strong {
+  color: #087f8a !important;
+  font-size: 23px !important;
+  font-weight: 950 !important;
+  line-height: 1.1 !important;
+}
+#products .product-bottom button {
+  width: 100% !important;
+  min-height: 43px !important;
+  height: auto !important;
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(100deg, #04dce8, #00c8d8) !important;
+  color: #00141c !important;
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  box-shadow: 0 4px 12px rgba(0, 195, 210, .22) !important;
+}
+#products .product-bottom button:hover {
+  filter: brightness(1.06) !important;
+}
+#products .product-bottom button:disabled {
+  background: #687982 !important;
+  color: #fff !important;
+}
+@media (max-width: 1050px) {
+  #products.grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 700px) {
+  #products.grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 11px !important; }
+  #products .product { border-radius: 15px !important; }
+  #products .product-img { flex-basis: 145px !important; height: 145px !important; min-height: 145px !important; padding: 8px !important; }
+  #products .product-body { padding: 10px !important; gap: 6px !important; }
+  #products .product h3 { font-size: 13px !important; }
+  #products .product p { font-size: 10px !important; }
+  #products .product .pill,
+  #products .product .badge { min-height: 21px !important; padding: 4px 9px !important; font-size: 9px !important; }
+  #products .product-bottom strong { font-size: 18px !important; }
+  #products .product-bottom button { min-height: 38px !important; font-size: 11px !important; padding: 8px 9px !important; }
+  #products .product select { min-height: 34px !important; font-size: 11px !important; }
+}
+</style>
+
+<style id="bicolor-gallery-fix">
+.bicolor-color-preview{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bicolor-color-preview strong{color:#111;font-weight:800}
+.bicolor-color-preview button{border:1px solid #19cbe5;background:#e9fbff;color:#07566a;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+.bicolor-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:9px;width:100%}
+.bicolor-gallery[hidden]{display:none!important}
+.bicolor-thumb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:4px;border:1px solid #20cde3;border-radius:8px;background:#fff;color:#111;cursor:pointer}
+.bicolor-thumb img{display:block;width:100%;height:64px;object-fit:contain;background:#fff;border-radius:5px}
+.bicolor-thumb span{font-size:11px;font-weight:800;color:#111}
+@media(max-width:600px){.bicolor-gallery{gap:4px}.bicolor-thumb{padding:3px}.bicolor-thumb img{height:48px}.bicolor-thumb span{font-size:10px}}
+</style>
+\n
+<style id="lunettes-brand-button-style">
+.lunettes-subcategories button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-width: 145px !important;
+    min-height: 46px !important;
+    flex: 0 0 auto !important;
+    padding: 10px 18px !important;
+    overflow: visible !important;
+
+    background: #071a3d !important;
+    color: #ffffff !important;
+    border: 2px solid #008cff !important;
+    border-radius: 12px !important;
+
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+
+    box-shadow: 0 0 10px rgba(0, 140, 255, 0.35) !important;
+}
+
+.lunettes-subcategories button img {
+    display: none !important;
+}
+
+.lunettes-subcategories button.active {
+    background: #006eff !important;
+    color: #ffffff !important;
+    border-color: #00c8ff !important;
+    box-shadow: 0 0 18px rgba(0, 140, 255, 0.8) !important;
+}
+
+.lunettes-subcategories button:hover {
+    border-color: #00c8ff !important;
+    transform: translateY(-1px) !important;
+}
+</style>
+
+<style id="lunettes-brand-turquoise-final-fix">
+/* État sélectionné : bouton turquoise plein */
+#lunettes-subcategories.jewelry-audience-filters button.active,
+#lunettes-subcategories.categories button.active,
+#lunettes-subcategories button.active {
+  background: #13aeb8 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 2px solid #13aeb8 !important;
+  box-shadow: 0 3px 10px rgba(19,174,184,.28) !important;
+}
+#lunettes-subcategories button:not(.active) {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #13aeb8 !important;
+  border: 2px solid #13aeb8 !important;
+}
+</style>
+
+<style id="lunettes-cartes-arrondies">
+/* Arrondit toutes les cartes produits sans modifier leur contenu ni leur mise en page */
+#products .product, .grid .product, .product {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+}
+</style>
+
+<style id="uniforme-boutons-coloris">
+/* Même présentation pour tous les boutons « Voir les X coloris » */
+#products .bicolor-show-colors{
+  display:block !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  border-radius:9px !important;
+  padding:9px 12px !important;
+  background:#000 !important;
+  color:#fff !important;
+  font-weight:800 !important;
+  font-size:12px !important;
+  cursor:pointer !important;
+}
+</style>
+
+
+<style id="fenua-marques-bleu-electrique-override">
+/* Dernière règle volontairement placée après les anciens styles de marques. */
+#lunettes-subcategories button {
+  background: linear-gradient(145deg, #071a2d, #061326) !important;
+  border: 2px solid #168bff !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(22,139,255,.22) !important;
+}
+#lunettes-subcategories button.active {
+  background: linear-gradient(135deg, #087bdb, #168bff 58%, #0756b8) !important;
+  border: 2px solid #55c4ff !important;
+  box-shadow: 0 0 0 2px rgba(22,139,255,.22), 0 0 20px rgba(22,139,255,.5) !important;
+  color: #fff !important;
+}
+#lunettes-subcategories button:hover {
+  background: linear-gradient(145deg, #0b3155, #08213d) !important;
+  border-color: #55c4ff !important;
+  box-shadow: 0 0 16px rgba(22,139,255,.4) !important;
+}
+/* Le visuel SCVCN contient déjà un fond turquoise : on le décale vers le bleu. */
+#lunettes-subcategories button:nth-child(2) img {
+  filter: hue-rotate(28deg) saturate(1.08) !important;
+}
+</style>
+
 </head>
 <!-- ===== ZOOM PHOTO PRODUIT + ICONE + CLIC + MOLETTE ===== -->
 <style id="product-photo-zoom-final">
@@ -1478,6 +1770,11 @@ document.addEventListener("DOMContentLoaded", function () {
         </select>
       </label>
 
+      <label>🏷️ Marque
+        <select id="catalogBrandFilter">
+          <option value="">Toutes les marques</option>
+        </select>
+      </label>
       <label>💰 Prix
         <select id="catalogPriceFilter">
           <option value="all">Tous les prix</option>
@@ -1541,6 +1838,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div id="pagination-top" class="pagination" aria-label="Pagination des produits"></div>
 <div id="products" class="grid"></div>
+<div id="pagination-bottom" class="pagination" aria-label="Pagination des produits, bas de page"></div>
 
  <div class="photo-notice">
   📸 <strong>Photos non contractuelles.</strong>
@@ -1672,10 +1970,18 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
+<script src="produits.js"></script>
 <script>
 
-const products = [];
+const products = Array.isArray(window.FENUA_PRODUCTS) ? window.FENUA_PRODUCTS : [];
 
+function populateCatalogBrandFilter(){
+  const select = document.getElementById("catalogBrandFilter");
+  if(!select || !Array.isArray(products)) return;
+  const brands = [...new Set(products.map(p => String(p.brand || p.subcat || "").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+  select.innerHTML = '<option value="">Toutes les marques</option>' + brands.map(brand => `<option value="${brand.replace(/&/g,"&amp;").replace(/\"/g,"&quot;")}">${brand}</option>`).join("");
+}
+populateCatalogBrandFilter();
 
 let category="";
 let jewelryAudience="";
@@ -1773,11 +2079,13 @@ function setBeautyAudience(audience,btn){
 }
 
 let catalogFilterCategory = "";
+let catalogFilterBrand = "";
 let catalogFilterPrice = "all";
 let catalogFilterSort = "relevance";
 
 function applyCatalogFilters(){
   catalogFilterCategory = document.getElementById("catalogCategoryFilter")?.value || "";
+  catalogFilterBrand = document.getElementById("catalogBrandFilter")?.value || "";
   catalogFilterPrice = document.getElementById("catalogPriceFilter")?.value || "all";
   catalogFilterSort = document.getElementById("catalogSortFilter")?.value || "relevance";
   category = catalogFilterCategory;
@@ -1819,13 +2127,16 @@ function resetCatalogFilters(){
   if(beautyFilters) beautyFilters.hidden=true;
   document.querySelectorAll("#jewelry-audience-filters button, #beauty-audience-filters button").forEach(b=>b.classList.remove("active"));
   catalogFilterCategory = "";
+  catalogFilterBrand = "";
   catalogFilterPrice = "all";
   catalogFilterSort = "relevance";
   category = "";
   const cat=document.getElementById("catalogCategoryFilter");
+  const brand=document.getElementById("catalogBrandFilter");
   const price=document.getElementById("catalogPriceFilter");
   const sort=document.getElementById("catalogSortFilter");
   if(cat) cat.value="";
+  if(brand) brand.value="";
   if(price) price.value="all";
   if(sort) sort.value="relevance";
   document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
@@ -1836,6 +2147,55 @@ function resetCatalogFilters(){
 }
 
 
+
+function updateProductColor(productId, colorName){
+  const product = products.find(item => Number(item.id) === Number(productId));
+  if (!product || !Array.isArray(product.colors)) return;
+  const selected = product.colors.find(color => color.name === colorName);
+  if (!selected) return;
+  const mainImage = document.getElementById(`product-main-image-${productId}`);
+  const number = document.getElementById(`bicolor-color-number-${productId}`);
+  const gallery = document.getElementById(`bicolor-gallery-${productId}`);
+  // Lorsqu'un coloris est choisi depuis une miniature, on synchronise le menu
+  // sans remplacer la photo principale ni refermer la galerie.
+  if (!window.bicolorThumbSelecting) {
+    if (mainImage) {
+      mainImage.src = selected.image;
+      mainImage.alt = `${product.name} — coloris ${colorName}`;
+    }
+    if (number) number.textContent = `Coloris ${colorName}`;
+    if (gallery) gallery.hidden = true;
+  }
+  const selectedLabel = document.getElementById(`bicolor-selected-label-${productId}`);
+  if (selectedLabel) selectedLabel.textContent = `Coloris sélectionné : ${colorName}`;
+  const select = document.getElementById(`color-${productId}`);
+  if (select) select.value = colorName;
+  // Synchronise aussi le contour turquoise de la miniature avec le menu Couleur.
+  if (document.getElementById(`bicolor-gallery-${productId}`)) {
+    document.querySelectorAll(`#bicolor-gallery-${productId} .bicolor-thumb`).forEach(button => {
+      const image = button.querySelector('img');
+      const isSelected = button.getAttribute('aria-label') === `Sélectionner le coloris ${colorName}`;
+      button.classList.toggle('is-selected', isSelected);
+      button.setAttribute('aria-pressed', String(isSelected));
+    });
+  }
+}
+
+function resetProductColor(productId){
+  const product = products.find(item => Number(item.id) === Number(productId));
+  if (!product) return;
+  const mainImage = document.getElementById(`product-main-image-${productId}`);
+  const number = document.getElementById(`bicolor-color-number-${productId}`);
+  const select = document.getElementById(`color-${productId}`);
+  const gallery = document.getElementById(`bicolor-gallery-${productId}`);
+  if (mainImage) {
+    mainImage.src = product.image;
+    mainImage.alt = product.name;
+  }
+  if (number) number.textContent = "Choisis un coloris";
+  if (select) select.value = "";
+  if (gallery) gallery.hidden = false;
+}
 
 function renderProducts(){
 
@@ -1849,8 +2209,7 @@ function renderProducts(){
     if(productsContainer) productsContainer.innerHTML='<div class="catalog-empty-prompt" role="status">👆 Choisissez une catégorie ci-dessus pour découvrir les produits.</div>';
     const count=document.getElementById("catalog-result-count");
     if(count) count.textContent="Sélectionnez une catégorie";
-    const pagination=document.getElementById('pagination-top');
-    if(pagination) pagination.innerHTML='';
+    ['pagination-top','pagination-bottom'].forEach(id=>{const pagination=document.getElementById(id); if(pagination) pagination.innerHTML='';});
     return;
   }
 
@@ -1866,7 +2225,8 @@ function renderProducts(){
       if (p.cat !== activeCategory) return false;
     }
 
-    if (catalogSubcategory && p.subcat !== catalogSubcategory) return false;
+    if (catalogSubcategory && String(p.subcat || "").trim().toLowerCase() !== catalogSubcategory.trim().toLowerCase()) return false;
+    if (catalogFilterBrand && String(p.brand || p.subcat || "").trim() !== catalogFilterBrand) return false;
     if (sunglassesBrand) {
       const isSCVCN = /SCVCN/i.test(String(p.name || ""));
       if (sunglassesBrand === "SCVCN" && !isSCVCN) return false;
@@ -1918,21 +2278,30 @@ function renderProducts(){
 
         return `
 
-    <article class="product ${p.cat === "Précommande" ? "precommande-card" : ""}">
+    <article class="product product-id-${p.id} ${p.cat === "Précommande" ? "precommande-card" : ""}">
 
       <div class="product-img">
+        <button
+          type="button"
+          class="product-favorite${isProductFavorite(p.id) ? " is-active" : ""}"
+          onclick="toggleProductFavorite(this, ${p.id})"
+          aria-label="${isProductFavorite(p.id) ? "Retirer des favoris" : "Ajouter aux favoris"}"
+          aria-pressed="${isProductFavorite(p.id) ? "true" : "false"}"
+          title="Ajouter aux favoris">${isProductFavorite(p.id) ? "♥" : "♡"}</button>
         <img
+          id="product-main-image-${p.id}"
           src="${p.image}"
           alt="${p.name}"
           loading="lazy"
-          onerror="this.style.display='none';this.parentElement.textContent='${p.emoji}'"
+          onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span class=\'product-image-fallback\'>${p.emoji || 'Produit'}</span>')"
+          ${[200,202].includes(Number(p.id)) ? `onclick="openProductImage(${p.id})" style="cursor:zoom-in"` : ''}
         >
         ${outOfStockIds.has(p.id) ? '<div class="stock-overlay"><img src="images/rupture-de-stock.png" alt="Rupture de stock"></div>' : ''}
       </div>
 
       <div class="product-body">
 
-        <span class="pill">${p.cat}</span>
+        ${p.cat !== "Lunettes" ? `<span class="pill">${p.cat}</span>` : ""}
 
         <h3>${p.name}*</h3>
 
@@ -2037,15 +2406,32 @@ function renderProducts(){
                 <select
                   id="color-${p.id}"
                   class="color-select"
+                  onchange="updateProductColor(${p.id}, this.value)"
                 >
-                  ${p.colors.map(color => `
-                    <option value="${color}">
-                      ${color}
-                    </option>
-                  `).join('')}
+                  ${p.colors.map(color => {
+                    const colorName = typeof color === "string" ? color : color.name;
+                    return `
+                      <option value="${colorName}">
+                        ${colorName}
+                      </option>
+                    `;
+                  }).join('')}
                 </select>
 
               </div>
+              ${Array.isArray(p.colors) && p.colors.length && typeof p.colors[0] === "object" ? `
+                <div class="bicolor-color-preview">
+                  <span class="bicolor-selected-label" id="bicolor-selected-label-${p.id}" aria-live="polite">Coloris sélectionné : ${p.colors[0].name}</span>
+                  <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="bicolor-gallery-${p.id}" onclick="toggleBicolorColors(${p.id}, this)">Voir les ${p.colors.length} coloris</button>
+                </div>
+                <div class="bicolor-gallery" id="bicolor-gallery-${p.id}" hidden>
+                  ${p.colors.map(color => `
+                    <button type="button" class="bicolor-thumb" aria-label="Sélectionner le coloris ${color.name}" aria-pressed="false" onclick="selectBicolorColor(${p.id}, '${color.name}', this)">
+                      <img src="${color.image}" alt="${p.name} — coloris ${color.name}" loading="lazy">
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
             </div>
           `
           : ''
@@ -2272,25 +2658,24 @@ function goToPage(page){
 }
 
 function renderPagination(totalPages){
-  const pagination = document.getElementById('pagination-top');
-  if(!pagination) return;
+  const paginations = ['pagination-top','pagination-bottom']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  if(!paginations.length) return;
 
   if(totalPages <= 1){
-    pagination.innerHTML='';
+    paginations.forEach(pagination => pagination.innerHTML='');
     return;
   }
 
   let buttons='';
-
-  buttons += `<button type="button" class="page-btn page-prev" onclick="goToPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
-
+  buttons += `<button type="button" class="page-btn page-prev" onclick="goToPage(${currentPage-1})" ${currentPage===1?'disabled':''} aria-label="Page précédente">‹</button>`;
   for(let i=1;i<=totalPages;i++){
-    buttons += `<button type="button" class="page-btn ${i===currentPage?'active':''}" onclick="goToPage(${i})">${i}</button>`;
+    buttons += `<button type="button" class="page-btn ${i===currentPage?'active':''}" onclick="goToPage(${i})" ${i===currentPage?'aria-current="page"':''}>${i}</button>`;
   }
+  buttons += `<button type="button" class="page-btn page-next" onclick="goToPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''} aria-label="Page suivante">›</button>`;
 
-  buttons += `<button type="button" class="page-btn page-next" onclick="goToPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
-
-  pagination.innerHTML=buttons;
+  paginations.forEach(pagination => pagination.innerHTML=buttons);
 }
 
 
@@ -3809,6 +4194,925 @@ document.addEventListener("DOMContentLoaded",()=>{
   const target=document.getElementById("products"); if(target) setTimeout(()=>target.scrollIntoView({behavior:"smooth",block:"start"}),150);
 });
 </script>
+
+<style id="fenua-scvcn-reference-card-final">
+/* Dimensions et proportions calquées sur les cartes du visuel de référence. */
+#products.grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:18px!important;
+  align-items:stretch!important;
+}
+#products .product{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  height:306px!important;
+  min-height:306px!important;
+  overflow:hidden!important;
+  border:2px solid #16e5ee!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  color:#071522!important;
+  box-shadow:0 0 12px rgba(0,225,240,.34),0 7px 20px rgba(0,0,0,.22)!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#products .product:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 0 18px rgba(0,225,240,.52),0 10px 24px rgba(0,0,0,.25)!important;
+}
+#products .product-img{
+  position:relative!important;
+  flex:0 0 158px!important;
+  width:100%!important;
+  height:158px!important;
+  min-height:158px!important;
+  padding:9px 12px 5px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+}
+#products .product-img>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  padding:0!important;
+  object-fit:contain!important;
+}
+#products .product-favorite{
+  position:absolute!important;
+  z-index:5!important;
+  top:9px!important;
+  right:10px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  min-height:34px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.94)!important;
+  color:#101820!important;
+  font-family:Arial,sans-serif!important;
+  font-size:29px!important;
+  font-weight:400!important;
+  line-height:1!important;
+  box-shadow:0 1px 5px rgba(0,0,0,.12)!important;
+  cursor:pointer!important;
+}
+#products .product-favorite.is-active{color:#e60055!important;}
+#products .product-favorite:focus-visible{outline:3px solid #00cbd8!important;outline-offset:2px!important;}
+#products .product-body{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  gap:4px!important;
+  min-height:0!important;
+  padding:8px 13px 11px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  color:#071522!important;
+}
+#products .product-body>.pill{
+  align-self:flex-start!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:21px!important;
+  max-width:100%!important;
+  margin:0 0 2px!important;
+  padding:4px 10px!important;
+  border:0!important;
+  border-radius:18px!important;
+  background:#08dce8!important;
+  color:#00141c!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  line-height:1!important;
+}
+#products .product-body h3{
+  height:auto!important;
+  min-height:0!important;
+  margin:1px 0!important;
+  color:#071522!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  line-height:1.18!important;
+}
+#products .product-body>p{
+  max-height:30px!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  background:transparent!important;
+  color:#596873!important;
+  font-size:10px!important;
+  line-height:1.25!important;
+}
+#products .product-body label{
+  margin:2px 0 3px!important;
+  color:#172b38!important;
+  font-size:10px!important;
+  font-weight:800!important;
+}
+#products .product-body select,
+#products .product-body input:not([type="hidden"]){
+  width:100%!important;
+  min-height:29px!important;
+  height:29px!important;
+  padding:4px 8px!important;
+  border:1px solid #b8dfe3!important;
+  border-radius:8px!important;
+  background:#f7fcfd!important;
+  color:#071522!important;
+  font-size:11px!important;
+}
+#products .product-bottom{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  margin-top:auto!important;
+  padding-top:4px!important;
+}
+#products .product-bottom>strong{
+  color:#087f8a!important;
+  font-size:21px!important;
+  font-weight:950!important;
+  line-height:1.05!important;
+}
+#products .product-bottom>button{
+  width:100%!important;
+  min-height:38px!important;
+  height:38px!important;
+  padding:7px 10px!important;
+  border:0!important;
+  border-radius:24px!important;
+  background:linear-gradient(100deg,#08dce8,#00cbd8)!important;
+  color:#00141c!important;
+  font-size:13px!important;
+  font-weight:950!important;
+  line-height:1!important;
+  box-shadow:none!important;
+}
+#products .product-bottom>button:disabled{
+  background:#687982!important;
+  color:#fff!important;
+}
+#products .quantity-control{display:none!important;}
+@media(max-width:1050px){
+  #products.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-width:700px){
+  #products.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;}
+  #products .product{height:282px!important;min-height:282px!important;border-radius:15px!important;}
+  #products .product-img{flex-basis:138px!important;height:138px!important;min-height:138px!important;padding:8px!important;}
+  #products .product-body{padding:7px 9px 9px!important;gap:3px!important;}
+  #products .product-body h3{font-size:12px!important;}
+  #products .product-body>.pill{min-height:19px!important;font-size:9px!important;}
+  #products .product-bottom>strong{font-size:18px!important;}
+  #products .product-bottom>button{height:34px!important;min-height:34px!important;font-size:11px!important;}
+  #products .product-favorite{top:7px!important;right:7px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;font-size:26px!important;}
+}
+</style>
+<script id="fenua-product-favorites">
+function getProductFavorites(){
+  try { return JSON.parse(localStorage.getItem("fenuaSelectFavorites") || "[]"); }
+  catch(error){ return []; }
+}
+function isProductFavorite(id){
+  return getProductFavorites().includes(String(id));
+}
+function toggleProductFavorite(button,id){
+  const favorites=getProductFavorites();
+  const key=String(id);
+  const index=favorites.indexOf(key);
+  const active=index===-1;
+  if(active) favorites.push(key); else favorites.splice(index,1);
+  try { localStorage.setItem("fenuaSelectFavorites",JSON.stringify(favorites)); } catch(error){}
+  button.classList.toggle("is-active",active);
+  button.textContent=active?"♥":"♡";
+  button.setAttribute("aria-pressed",active?"true":"false");
+  button.setAttribute("aria-label",active?"Retirer des favoris":"Ajouter aux favoris");
+}
+document.addEventListener("DOMContentLoaded",function(){
+  document.querySelectorAll("#products .product-favorite").forEach(function(button){
+    const id=button.getAttribute("onclick").match(/,\s*(\d+)\s*\)/);
+    if(id && isProductFavorite(id[1])){
+      button.classList.add("is-active");
+      button.textContent="♥";
+      button.setAttribute("aria-pressed","true");
+      button.setAttribute("aria-label","Retirer des favoris");
+    }
+  });
+});
+</script>
+
+
+<style id="fenua-reference-card-polish">
+/* Carte produit : proportions, contraste et hiérarchie inspirés de la capture fournie */
+#products.grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:18px!important;
+  align-items:stretch!important;
+}
+#products .product{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  height:306px!important;
+  min-height:306px!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  border:2px solid #12dfe9!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  color:#071522!important;
+  box-shadow:0 0 12px rgba(0,225,240,.32),0 8px 22px rgba(0,0,0,.22)!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+#products .product:hover{
+  transform:translateY(-4px)!important;
+  box-shadow:0 0 20px rgba(0,225,240,.5),0 12px 26px rgba(0,0,0,.25)!important;
+}
+#products .product-img{
+  position:relative!important;
+  flex:0 0 158px!important;
+  width:100%!important;
+  height:158px!important;
+  min-height:158px!important;
+  padding:9px 12px 5px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+}
+#products .product-img>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  padding:0!important;
+  object-fit:contain!important;
+}
+#products .product-image-fallback{
+  display:flex!important;
+  width:100%!important;
+  height:100%!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#087f8a!important;
+  font-size:32px!important;
+}
+#products .product-favorite{
+  position:absolute!important;
+  top:9px!important;
+  right:10px!important;
+  z-index:20!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:36px!important;
+  height:36px!important;
+  min-width:36px!important;
+  min-height:36px!important;
+  padding:0 0 3px!important;
+  border:1px solid rgba(10,25,35,.12)!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.97)!important;
+  color:#101820!important;
+  font-family:Arial,sans-serif!important;
+  font-size:28px!important;
+  font-weight:500!important;
+  line-height:1!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.16)!important;
+  cursor:pointer!important;
+  transition:transform .16s ease,color .16s ease,background .16s ease!important;
+}
+#products .product-favorite:hover{transform:scale(1.09)!important;}
+#products .product-favorite.is-active{
+  color:#ed145b!important;
+  background:#fff!important;
+}
+#products .product-favorite:focus-visible{
+  outline:3px solid #00cbd8!important;
+  outline-offset:2px!important;
+}
+#products .product-body{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  min-height:0!important;
+  padding:8px 13px 11px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  color:#071522!important;
+}
+#products .product-body>.pill{
+  align-self:flex-start!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:21px!important;
+  margin:0 0 2px!important;
+  padding:4px 10px!important;
+  border:0!important;
+  border-radius:18px!important;
+  background:#08dce8!important;
+  color:#00141c!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  line-height:1!important;
+}
+#products .product-body h3{
+  height:auto!important;
+  min-height:0!important;
+  margin:1px 0!important;
+  color:#071522!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  line-height:1.2!important;
+}
+#products .product-body>p{
+  max-height:28px!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  background:transparent!important;
+  color:#596873!important;
+  font-size:10px!important;
+  line-height:1.3!important;
+}
+#products .product-body label{
+  margin:2px 0 3px!important;
+  color:#172b38!important;
+  font-size:10px!important;
+  font-weight:800!important;
+}
+#products .product-body select,
+#products .product-body input:not([type="hidden"]){
+  width:100%!important;
+  min-height:29px!important;
+  height:29px!important;
+  padding:4px 8px!important;
+  border:1px solid #b8dfe3!important;
+  border-radius:8px!important;
+  background:#f7fcfd!important;
+  color:#071522!important;
+  font-size:11px!important;
+}
+#products .product-bottom{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  margin-top:auto!important;
+  padding-top:4px!important;
+}
+#products .product-bottom>strong{
+  color:#087f8a!important;
+  font-size:21px!important;
+  font-weight:950!important;
+  line-height:1.05!important;
+}
+#products .product-bottom>button{
+  width:100%!important;
+  min-height:38px!important;
+  height:38px!important;
+  padding:7px 10px!important;
+  border:0!important;
+  border-radius:24px!important;
+  background:linear-gradient(100deg,#08dce8,#00cbd8)!important;
+  color:#00141c!important;
+  font-size:13px!important;
+  font-weight:950!important;
+  line-height:1!important;
+  box-shadow:none!important;
+}
+#products .product-bottom>button:disabled{
+  background:#687982!important;
+  color:#fff!important;
+}
+#products .quantity-control{display:none!important;}
+@media(max-width:1050px){
+  #products.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}
+@media(max-width:700px){
+  #products.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;}
+  #products .product{height:282px!important;min-height:282px!important;border-radius:15px!important;}
+  #products .product-img{flex-basis:138px!important;height:138px!important;min-height:138px!important;padding:8px!important;}
+  #products .product-body{padding:7px 9px 9px!important;gap:3px!important;}
+  #products .product-body h3{font-size:12px!important;}
+  #products .product-body>.pill{min-height:19px!important;font-size:9px!important;}
+  #products .product-bottom>strong{font-size:18px!important;}
+  #products .product-bottom>button{height:34px!important;min-height:34px!important;font-size:11px!important;}
+  #products .product-favorite{top:7px!important;right:7px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;font-size:25px!important;}
+}
+</style>
+
+
+<style id="fenua-product-price-black">
+#products .product-bottom > strong { color: #071522 !important; }
+</style>
+
+
+<style id="fenua-disable-product-zoom-cursor">
+/* Désactive l'effet loupe au survol des images produits sur ordinateur */
+@media (hover: hover) and (pointer: fine) {
+  #products .product-img,
+  #products .product-img img,
+  #products .product-img a {
+    cursor: default !important;
+    zoom: 1 !important;
+  }
+  #products .product-img img {
+    transform: none !important;
+  }
+}
+</style>
+
+
+<style id="fenua-compact-product-cards">
+/* Cartes compactes : photo et toutes les commandes restent visibles */
+#products.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+#products .product {
+  height: 270px !important;
+  min-height: 270px !important;
+}
+#products .product-img {
+  flex: 0 0 112px !important;
+  height: 112px !important;
+  min-height: 112px !important;
+  padding: 5px 10px !important;
+}
+#products .product-img > img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+#products .product-body {
+  gap: 4px !important;
+  padding: 6px 11px 9px !important;
+  overflow: visible !important;
+}
+#products .product-body h3 {
+  font-size: 14px !important;
+  line-height: 1.15 !important;
+}
+#products .product-body > p {
+  max-height: 24px !important;
+  font-size: 10px !important;
+}
+#products .product-body label {
+  margin: 1px 0 2px !important;
+  font-size: 10px !important;
+}
+#products .product-body select,
+#products .product-body input:not([type="hidden"]) {
+  min-height: 27px !important;
+  height: 27px !important;
+  padding: 3px 7px !important;
+  font-size: 10px !important;
+}
+#products .product-bottom {
+  gap: 5px !important;
+  padding-top: 2px !important;
+}
+#products .product-bottom > strong {
+  color: #071522 !important;
+  font-size: 18px !important;
+}
+#products .product-bottom > button {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+}
+@media (max-width: 1050px) {
+  #products.grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 700px) {
+  #products.grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  #products .product { height: 258px !important; min-height: 258px !important; }
+  #products .product-img {
+    flex-basis: 100px !important;
+    height: 100px !important;
+    min-height: 100px !important;
+    padding: 5px !important;
+  }
+  #products .product-body { padding: 5px 8px 8px !important; gap: 3px !important; }
+  #products .product-body h3 { font-size: 12px !important; }
+  #products .product-bottom > strong { font-size: 16px !important; }
+  #products .product-bottom > button { height: 30px !important; min-height: 30px !important; font-size: 10px !important; }
+}
+</style>
+
+
+<style id="fenua-card-fit-all-content">
+/* Cartes produits : hauteur automatique pour ne couper aucun contrôle */
+#products.grid { align-items: stretch !important; }
+#products .product {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#products .product-img {
+  flex: 0 0 150px !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  padding: 8px !important;
+}
+#products .product-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+#products .product-body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  gap: 6px !important;
+  padding: 10px !important;
+}
+#products .product h3 {
+  font-size: 14px !important;
+  line-height: 1.22 !important;
+  overflow-wrap: anywhere !important;
+}
+#products .product .beauty-options { margin-top: 2px !important; }
+#products .product label { margin-bottom: 3px !important; }
+#products .product select { min-height: 34px !important; padding: 6px 8px !important; }
+#products .bicolor-color-preview { margin-top: 5px !important; gap: 5px !important; }
+#products .bicolor-color-preview button { padding: 6px 9px !important; font-size: 11px !important; }
+#products .bicolor-gallery {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  margin-top: 5px !important;
+}
+#products .bicolor-thumb {
+  min-width: 0 !important;
+  padding: 3px !important;
+  gap: 2px !important;
+}
+#products .bicolor-thumb img {
+  width: 100% !important;
+  height: 48px !important;
+  object-fit: contain !important;
+}
+#products .bicolor-thumb span { font-size: 10px !important; line-height: 1.1 !important; }
+#products .product-bottom {
+  margin-top: 6px !important;
+  padding-top: 5px !important;
+  gap: 7px !important;
+}
+#products .product-bottom strong { font-size: 20px !important; }
+#products .product-bottom button { min-height: 38px !important; padding: 8px 10px !important; }
+#products .quantity-control { margin-top: 4px !important; }
+@media (max-width: 700px) {
+  #products.grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  #products .product-img { flex-basis: 112px !important; height: 112px !important; min-height: 112px !important; }
+  #products .product-body { padding: 8px !important; gap: 5px !important; }
+  #products .product h3 { font-size: 12px !important; }
+  #products .product-bottom strong { font-size: 17px !important; }
+  #products .product-bottom button { min-height: 34px !important; font-size: 11px !important; }
+  #products .bicolor-thumb img { height: 38px !important; }
+  #products .bicolor-thumb span { font-size: 9px !important; }
+}
+</style>
+
+
+<style id="fenua-turquoise-borders-no-numbers">
+/* Bordures turquoise uniquement sur les cartes et les vignettes */
+#products .product,
+#products .bicolor-thumb {
+  border: 1.5px solid #19b9c2 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* Retirer les numéros affichés sous les photos des coloris */
+#products .bicolor-thumb span {
+  display: none !important;
+}
+/* Garder une vignette propre sans espace réservé au numéro */
+#products .bicolor-thumb {
+  gap: 0 !important;
+}
+</style>
+
+
+<style id="fenua-mobile-cards-match-desktop">
+/* Mobile : conserver la même composition de carte que sur ordinateur,
+   en réduisant les dimensions sans masquer les éléments. */
+@media (max-width: 700px) {
+  #products.grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  #products .product {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 14px !important;
+  }
+  #products .product-img {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: clamp(125px, 35vw, 165px) !important;
+    min-height: 0 !important;
+    padding: 8px !important;
+  }
+  #products .product-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  #products .product-body {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px !important;
+    gap: 7px !important;
+  }
+  #products .product h3 {
+    font-size: clamp(12px, 3.4vw, 14px) !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #products .product label {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  #products .product select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 35px !important;
+    font-size: 12px !important;
+  }
+  #products .bicolor-color-preview {
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+  }
+  #products .bicolor-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+  #products .bicolor-thumb {
+    min-width: 0 !important;
+    padding: 3px !important;
+    border-radius: 7px !important;
+  }
+  #products .bicolor-thumb img {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(30px, 9vw, 42px) !important;
+    object-fit: contain !important;
+  }
+  #products .bicolor-thumb span {
+    display: none !important;
+  }
+  #products .product-bottom {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 7px !important;
+    margin-top: auto !important;
+    padding-top: 7px !important;
+  }
+  #products .product-bottom strong {
+    font-size: clamp(15px, 4vw, 18px) !important;
+    line-height: 1.15 !important;
+  }
+  #products .product-bottom button {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 8px 6px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+  }
+  #products .quantity-control {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+}
+@media (max-width: 360px) {
+  #products.grid { gap: 8px !important; }
+  #products .product-body { padding: 7px !important; }
+  #products .product h3 { font-size: 11.5px !important; }
+}
+</style>
+
+
+<style id="fenua-mobile-color-select-black">
+@media (max-width: 700px) {
+  #products .product select.color-select,
+  #products .product select#color-200 {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+  #products .product select.color-select option,
+  #products .product select#color-200 option {
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+}
+</style>
+
+
+<style id="fenua-add-button-mobile-fit">
+@media (max-width: 700px) {
+  #products .product,
+  #products .product * {
+    box-sizing: border-box !important;
+  }
+  #products .product-bottom {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #products .product-bottom > strong {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
+  #products .product-bottom > button {
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 10px 8px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  #products .product-bottom > button:disabled {
+    width: 100% !important;
+  }
+}
+</style>
+
+
+<style id="fenua-price-layout-desktop-only">
+@media (min-width: 701px) {
+  #products .product-bottom {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  #products .product-bottom > strong {
+    display: block !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  #products .product-bottom > button {
+    display: block !important;
+    position: static !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 118px !important;
+    max-width: 55% !important;
+    margin: 0 !important;
+  }
+}
+</style>
+
+
+<!-- Agrandissement de la photo principale et des coloris du produit 200 -->
+<div id="bicolor-lightbox-200" class="product-image-lightbox" aria-hidden="true" onclick="closeBicolorImage()">
+  <button type="button" class="product-image-lightbox-close" aria-label="Fermer" onclick="event.stopPropagation();closeBicolorImage()">×</button>
+  <img id="bicolor-lightbox-200-img" src="" alt="" onclick="event.stopPropagation()">
+</div>
+<style id="bicolor-lightbox-200-style">
+.product-image-lightbox{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.product-image-lightbox.is-open{display:flex}
+.product-image-lightbox img{display:block;max-width:min(94vw,1100px);max-height:90vh;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:12px;cursor:default}
+.product-image-lightbox-close{position:absolute;top:14px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:32px;line-height:1;cursor:pointer}
+#products .product img#product-main-image-200{cursor:zoom-in}
+#products .product-id-200{border-radius:16px!important;overflow:hidden!important}#products .product-id-200 .bicolor-show-colors{display:block;width:100%;border:0;border-radius:9px;padding:9px 12px;background:#000!important;color:#fff!important;font-weight:800;font-size:12px;cursor:pointer}
+#products .product-id-200 .bicolor-gallery[hidden]{display:none!important}
+#products .product .bicolor-selected-label{display:block;margin:0 0 6px;color:#111;font-size:12px!important;font-weight:700!important;line-height:1.3;text-align:left}
+.bicolor-thumb.is-selected{border:2px solid #13cbd3!important;background:#eaffff!important;box-shadow:0 0 0 1px #13cbd3!important}
+</style>
+<script>
+function toggleBicolorColors(productId, button){
+  const gallery = document.getElementById('bicolor-gallery-' + productId);
+  if (!gallery || !button) return;
+  const willOpen = gallery.hidden;
+  gallery.hidden = !willOpen;
+  button.setAttribute('aria-expanded', String(willOpen));
+  const product = products.find(item => Number(item.id) === Number(productId));
+  button.textContent = willOpen ? 'Masquer les coloris' : `Voir les ${product?.colors?.length || 0} coloris`;
+}
+
+function selectBicolorColor(productId, colorName, button){
+  const select = document.getElementById('color-' + productId);
+  if (select) {
+    window.bicolorThumbSelecting = true;
+    select.value = colorName;
+    select.dispatchEvent(new Event('input', {bubbles:true}));
+    select.dispatchEvent(new Event('change', {bubbles:true}));
+    window.bicolorThumbSelecting = false;
+  }
+  const product = products.find(item => Number(item.id) === Number(productId));
+  const selected = product?.colors?.find(color => color.name === colorName);
+  const mainImage = document.getElementById('product-main-image-' + productId);
+  if (selected && mainImage) {
+    mainImage.src = selected.image;
+    mainImage.alt = `${product.name} — coloris ${colorName}`;
+  }
+  const label = document.getElementById('bicolor-selected-label-' + productId);
+  if (label) label.textContent = 'Coloris sélectionné : ' + colorName;
+  const gallery = document.getElementById('bicolor-gallery-' + productId);
+  if (gallery) {
+    gallery.querySelectorAll('.bicolor-thumb').forEach(item => {
+      const isSelected = item.getAttribute('aria-label') === `Sélectionner le coloris ${colorName}`;
+      item.classList.toggle('is-selected', isSelected);
+      item.setAttribute('aria-pressed', String(isSelected));
+    });
+  }
+}
+</script>
+
+
+
+<!-- Agrandissement des photos principales des produits BI COLOR et MODEL 1 -->
+<div id="product-image-lightbox-global" class="product-image-lightbox" aria-hidden="true" onclick="closeProductImage()">
+  <button type="button" class="product-image-lightbox-close" aria-label="Fermer" onclick="event.stopPropagation();closeProductImage()">×</button>
+  <img id="product-image-lightbox-global-img" src="" alt="" onclick="event.stopPropagation()">
+</div>
+<script>
+function openProductImage(productId){
+  const product = products.find(item => Number(item.id) === Number(productId));
+  const mainImage = document.getElementById('product-main-image-' + productId);
+  const lightbox = document.getElementById('product-image-lightbox-global');
+  const image = document.getElementById('product-image-lightbox-global-img');
+  if (!product || !mainImage || !lightbox || !image) return;
+  image.src = mainImage.currentSrc || mainImage.src;
+  image.alt = mainImage.alt || product.name;
+  lightbox.classList.add('is-open');
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closeProductImage(){
+  const lightbox = document.getElementById('product-image-lightbox-global');
+  if (!lightbox) return;
+  lightbox.classList.remove('is-open');
+  lightbox.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', event => { if(event.key === 'Escape') closeProductImage(); });
+</script>
+
 </body>
 </html>
 
@@ -3816,3 +5120,171 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 
+
+<style id="product-200-match-product-201-dimensions">
+/* Les cartes 200 et 202 utilisent exactement les mêmes règles visuelles. */
+#products .product-id-200,
+#products .product-id-202{
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:100% !important;
+  margin:0 !important;
+  justify-self:stretch !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:hidden !important;
+  border-radius:16px !important;
+  background:#fff !important;
+}
+#products .product-id-200 .product-img,
+#products .product-id-202 .product-img{
+  flex:0 0 145px !important;
+  height:145px !important;
+  min-height:145px !important;
+  padding:7px !important;
+}
+#products .product-id-200 .product-body,
+#products .product-id-202 .product-body{
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  padding:8px !important;
+  gap:6px !important;
+}
+#products .product-id-200 .product-body h3,
+#products .product-id-202 .product-body h3{
+  font-size:14px !important;
+  line-height:1.25 !important;
+}
+#products .product-id-200 .bicolor-color-preview button,
+#products .product-id-202 .bicolor-color-preview button{
+  font-size:11px !important;
+  padding:7px 9px !important;
+}
+#products .product-id-200 .bicolor-gallery,
+#products .product-id-202 .bicolor-gallery{
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:4px !important;
+  margin:0 !important;
+}
+#products .product-id-200 .bicolor-thumb,
+#products .product-id-202 .bicolor-thumb{
+  min-width:0 !important;
+  padding:2px !important;
+  border-width:1.5px !important;
+  border-radius:8px !important;
+}
+#products .product-id-200 .bicolor-thumb img,
+#products .product-id-202 .bicolor-thumb img{height:42px !important;}
+#products .product-id-200 .bicolor-thumb span,
+#products .product-id-202 .bicolor-thumb span{display:none !important;}
+#products .product-id-200 .product-bottom,
+#products .product-id-202 .product-bottom{
+  box-sizing:border-box !important;
+  width:100% !important;
+  gap:5px !important;
+  margin:4px 0 0 !important;
+  padding:10px 12px 13px !important;
+}
+#products .product-id-200 .product-bottom > strong,
+#products .product-id-202 .product-bottom > strong{
+  display:block !important;
+  max-width:55% !important;
+  white-space:nowrap !important;
+  font-size:16px !important;
+}
+#products .product-id-200 .product-bottom > button,
+#products .product-id-202 .product-bottom > button{
+  min-width:0 !important;
+  min-height:36px !important;
+  padding:8px 11px !important;
+  font-size:11px !important;
+}
+#products .product-id-200 .bicolor-show-colors,
+#products .product-id-202 .bicolor-show-colors{
+  display:block !important;
+  width:100% !important;
+  border:0 !important;
+  border-radius:9px !important;
+  padding:9px 12px !important;
+  background:#000 !important;
+  color:#fff !important;
+  font-weight:800 !important;
+  font-size:12px !important;
+  cursor:pointer !important;
+}
+@media(max-width:700px){
+  #products .product-id-200,
+  #products .product-id-202{
+    width:100% !important;
+    max-width:none !important;
+    height:auto !important;
+    min-height:0 !important;
+  }
+  #products .product-id-200 .product-img,
+  #products .product-id-202 .product-img{
+    flex-basis:105px !important;
+    height:105px !important;
+    min-height:105px !important;
+    padding:5px !important;
+  }
+  #products .product-id-200 .product-body,
+  #products .product-id-202 .product-body{padding:7px !important;gap:5px !important;}
+  #products .product-id-200 .product-body h3,
+  #products .product-id-202 .product-body h3{font-size:11px !important;line-height:1.2 !important;}
+  #products .product-id-200 .bicolor-color-preview button,
+  #products .product-id-202 .bicolor-color-preview button{font-size:9px !important;padding:6px 7px !important;}
+  #products .product-id-200 .bicolor-thumb img,
+  #products .product-id-202 .bicolor-thumb img{height:31px !important;}
+  #products .product-id-200 .product-bottom,
+  #products .product-id-202 .product-bottom{
+    flex-wrap:wrap !important;
+    justify-content:space-between !important;
+    gap:5px !important;
+    padding:8px 7px 10px !important;
+  }
+  #products .product-id-200 .product-bottom > strong,
+  #products .product-id-202 .product-bottom > strong{font-size:13px !important;}
+  #products .product-id-200 .product-bottom > button,
+  #products .product-id-202 .product-bottom > button{min-height:32px !important;padding:7px 8px !important;font-size:9px !important;}
+}
+</style>
+
+<style id="bicolor-gallery-hidden-state-fix">
+/* Les miniatures restent masquees tant que le bouton n'a pas ete clique. */
+#products .product .bicolor-gallery[hidden],
+#products .product-id-200 .bicolor-gallery[hidden],
+#products .product-id-202 .bicolor-gallery[hidden]{
+  display:none !important;
+}
+</style>
+
+
+<style id="all-lunettes-cards-rounded-final">
+/* Même arrondi pour toutes les cartes lunettes, quelle que soit la marque. */
+#products > article.product,
+#products .product {
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  clip-path: inset(0 round 22px) !important;
+}
+#products .product-img:first-child {
+  border-top-left-radius: 20px !important;
+  border-top-right-radius: 20px !important;
+}
+@media (max-width: 600px) {
+  #products > article.product,
+  #products .product {
+    border-radius: 18px !important;
+    clip-path: inset(0 round 18px) !important;
+  }
+}
+</style>
+
+<style id="caps-electric-blue-final">
+#caps-subcategories.categories button:not(.active){border-color:#168bff!important;background:#071a2d!important;box-shadow:0 0 12px rgba(22,139,255,.25)!important;}
+#caps-subcategories.categories button.active,#caps-subcategories.categories button.active:hover{background:#006eff!important;border:2px solid #55aaff!important;box-shadow:0 0 20px rgba(0,110,255,.75)!important;}
+#caps-subcategories.categories button:not(.active):hover{border-color:#55aaff!important;}
+</style>
