@@ -2088,14 +2088,14 @@ function renderProducts(){
                 </select>
 
               </div>
-              ${Number(p.id) === 201 ? `
+              ${[201, 203].includes(Number(p.id)) ? `
                 <div class="bicolor-color-preview">
-                  <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="bicolor-gallery-${p.id}" onclick="toggleProductColors(${p.id}, this)">Voir les 4 coloris</button>
+                  <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="bicolor-gallery-${p.id}" onclick="toggleProductColors(${p.id}, this)">Voir les ${p.colors.length} coloris</button>
                 </div>
                 <div class="bicolor-gallery" id="bicolor-gallery-${p.id}" hidden>
                   ${p.colors.map(color => `
-                    <button type="button" class="bicolor-thumb" aria-label="Sélectionner le coloris ${color.name}" aria-pressed="false" onclick="selectSportUv400Color('${color.name}', this)">
-                      <img src="${color.image}" alt="Lunettes Sport UV400 — coloris ${color.name}" loading="lazy">
+                    <button type="button" class="bicolor-thumb" aria-label="Sélectionner le coloris ${color.name}" aria-pressed="false" onclick="selectSportUv400Color(${p.id}, '${color.name}', this)">
+                      <img src="${color.image}" alt="${p.name} — coloris ${color.name}" loading="lazy">
                     </button>
                   `).join('')}
                 </div>
@@ -4158,14 +4158,16 @@ function toggleProductColors(productId, button){
   const willOpen=gallery.hidden;
   gallery.hidden=!willOpen;
   button.setAttribute('aria-expanded', String(willOpen));
-  button.textContent=willOpen ? 'Masquer les coloris' : 'Voir les 4 coloris';
+  const product=products.find(item=>Number(item.id)===Number(productId));
+  const count=product && product.colors ? product.colors.length : 0;
+  button.textContent=willOpen ? 'Masquer les coloris' : `Voir les ${count} coloris`;
 }
-function selectSportUv400Color(colorName, button){
-  const select=document.getElementById('color-201');
+function selectSportUv400Color(productId, colorName, button){
+  const select=document.getElementById('color-'+productId);
   if(!select) return;
   select.value=colorName;
   select.dispatchEvent(new Event('change', {bubbles:true}));
-  document.querySelectorAll('#bicolor-gallery-201 .bicolor-thumb').forEach(item=>{
+  document.querySelectorAll('#bicolor-gallery-'+productId+' .bicolor-thumb').forEach(item=>{
     const active=item===button;
     item.classList.toggle('is-selected', active);
     item.setAttribute('aria-pressed', String(active));
@@ -4190,3 +4192,66 @@ function closeProductImage(){
 }
 document.addEventListener('keydown',function(event){if(event.key==='Escape') closeProductImage();});
 </script>
+
+
+<style id="product-201-203-identical-cards">
+/* Les produits 201 et 203 partagent exactement la même présentation. */
+#products .product-id-201, #products .product-id-203{
+  box-sizing:border-box !important; width:100% !important; max-width:none !important; min-width:0 !important;
+  margin:0 !important; padding:0 !important; display:flex !important; flex-direction:column !important;
+  overflow:hidden !important; border:1px solid #d8e5e8 !important; border-radius:20px !important;
+  background:#fff !important; color:#111 !important; box-shadow:0 3px 14px rgba(0,0,0,.08) !important;
+}
+#products .product-id-201::before, #products .product-id-203::before{display:none !important;content:none !important;}
+#products .product-id-201 .product-img, #products .product-id-203 .product-img{
+  position:relative !important; flex:0 0 190px !important; height:190px !important; min-height:190px !important;
+  padding:10px 20px 4px !important; margin:0 !important; border:0 !important; background:#fff !important;
+}
+#products .product-id-201 .product-img img, #products .product-id-203 .product-img img{
+  display:block !important; width:100% !important; height:100% !important; max-height:none !important; object-fit:contain !important; filter:none !important;
+}
+#products .product-id-201 .product-body, #products .product-id-203 .product-body{
+  display:flex !important; flex-direction:column !important; gap:6px !important; padding:7px 13px 13px !important; background:#fff !important; color:#111 !important;
+}
+#products .product-id-201 h3, #products .product-id-203 h3{
+  margin:0 0 7px !important; padding:0 !important; color:#111 !important; font-size:18px !important; line-height:1.25 !important; font-weight:800 !important;
+}
+#products .product-id-201 .product-body > p, #products .product-id-203 .product-body > p{display:none !important;}
+#products .product-id-201 .beauty-options, #products .product-id-203 .beauty-options{margin:0 !important; padding:0 !important; color:#111 !important;}
+#products .product-id-201 label, #products .product-id-203 label{color:#111 !important; font-size:13px !important; font-weight:700 !important;}
+#products .product-id-201 select.color-select, #products .product-id-203 select.color-select{
+  width:100% !important; height:43px !important; min-height:43px !important; padding:0 13px !important; color:#111 !important; -webkit-text-fill-color:#111 !important;
+  background:#f8fbfc !important; border:1px solid #cbd7dc !important; border-radius:12px !important; font-size:14px !important;
+}
+#products .product-id-201 .bicolor-color-preview, #products .product-id-203 .bicolor-color-preview{display:flex !important; justify-content:flex-end !important; margin:1px 0 0 !important;}
+#products .product-id-201 .bicolor-show-colors, #products .product-id-203 .bicolor-show-colors{
+  display:block !important; width:100% !important; border:0 !important; border-radius:12px !important; padding:9px 13px !important;
+  background:#071522 !important; color:#fff !important; font-size:13px !important; font-weight:800 !important; cursor:pointer !important;
+}
+#products .product-id-201 .bicolor-gallery, #products .product-id-203 .bicolor-gallery{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:7px !important; margin:0 !important; width:100% !important;}
+#products .product-id-201 .bicolor-gallery[hidden], #products .product-id-203 .bicolor-gallery[hidden]{display:none !important;}
+#products .product-id-201 .bicolor-thumb, #products .product-id-203 .bicolor-thumb{min-width:0 !important; padding:3px !important; border:2px solid #062b32 !important; border-radius:11px !important; background:#fff !important; color:#111 !important; cursor:pointer !important;}
+#products .product-id-201 .bicolor-thumb img, #products .product-id-203 .bicolor-thumb img{width:100% !important; height:55px !important; object-fit:contain !important;}
+#products .product-id-201 .bicolor-thumb.is-selected, #products .product-id-203 .bicolor-thumb.is-selected{border:2px solid #13cbd3 !important; background:#eaffff !important; box-shadow:0 0 0 1px #13cbd3 !important;}
+#products .product-id-201 .product-bottom, #products .product-id-203 .product-bottom{
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:space-between !important;
+  gap:10px !important; width:100% !important; margin-top:2px !important; padding:0 !important;
+}
+#products .product-id-201 .product-bottom > strong, #products .product-id-203 .product-bottom > strong{
+  flex:0 1 auto !important; width:auto !important; margin:0 !important; color:#111 !important; font-size:24px !important; line-height:1.1 !important; font-weight:900 !important; white-space:nowrap !important;
+}
+#products .product-id-201 .product-bottom > button, #products .product-id-203 .product-bottom > button{
+  flex:0 0 auto !important; width:auto !important; min-width:132px !important; max-width:none !important; min-height:44px !important; margin:0 !important; padding:10px 23px !important;
+  border:0 !important; border-radius:25px !important; background:#49cbd0 !important; color:#071522 !important; font-size:13px !important; font-weight:900 !important; text-transform:uppercase !important; white-space:nowrap !important;
+}
+#products .product-id-201 .quantity-control, #products .product-id-203 .quantity-control{display:none !important;}
+@media(max-width:700px){
+ #products .product-id-201 .product-img, #products .product-id-203 .product-img{height:190px !important;min-height:190px !important;flex-basis:190px !important;padding:7px !important;}
+ #products .product-id-201 .product-body, #products .product-id-203 .product-body{padding:7px !important;gap:5px !important;}
+ #products .product-id-201 h3, #products .product-id-203 h3{font-size:14px !important;}
+ #products .product-id-201 .bicolor-show-colors, #products .product-id-203 .bicolor-show-colors{font-size:11px !important;padding:7px 9px !important;}
+ #products .product-id-201 .bicolor-thumb img, #products .product-id-203 .bicolor-thumb img{height:42px !important;}
+ #products .product-id-201 .product-bottom > strong, #products .product-id-203 .product-bottom > strong{font-size:16px !important;}
+ #products .product-id-201 .product-bottom > button, #products .product-id-203 .product-bottom > button{min-width:0 !important;min-height:36px !important;padding:8px 11px !important;font-size:11px !important;}
+}
+</style>
