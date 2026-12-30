@@ -5163,3 +5163,12 @@ document.addEventListener('keydown', event => { if(event.key === 'Escape') close
   #products .product-id-202 .product-bottom > button{min-height:32px !important;padding:7px 8px !important;font-size:9px !important;}
 }
 </style>
+
+<style id="bicolor-gallery-hidden-state-fix">
+/* Les miniatures restent masquees tant que le bouton n'a pas ete clique. */
+#products .product .bicolor-gallery[hidden],
+#products .product-id-200 .bicolor-gallery[hidden],
+#products .product-id-202 .bicolor-gallery[hidden]{
+  display:none !important;
+}
+</style>
