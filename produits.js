@@ -176,7 +176,7 @@ window.FENUA_PRODUCTS = [
   cat: "Casquettes",
   subcat: "Volcom",
   brand: "VOLCOM",
-  name: "Casquette Volcom Mesh",
+  name: "Casquette VOLCOM Mesh",
   desc: "",
   price: 2000,
   image: "images/Volcom-4-casquettes.webp",
