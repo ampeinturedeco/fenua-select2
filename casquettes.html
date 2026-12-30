@@ -2301,7 +2301,7 @@ function renderProducts(){
 
       <div class="product-body">
 
-        ${p.cat !== "Lunettes" ? `<span class="pill">${p.cat}</span>` : ""}
+        ${p.cat !== "Lunettes" && p.cat !== "Casquettes" ? `<span class="pill">${p.cat}</span>` : ""}
 
         <h3>${p.name}*</h3>
 
