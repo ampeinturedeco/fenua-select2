@@ -116,7 +116,7 @@ window.FENUA_PRODUCTS = [
   name: "Lunettes de soleil Cyclisme UV400",
   desc: "",
   price: 2500,
-  image: "images/black_blue.webp",
+  image: "images/Lunettes de soleil Cyclisme UV400_4_couleurs.webp",
   colors: [
     { name: "Black Blue", image: "images/black_blue.webp" },
     { name: "Purple Violet", image: "images/purple_violet.webp" },
