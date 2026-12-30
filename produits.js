@@ -76,5 +76,20 @@ window.FENUA_PRODUCTS = [
       { name: "12", image: "images/model 12.webp" },
       { name: "13", image: "images/model 13.webp" }
     ]
+  },
+{
+    id: 204,
+    cat: "Lunettes",
+    subcat: "Autres marques",
+    brand: "AUTRES MARQUES",
+    name: "Lunettes de Motocross Anti-Poussière",
+    desc: "",
+    price: 3500,
+    image: "images/lunettes_motocross_3 modeles.webp",
+    colors: [
+      { name: "1", image: "images/lunettes_motocross_1.webp" },
+      { name: "2", image: "images/lunette_motocross_2.webp" },
+      { name: "3", image: "images/lunettes_motocross_3.webp" }
+    ]
   }
 ];
