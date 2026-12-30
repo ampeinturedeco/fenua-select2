@@ -1783,6 +1783,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div id="pagination-top" class="pagination" aria-label="Pagination des produits"></div>
 <div id="products" class="grid"></div>
+<div id="pagination-bottom" class="pagination" aria-label="Pagination des produits, bas de page"></div>
 
  <div class="photo-notice">
   📸 <strong>Photos non contractuelles.</strong>
@@ -2140,8 +2141,7 @@ function renderProducts(){
     if(productsContainer) productsContainer.innerHTML='<div class="catalog-empty-prompt" role="status">👆 Choisissez une catégorie ci-dessus pour découvrir les produits.</div>';
     const count=document.getElementById("catalog-result-count");
     if(count) count.textContent="Sélectionnez une catégorie";
-    const pagination=document.getElementById('pagination-top');
-    if(pagination) pagination.innerHTML='';
+    ['pagination-top','pagination-bottom'].forEach(id=>{const pagination=document.getElementById(id); if(pagination) pagination.innerHTML='';});
     return;
   }
 
@@ -2589,25 +2589,24 @@ function goToPage(page){
 }
 
 function renderPagination(totalPages){
-  const pagination = document.getElementById('pagination-top');
-  if(!pagination) return;
+  const paginations = ['pagination-top','pagination-bottom']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  if(!paginations.length) return;
 
   if(totalPages <= 1){
-    pagination.innerHTML='';
+    paginations.forEach(pagination => pagination.innerHTML='');
     return;
   }
 
   let buttons='';
-
-  buttons += `<button type="button" class="page-btn page-prev" onclick="goToPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
-
+  buttons += `<button type="button" class="page-btn page-prev" onclick="goToPage(${currentPage-1})" ${currentPage===1?'disabled':''} aria-label="Page précédente">‹</button>`;
   for(let i=1;i<=totalPages;i++){
-    buttons += `<button type="button" class="page-btn ${i===currentPage?'active':''}" onclick="goToPage(${i})">${i}</button>`;
+    buttons += `<button type="button" class="page-btn ${i===currentPage?'active':''}" onclick="goToPage(${i})" ${i===currentPage?'aria-current="page"':''}>${i}</button>`;
   }
+  buttons += `<button type="button" class="page-btn page-next" onclick="goToPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''} aria-label="Page suivante">›</button>`;
 
-  buttons += `<button type="button" class="page-btn page-next" onclick="goToPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
-
-  pagination.innerHTML=buttons;
+  paginations.forEach(pagination => pagination.innerHTML=buttons);
 }
 
 
