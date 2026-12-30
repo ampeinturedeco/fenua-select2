@@ -124,4 +124,22 @@ window.FENUA_PRODUCTS = [
     { name: "White Green", image: "images/white_green.webp" }
   ]
 },
+    {
+  id: 207,
+  cat: "Lunettes",
+  subcat: "Autres marques",
+  brand: "AUTRES MARQUES",
+  name: "Lunettes de soleil TR90 UV400",
+  desc: "",
+  price: 2500,
+  image: "images/TR90_4-7-8-9-10-11.webp",
+  colors: [
+    { name: "4", image: "images/TR90_4.webp" },
+    { name: "7", image: "images/TR90_7.webp" },
+    { name: "8", image: "images/TR90_8.webp" },
+    { name: "9", image: "images/TR90_9.webp" },
+    { name: "10", image: "images/TR90_10.webp" },
+    { name: "11", image: "images/TR90_11.webp" }
+  ]
+},
 ];
