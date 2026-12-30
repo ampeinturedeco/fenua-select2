@@ -91,5 +91,21 @@ window.FENUA_PRODUCTS = [
       { name: "2", image: "images/lunette_motocross_2.webp" },
       { name: "3", image: "images/lunettes_motocross_3.webp" }
     ]
-  }
+  },
+
+    {
+  id: 205,
+  cat: "Lunettes",
+  subcat: "Autres marques",
+  brand: "AUTRES MARQUES",
+  name: "Lunettes REXXAR UV400",
+  price: 2500,
+  image: "images/LUNETTES_REXXAR C1_C2_C3_C4_WEBP.webp",
+  colors: [
+    { name: "C1", image: "images/REXXAR C1.webp" },
+    { name: "C2", image: "images/REXXAR C2.webp" },
+    { name: "C3", image: "images/REXXAR C3.webp" },
+    { name: "C4", image: "images/REXXAR C4.webp" }
+  ]
+}
 ];
