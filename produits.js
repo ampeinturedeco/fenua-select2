@@ -163,11 +163,11 @@ window.FENUA_PRODUCTS = [
     { name: "Marron", image: "images/marron.webp" },
     { name: "Noir", image: "images/noir.webp" },
     { name: "Noir (Mesh)", image: "images/noir_mesh.webp" },
-    { name: "Noir / Blanc", image: "images/noir-blanc(1).webp" },
+    { name: "Noir / Blanc", image: "images/noir-blanc.webp" },
     { name: "Rouge", image: "images/rouge.webp" },
     { name: "Rouge / Blanc", image: "images/rouge_blanc.webp" },
     { name: "Rouge / Bleu", image: "images/rouge_bleu.webp" },
-    { name: "Rouge / Noir", image: "images/rouge-noir(1).webp" },
+    { name: "Rouge / Noir", image: "images/rouge-noir.webp" },
     { name: "Vert olive", image: "images/vert_olive.webp" }
   ]
 },
