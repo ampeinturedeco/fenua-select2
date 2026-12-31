@@ -176,15 +176,15 @@ window.FENUA_PRODUCTS = [
   cat: "Casquettes",
   subcat: "Volcom",
   brand: "VOLCOM",
-  name: "Casquette VOLCOM Mesh",
+  name: "Casquette VOLCOM Trucker",
   desc: "",
   price: 2000,
-  image: "images/Volcom-4-casquettes.webp",
+  image: "images/volcom_trucker_collection.webp",
   colors: [
-    { name: "Bleu", image: "images/Volcom-bleu.webp" },
-    { name: "Noir", image: "images/Volcom-noir.webp" },
-    { name: "Orange", image: "images/Volcom-orange.webp" },
-    { name: "Vert", image: "images/Volcom-vert.webp" }
+    { name: "Bleu", image: "images/volcom_street_nocturne_bleu.webp" },
+    { name: "Noir", image: "images/volcom_skate_underground_noir.webp" },
+    { name: "Orange", image: "images/volcom_urban_grunge_orange.webp" },
+    { name: "Vert", image: "images/volcom_black_white_vert.webp" }
   ]
 },
     {
