@@ -233,4 +233,24 @@ window.FENUA_PRODUCTS = [
     { name: "Noir / Violet", image: "images/metal_mulisha_noir_violet.webp" }
   ]
 },
+    {
+  id: 213,
+  cat: "Casquettes",
+  subcat: "Autres marques",
+  brand: "AUTRES MARQUES",
+  name: "Casquettes Aigle Mexicain Trucker",
+  desc: "",
+  price: 3500,
+  image: "images/aigle_mexicain_collection.webp",
+  colors: [
+    { name: "Gris foncé", image: "images/aigle_mexicain_gris_fonce.webp" },
+    { name: "Blanc", image: "images/aigle_mexicain_blanc.webp" },
+    { name: "Rouge", image: "images/aigle_mexicain_rouge.webp" },
+    { name: "Beige", image: "images/aigle_mexicain_beige.webp" },
+    { name: "Rose", image: "images/aigle_mexicain_rose.webp" },
+    { name: "Gris", image: "images/aigle_mexicain_gris.webp" },
+    { name: "Vert", image: "images/aigle_mexicain_vert.webp" },
+    { name: "Noir", image: "images/aigle_mexicain_noir.webp" }
+  ]
+},
 ];
