@@ -1748,6 +1748,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" onclick="setCatalogSubcategory('Thug life',this)"><img src="images/marque-thug-life-blanc-transparent.webp" alt="" loading="lazy"> Thug Life</button>
     <button type="button" onclick="setCatalogSubcategory('Volcom',this)"><img src="images/marque-volcom-blanc-transparent.webp" alt="" loading="lazy"> Volcom</button>
     <button type="button" onclick="setCatalogSubcategory('Metal Mulisha',this)"><img src="images/marque-metal-mulisha-blanc-transparent.webp" alt="" loading="lazy"> Metal Mulisha</button>
+    <button type="button" class="caps-autres-marques" onclick="setCatalogSubcategory('Autres marques',this)"><span>AUTRES MARQUES</span></button>
   </div>
   <div id="clothing-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Sous-catégories vêtements et accessoires">
     <button type="button" onclick="setCatalogSubcategory('Teeshirts',this)">👕 Teeshirts</button>
@@ -5892,6 +5893,18 @@ document.addEventListener('keydown', event => { if(event.key === 'Escape') close
 #products > article.product.product-id-209 .bicolor-gallery > button.bicolor-thumb.is-selected,
 #products > article.product.product-id-209 .bicolor-gallery > button.bicolor-thumb:focus-visible {
   outline:2px solid #b66aff!important;outline-offset:2px!important;box-shadow:0 0 6px #b66aff!important;
+}
+</style>
+<style id="fenua-caps-autres-marques">
+#caps-subcategories button.caps-autres-marques > span {
+  display:block!important;
+  color:#fff!important;
+  font-size:clamp(16px,2vw,23px)!important;
+  font-weight:900!important;
+  line-height:1.12!important;
+  letter-spacing:.2px!important;
+  text-align:center!important;
+  text-shadow:0 2px 8px rgba(0,0,0,.35)!important;
 }
 </style>
 </body>
