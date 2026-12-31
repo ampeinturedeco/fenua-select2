@@ -187,4 +187,18 @@ window.FENUA_PRODUCTS = [
     { name: "Vert", image: "images/Volcom-vert.webp" }
   ]
 },
+    {
+  id: 210,
+  cat: "Casquettes",
+  subcat: "Thug Life",
+  brand: "THUG LIFE",
+  name: "Casquettes THUG LIFE Edition Spéciale",
+  desc: "",
+  price: 3500,
+  image: "images/Thuglife_ Edition speciale.webp",
+  colors: [
+    { name: "Camouflage Noir", image: "images/camouflage_noir.webp" },
+    { name: "Camouflage Noir / Blanc", image: "images/camouflage_noir_blanc.webp" }
+  ]
+},
 ];
