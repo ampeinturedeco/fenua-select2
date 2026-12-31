@@ -5381,5 +5381,64 @@ document.addEventListener('keydown', event => { if(event.key === 'Escape') close
   #products > article.product.product-id-208:has(.bicolor-gallery:not([hidden])) {grid-column:1/-1;}
 }
 </style>
+<style id="fenua-thug-life-visuel-seul">
+/* THUG LIFE classique : le fichier image contient déjà tout le design. */
+#products > article.product.product-id-208,
+#products > article.product.product-id-208:hover {
+  background:none!important;background-image:none!important;background-color:transparent!important;
+  border:none!important;border-radius:0!important;box-shadow:none!important;
+  outline:none!important;clip-path:none!important;filter:none!important;
+  transform:none!important;overflow:visible!important;padding:0!important;
+  color:#fff!important;
+}
+#products > article.product.product-id-208::before,
+#products > article.product.product-id-208::after {
+  content:none!important;display:none!important;
+}
+#products > article.product.product-id-208 > .product-img {
+  background:none!important;border:none!important;box-shadow:none!important;
+  padding:0!important;border-radius:0!important;max-width:none!important;
+}
+#products > article.product.product-id-208:has(.bicolor-gallery:not([hidden])) > .product-img {
+  max-width:420px!important;
+}
+#products > article.product.product-id-208 > .product-img > img,
+#products > article.product.product-id-208:hover > .product-img > img {
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  filter:none!important;background:transparent!important;mix-blend-mode:normal!important;
+  object-fit:contain!important;
+}
+#products > article.product.product-id-208 > .product-body,
+#products > article.product.product-id-208 .beauty-options,
+#products > article.product.product-id-208 .beauty-option,
+#products > article.product.product-id-208 .bicolor-color-preview,
+#products > article.product.product-id-208 .bicolor-gallery,
+#products > article.product.product-id-208 .product-bottom {
+  background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;
+}
+#products > article.product.product-id-208 > .product-body {
+  padding:10px 0 0!important;
+}
+#products > article.product.product-id-208 h3,
+#products > article.product.product-id-208 label,
+#products > article.product.product-id-208 .bicolor-selected-label,
+#products > article.product.product-id-208 .quantity-label {
+  color:#fff!important;text-shadow:0 1px 3px #000!important;
+}
+#products > article.product.product-id-208 .color-select {
+  color:#111!important;background:#fff!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;outline:none!important;filter:none!important;transform:none!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb > img {
+  border:0!important;border-radius:0!important;filter:none!important;background:transparent!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb.is-selected,
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb:focus-visible {
+  outline:2px solid #ff3030!important;outline-offset:2px!important;box-shadow:0 0 6px #ff3030!important;
+}
+</style>
 </body>
 </html>
