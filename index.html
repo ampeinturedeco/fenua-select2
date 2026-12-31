@@ -3936,19 +3936,57 @@ document.addEventListener("DOMContentLoaded", function () {
 @media(max-width:420px){.sport-uv400-card .sport-uv400-color img{height:45px}}
 </style>
 <style id="fenua-thug-life-208">
-/* Uniquement les 17 coloris SnapBack classiques, produit 208. */
-#products .product-id-208 .bicolor-gallery[hidden] {display:none!important;}
-#products .product-id-208 .bicolor-gallery:not([hidden]) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:10px 0!important;}
-#products .product-id-208 .bicolor-thumb {display:block!important;width:100%!important;min-width:0!important;aspect-ratio:1;padding:0!important;border:2px solid transparent!important;border-radius:9px!important;background:#111!important;overflow:hidden!important;box-shadow:none!important;cursor:pointer;}
-#products .product-id-208 .bicolor-thumb img {display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:1;object-fit:contain!important;mix-blend-mode:normal!important;border-radius:7px!important;padding:0!important;background:transparent!important;}
-#products .product-id-208 .bicolor-thumb.is-selected,#products .product-id-208 .bicolor-thumb:focus-visible {border-color:#ff3030!important;box-shadow:0 0 8px #ff3030!important;outline:2px solid #fff;outline-offset:-3px;}
-#products .product-id-208 .bicolor-show-colors {width:100%;min-height:36px;cursor:pointer;background:#080808!important;color:#fff!important;border:1px solid #e93030!important;border-radius:22px!important;font-weight:800;}
-#products .product-id-208 .bicolor-selected-label {display:block;font-size:12px;font-weight:700;margin:6px 0;}
-#products .product-id-208 .product-img > img {mix-blend-mode:normal!important;object-fit:contain!important;}
-#products .product-id-208:has(.bicolor-gallery:not([hidden])) {grid-column:span 2;}
+/* THUG LIFE classique : 17 cartes carrées, indépendantes des tailles des boutons. */
+#products > article.product.product-id-208 {height:auto!important;min-height:0!important;max-height:none!important;}
+#products > article.product.product-id-208 > .product-img {
+  width:100%!important;max-width:420px!important;aspect-ratio:1/1!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  flex:0 0 auto!important;position:relative!important;box-sizing:border-box!important;
+  margin:0 auto!important;padding:9px!important;display:block!important;
+}
+#products > article.product.product-id-208 > .product-img > img {
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  max-width:100%!important;max-height:none!important;object-fit:contain!important;
+  padding:0!important;mix-blend-mode:normal!important;border-radius:10px!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery[hidden] {display:none!important;}
+#products > article.product.product-id-208 .bicolor-gallery:not([hidden]) {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;align-items:start!important;gap:10px!important;
+  width:100%!important;max-width:100%!important;margin:10px 0!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb {
+  position:relative!important;display:block!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:1/1!important;flex:none!important;align-self:start!important;
+  padding:0!important;margin:0!important;border:2px solid transparent!important;
+  border-radius:10px!important;background:#101010!important;overflow:hidden!important;
+  box-shadow:none!important;cursor:pointer;line-height:0!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb::before {
+  content:""!important;display:block!important;width:100%!important;padding-top:100%!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb > img {
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  max-width:none!important;object-fit:contain!important;aspect-ratio:1/1!important;
+  mix-blend-mode:normal!important;padding:0!important;margin:0!important;
+  border-radius:7px!important;background:transparent!important;
+}
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb.is-selected,
+#products > article.product.product-id-208 .bicolor-gallery > button.bicolor-thumb:focus-visible {
+  border-color:#ff3030!important;box-shadow:0 0 8px #ff3030!important;outline:2px solid #fff;outline-offset:-3px;
+}
+#products > article.product.product-id-208 .bicolor-show-colors {
+  width:100%!important;min-height:36px!important;cursor:pointer;background:#080808!important;
+  color:#fff!important;border:1px solid #e93030!important;border-radius:22px!important;font-weight:800!important;
+}
+#products > article.product.product-id-208 .bicolor-selected-label {display:block;font-size:12px;font-weight:700;margin:6px 0;}
+#products > article.product.product-id-208:has(.bicolor-gallery:not([hidden])) {grid-column:span 2;}
 @media(max-width:700px){
-#products .product-id-208 .bicolor-gallery:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;}
-#products .product-id-208:has(.bicolor-gallery:not([hidden])) {grid-column:1/-1;}
+  #products > article.product.product-id-208 .bicolor-gallery:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;}
+  #products > article.product.product-id-208:has(.bicolor-gallery:not([hidden])) {grid-column:1/-1;}
 }
 </style>
 </body>
