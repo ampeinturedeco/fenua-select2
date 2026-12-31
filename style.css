@@ -903,3 +903,24 @@ input,select,textarea{accent-color:#22e6ed !important}
   .categories.main-categories .category-icon{width:40px !important;height:40px !important;flex-basis:40px !important}
   .categories.main-categories .category-label{font-size:12px !important}
 }
+
+/* FENUA SELECT — Fond mobile fixe, motifs sans recadrage */
+@media (max-width: 768px) {
+  html { background-color: #03111b !important; }
+  body {
+    background: transparent !important;
+    position: relative;
+    isolation: isolate;
+  }
+  body::before {
+    content: "" !important;
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    opacity: 1 !important;
+    background: #03111b url("images/fond-mobile.webp") center top / 100% auto repeat-y !important;
+  }
+  body::after { content: none !important; display: none !important; }
+}
