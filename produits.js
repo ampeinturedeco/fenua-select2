@@ -201,4 +201,18 @@ window.FENUA_PRODUCTS = [
     { name: "Camouflage Noir / Blanc", image: "images/camouflage_noir_blanc.webp" }
   ]
 },
+    {
+  id: 211,
+  cat: "Casquettes",
+  subcat: "Volcom",
+  brand: "VOLCOM",
+  name: "Casquettes VOLCOM snapBack 2 colors",
+  desc: "",
+  price: 3500,
+  image: "images/volcom_snapback_noir_gris.webp",
+  colors: [
+    { name: "Noir", image: "images/volcom_noir.webp" },
+    { name: "Gris / Noir", image: "images/volcom_gris_noir.webp" }
+  ]
+},
 ];
