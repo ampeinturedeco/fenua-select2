@@ -1668,9 +1668,10 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </div>
 
+<script src="produits.js"></script>
 <script>
 
-const products = [
+const fallbackProducts = [
   {
     id: 201,
     cat: "Lunettes",
@@ -1689,6 +1690,39 @@ const products = [
     }
   }
 ];
+
+const products = Array.isArray(window.FENUA_PRODUCTS) ? window.FENUA_PRODUCTS.map(p => {
+  if (!Array.isArray(p.colors) || !p.colors.length || typeof p.colors[0] !== 'object') return p;
+  return {...p, colors:p.colors.map(c=>c.name), colorImages:Object.fromEntries(p.colors.map(c=>[c.name,c.image]))};
+}) : fallbackProducts;
+
+function toggleThugColors(button){
+  const gallery = document.getElementById('thug-gallery-208');
+  if (!gallery) return;
+  gallery.hidden = !gallery.hidden;
+  button.setAttribute('aria-expanded', String(!gallery.hidden));
+  button.textContent = gallery.hidden ? 'Voir les 17 coloris' : 'Masquer les coloris';
+}
+function chooseThugColor(index){
+  const product = products.find(p=>Number(p.id)===208);
+  if (!product || !product.colors[index]) return;
+  const color = product.colors[index];
+  const select = document.getElementById('color-208');
+  const gallery = document.getElementById('thug-gallery-208');
+  if (select) select.value = color;
+  const article = select?.closest('article');
+  const image = article?.querySelector('.product-img > img');
+  if (image && product.colorImages[color]) {
+    image.src=product.colorImages[color];
+    image.alt=product.name+' — '+color;
+  }
+  const label = document.getElementById('thug-label-208');
+  if(label) label.textContent='Coloris sélectionné : '+color;
+  gallery?.querySelectorAll('button').forEach((button,i)=>{
+    button.classList.toggle('is-selected',i===index);
+    button.setAttribute('aria-pressed',String(i===index));
+  });
+}
 
 
 let category="";
@@ -1880,7 +1914,7 @@ function renderProducts(){
       if (p.cat !== activeCategory) return false;
     }
 
-    if (catalogSubcategory && p.subcat !== catalogSubcategory) return false;
+    if (catalogSubcategory && String(p.subcat || "").trim().toLowerCase() !== catalogSubcategory.trim().toLowerCase()) return false;
     if (sunglassesBrand) {
       const isSCVCN = /SCVCN/i.test(String(p.name || ""));
       if (sunglassesBrand === "SCVCN" && !isSCVCN) return false;
@@ -1932,7 +1966,7 @@ function renderProducts(){
 
         return `
 
-    <article class="product ${p.cat === "Précommande" ? "precommande-card" : ""}">
+    <article class="product product-id-${p.id} ${p.cat === "Précommande" ? "precommande-card" : ""}">
 
       <div class="product-img">
         <img
@@ -2061,6 +2095,7 @@ function renderProducts(){
                 <select
                   id="color-${p.id}"
                   class="color-select"
+                  ${Number(p.id) === 208 ? `onchange="chooseThugColor(this.selectedIndex)"` : ""}
                 >
                   ${p.colors.map(color => `
                     <option value="${color}">
@@ -2075,6 +2110,20 @@ function renderProducts(){
           : ''
         }
 
+
+        ${Number(p.id) === 208 && p.colorImages ? `
+          <div class="bicolor-color-preview">
+            <span class="bicolor-selected-label" id="thug-label-208" aria-live="polite">Coloris sélectionné : ${p.colors[0]}</span>
+            <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="thug-gallery-208" onclick="toggleThugColors(this)">Voir les ${p.colors.length} coloris</button>
+          </div>
+          <div class="bicolor-gallery" id="thug-gallery-208" hidden>
+            ${p.colors.map((color,i)=>`
+                <button type="button" class="bicolor-thumb${i===0 ? ' is-selected' : ''}" aria-label="Sélectionner le coloris ${color}" aria-pressed="${i===0}" onclick="chooseThugColor(${i})">
+                  <img src="${p.colorImages[color]}" alt="${p.name} — coloris ${color}" loading="lazy">
+                </button>
+            `).join('')}
+          </div>
+        ` : ''}
 
         <!-- ===== MOTIF ===== -->
         ${
@@ -3867,7 +3916,7 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.addEventListener("click", function () {
       const category = this.dataset.category || this.getAttribute("data-cat") || this.textContent.trim();
       const match = Object.keys(map).find(name => category.includes(name));
-      syncBrands(match || "");
+      if (match) syncBrands(match);
     });
   });
   syncBrands("");
@@ -3885,6 +3934,22 @@ document.addEventListener("DOMContentLoaded", function () {
 .sport-uv400-card .sport-uv400-color.active{border:2px solid #12bfc8;background:#eaffff}
 .sport-uv400-card .product-bottom button{background:#13cbd3!important;color:#06232a!important;font-weight:800}
 @media(max-width:420px){.sport-uv400-card .sport-uv400-color img{height:45px}}
+</style>
+<style id="fenua-thug-life-208">
+/* Uniquement les 17 coloris SnapBack classiques, produit 208. */
+#products .product-id-208 .bicolor-gallery[hidden] {display:none!important;}
+#products .product-id-208 .bicolor-gallery:not([hidden]) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:10px 0!important;}
+#products .product-id-208 .bicolor-thumb {display:block!important;width:100%!important;min-width:0!important;aspect-ratio:1;padding:0!important;border:2px solid transparent!important;border-radius:9px!important;background:#111!important;overflow:hidden!important;box-shadow:none!important;cursor:pointer;}
+#products .product-id-208 .bicolor-thumb img {display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:1;object-fit:contain!important;mix-blend-mode:normal!important;border-radius:7px!important;padding:0!important;background:transparent!important;}
+#products .product-id-208 .bicolor-thumb.is-selected,#products .product-id-208 .bicolor-thumb:focus-visible {border-color:#ff3030!important;box-shadow:0 0 8px #ff3030!important;outline:2px solid #fff;outline-offset:-3px;}
+#products .product-id-208 .bicolor-show-colors {width:100%;min-height:36px;cursor:pointer;background:#080808!important;color:#fff!important;border:1px solid #e93030!important;border-radius:22px!important;font-weight:800;}
+#products .product-id-208 .bicolor-selected-label {display:block;font-size:12px;font-weight:700;margin:6px 0;}
+#products .product-id-208 .product-img > img {mix-blend-mode:normal!important;object-fit:contain!important;}
+#products .product-id-208:has(.bicolor-gallery:not([hidden])) {grid-column:span 2;}
+@media(max-width:700px){
+#products .product-id-208 .bicolor-gallery:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;}
+#products .product-id-208:has(.bicolor-gallery:not([hidden])) {grid-column:1/-1;}
+}
 </style>
 </body>
 </html>
