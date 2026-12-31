@@ -58,7 +58,7 @@ button.preorder-btn:hover{
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fenua Select | La qualité • Le choix • Le prix</title>
 <meta name="description" content="Fenua Select - La qualité • Le choix • Le prix. Découvrez notre sélection de produits à Tahiti.">
-<link rel="stylesheet" href="style.css?v=20261231-mobile-1">
+<link rel="stylesheet" href="style.css?v=20261227-2">
 
 <style id="commande-premium-2026">
 /* ===== PRESENTATION PREMIUM DE LA ZONE COMMANDE ===== */
@@ -2096,7 +2096,7 @@ function renderProducts(){
                 <select
                   id="color-${p.id}"
                   class="color-select"
-                  ${[208,210,212].includes(Number(p.id)) ? `onchange="chooseThugColor(${p.id},this.selectedIndex)"` : ""}
+                  ${[208,210,211,212].includes(Number(p.id)) ? `onchange="chooseThugColor(${p.id},this.selectedIndex)"` : ""}
                 >
                   ${p.colors.map(color => `
                     <option value="${color}">
@@ -2112,7 +2112,7 @@ function renderProducts(){
         }
 
 
-        ${[208,210,212].includes(Number(p.id)) && p.colorImages ? `
+        ${[208,210,211,212].includes(Number(p.id)) && p.colorImages ? `
           <div class="bicolor-color-preview">
             <span class="bicolor-selected-label" id="thug-label-${p.id}" aria-live="polite">Coloris sélectionné : ${p.colors[0]}</span>
             <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="thug-gallery-${p.id}" onclick="toggleThugColors(${p.id},this)">Voir les ${p.colors.length} coloris</button>
@@ -4274,6 +4274,120 @@ document.addEventListener("DOMContentLoaded", function () {
 #products > article.product.product-id-212 .bicolor-gallery > button.bicolor-thumb.is-selected,
 #products > article.product.product-id-212 .bicolor-gallery > button.bicolor-thumb:focus-visible {
   outline:2px solid #ff3030!important;outline-offset:2px!important;box-shadow:0 0 6px #ff3030!important;
+}
+</style>
+
+<style id="fenua-volcom-211">
+/* VOLCOM : 2 cartes carrées, indépendantes des tailles des boutons. */
+#products > article.product.product-id-211 {height:auto!important;min-height:0!important;max-height:none!important;}
+#products > article.product.product-id-211 > .product-img {
+  width:100%!important;max-width:420px!important;aspect-ratio:1/1!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  flex:0 0 auto!important;position:relative!important;box-sizing:border-box!important;
+  margin:0 auto!important;padding:9px!important;display:block!important;
+}
+#products > article.product.product-id-211 > .product-img > img {
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  max-width:100%!important;max-height:none!important;object-fit:contain!important;
+  padding:0!important;mix-blend-mode:normal!important;border-radius:10px!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery[hidden] {display:none!important;}
+#products > article.product.product-id-211 .bicolor-gallery:not([hidden]) {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;align-items:start!important;gap:10px!important;
+  width:100%!important;max-width:100%!important;margin:10px 0!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb {
+  position:relative!important;display:block!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:1/1!important;flex:none!important;align-self:start!important;
+  padding:0!important;margin:0!important;border:2px solid transparent!important;
+  border-radius:10px!important;background:#101010!important;overflow:hidden!important;
+  box-shadow:none!important;cursor:pointer;line-height:0!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb::before {
+  content:""!important;display:block!important;width:100%!important;padding-top:100%!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb > img {
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  max-width:none!important;object-fit:contain!important;aspect-ratio:1/1!important;
+  mix-blend-mode:normal!important;padding:0!important;margin:0!important;
+  border-radius:7px!important;background:transparent!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb.is-selected,
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb:focus-visible {
+  border-color:#b9ee34!important;box-shadow:0 0 8px #b9ee34!important;outline:2px solid #fff;outline-offset:-3px;
+}
+#products > article.product.product-id-211 .bicolor-show-colors {
+  width:100%!important;min-height:36px!important;cursor:pointer;background:#080808!important;
+  color:#fff!important;border:1px solid #a8d52c!important;border-radius:22px!important;font-weight:800!important;
+}
+#products > article.product.product-id-211 .bicolor-selected-label {display:block;font-size:12px;font-weight:700;margin:6px 0;}
+#products > article.product.product-id-211:has(.bicolor-gallery:not([hidden])) {grid-column:span 2;}
+@media(max-width:700px){
+  #products > article.product.product-id-211 .bicolor-gallery:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;}
+  #products > article.product.product-id-211:has(.bicolor-gallery:not([hidden])) {grid-column:1/-1;}
+}
+</style>
+<style id="fenua-volcom-visuel-seul">
+/* VOLCOM : le fichier image contient déjà tout le design. */
+#products > article.product.product-id-211,
+#products > article.product.product-id-211:hover {
+  background:none!important;background-image:none!important;background-color:transparent!important;
+  border:none!important;border-radius:0!important;box-shadow:none!important;
+  outline:none!important;clip-path:none!important;filter:none!important;
+  transform:none!important;overflow:visible!important;padding:0!important;
+  color:#fff!important;
+}
+#products > article.product.product-id-211::before,
+#products > article.product.product-id-211::after {
+  content:none!important;display:none!important;
+}
+#products > article.product.product-id-211 > .product-img {
+  background:none!important;border:none!important;box-shadow:none!important;
+  padding:0!important;border-radius:0!important;max-width:none!important;
+}
+#products > article.product.product-id-211:has(.bicolor-gallery:not([hidden])) > .product-img {
+  max-width:420px!important;
+}
+#products > article.product.product-id-211 > .product-img > img,
+#products > article.product.product-id-211:hover > .product-img > img {
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  filter:none!important;background:transparent!important;mix-blend-mode:normal!important;
+  object-fit:contain!important;
+}
+#products > article.product.product-id-211 > .product-body,
+#products > article.product.product-id-211 .beauty-options,
+#products > article.product.product-id-211 .beauty-option,
+#products > article.product.product-id-211 .bicolor-color-preview,
+#products > article.product.product-id-211 .bicolor-gallery,
+#products > article.product.product-id-211 .product-bottom {
+  background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;
+}
+#products > article.product.product-id-211 > .product-body {
+  padding:10px 0 0!important;
+}
+#products > article.product.product-id-211 h3,
+#products > article.product.product-id-211 label,
+#products > article.product.product-id-211 .bicolor-selected-label,
+#products > article.product.product-id-211 .quantity-label {
+  color:#fff!important;text-shadow:0 1px 3px #000!important;
+}
+#products > article.product.product-id-211 .color-select {
+  color:#111!important;background:#fff!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;outline:none!important;filter:none!important;transform:none!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb > img {
+  border:0!important;border-radius:0!important;filter:none!important;background:transparent!important;
+}
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb.is-selected,
+#products > article.product.product-id-211 .bicolor-gallery > button.bicolor-thumb:focus-visible {
+  outline:2px solid #b9ee34!important;outline-offset:2px!important;box-shadow:0 0 6px #b9ee34!important;
 }
 </style>
 </body>
