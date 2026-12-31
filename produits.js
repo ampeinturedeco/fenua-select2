@@ -215,4 +215,22 @@ window.FENUA_PRODUCTS = [
     { name: "Gris / Noir", image: "images/volcom_gris_noir.webp" }
   ]
 },
+    {
+  id: 212,
+  cat: "Casquettes",
+  subcat: "Metal Mulisha",
+  brand: "METAL MULISHA",
+  name: "Casquettes METAL MULISHA SnapBack",
+  desc: "",
+  price: 3500,
+  image: "images/metal_mulisha_collection.webp",
+  colors: [
+    { name: "Camouflage / Rouge", image: "images/metal_mulisha_camouflage_rouge.webp" },
+    { name: "Noir / Blanc", image: "images/metal_mulisha_noir_blanc.webp" },
+    { name: "Noir / Blanc / Rouge", image: "images/metal_mulisha_noir_blanc_rouge.webp" },
+    { name: "Noir / Rouge", image: "images/metal_mulisha_noir_rouge.webp" },
+    { name: "Noir / Vert", image: "images/metal_mulisha_noir_vert.webp" },
+    { name: "Noir / Violet", image: "images/metal_mulisha_noir_violet.webp" }
+  ]
+},
 ];
