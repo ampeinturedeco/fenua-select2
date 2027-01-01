@@ -1294,7 +1294,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function setupProductImage(container) {
-    if (!container || container.dataset.zoomReady === '1') return;
+    if (!container || container.closest('.product-id-215') || container.dataset.zoomReady === '1') return;
     container.dataset.zoomReady = '1';
 
     container.addEventListener('mousemove', function(e) {
@@ -1348,6 +1348,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener('click', function(e) {
     if (!pcOnly()) return;
     const container = e.target.closest('.product-img');
+    if (container && container.closest('.product-id-215')) return;
     if (container) {
       const img = container.querySelector('img');
       if (img && img.src) {
@@ -1370,6 +1371,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener('click', function(e) {
     if (pcOnly()) return;
     const container = e.target.closest('.product-img');
+    if (container && container.closest('.product-id-215')) return;
     if (!container) return;
     const img = container.querySelector('img');
     if (img && img.src) {
@@ -1480,11 +1482,8 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" onclick="setCatalogSubcategory('Teeshirts',this)">👕 Teeshirts</button>
     <button type="button" onclick="setCatalogSubcategory('Sweet à capuche',this)">🧥 Sweet à capuche</button>
   </div>
-  <div id="multimedia-subcategories" class="categories jewelry-audience-filters" hidden aria-label="Sous-catégories multimédia et téléphonie">
-    <button type="button" onclick="setCatalogSubcategory('Montres connectées',this)">⌚ Montres connectées</button>
-  </div>
 
-  <div id="catalog-filter-box" class="catalog-filter-box">
+<div id="catalog-filter-box" class="catalog-filter-box">
     <div class="catalog-filter-title">🔎 Filtrer le catalogue</div>
     <div class="catalog-filter-grid">
       <label>🗂️ Catégorie
@@ -2071,7 +2070,7 @@ function renderProducts(){
 
       <div class="product-body">
 
-        <span class="pill">${p.cat}</span>
+        ${Number(p.id) === 215 ? "" : `<span class="pill">${p.cat}</span>`}
 
         <h3>${p.name}*</h3>
 
@@ -6503,6 +6502,13 @@ document.addEventListener("DOMContentLoaded", function () {
 #products > article.product.product-id-215 .quantity-buttons .qty-btn {
   border-color:#ff9500!important;box-shadow:0 0 7px rgba(255,149,0,.35)!important;
 }
+</style>
+<style id="fenua-montre-215-no-zoom">
+#products > article.product.product-id-215 > .product-img,
+#products > article.product.product-id-215 > .product-img > img {
+  cursor:default!important;transform:none!important;scale:1!important;transition:none!important;
+}
+#products > article.product.product-id-215 .bicolor-thumb > img {transform:none!important;scale:1!important;}
 </style>
 </body>
 </html>
