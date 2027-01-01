@@ -2278,7 +2278,7 @@ function renderProducts(){
 
         return `
 
-    <article class="product product-id-${p.id} ${p.cat === "Précommande" ? "precommande-card" : ""}">
+    <article class="product product-id-${p.id} catalogue-quantity-enabled ${p.cat === "Précommande" ? "precommande-card" : ""}">
 
       <div class="product-img">
         <button
@@ -2578,21 +2578,6 @@ function renderProducts(){
 
 
         <!-- ===== PRIX / QUANTITÉ / AJOUTER ===== -->
-
-   <div class="product-bottom">
-
-  <strong id="price-${p.id}">${money(firstPrice)}</strong>
-
-  <button
-    class="${outOfStockIds.has(p.id) ? 'out-of-stock-btn' : ''}"
-    onclick="add(${p.id})"
-    ${outOfStockIds.has(p.id) ? 'disabled' : ''}>
-    ${outOfStockIds.has(p.id) ? "🔴 RUPTURE DE STOCK" : "Ajouter"}
-  </button>
-
-</div>
-
-
           <div class="quantity-control">
 
             <span class="quantity-label">
@@ -2612,7 +2597,7 @@ function renderProducts(){
 
               <span
                 id="qty-${p.id}"
-                class="qty-value"
+                class="qty-value" aria-live="polite" aria-atomic="true"
               >
                 1
               </span>
@@ -2629,6 +2614,22 @@ function renderProducts(){
             </div>
 
           </div>
+
+   <div class="product-bottom">
+
+  <strong id="price-${p.id}">${money(firstPrice)}</strong>
+
+  <button
+    class="${outOfStockIds.has(p.id) ? 'out-of-stock-btn' : ''}"
+    onclick="add(${p.id})"
+    ${outOfStockIds.has(p.id) ? 'disabled' : ''}>
+    ${outOfStockIds.has(p.id) ? "🔴 RUPTURE DE STOCK" : "Ajouter"}
+  </button>
+
+</div>
+
+
+
 
 
 
@@ -5113,6 +5114,52 @@ function closeProductImage(){
 document.addEventListener('keydown', event => { if(event.key === 'Escape') closeProductImage(); });
 </script>
 
+<style id="fenua-catalogue-quantity-stepper">
+/* Quantité avant l'ajout au panier — toutes les cartes du catalogue. */
+#products > article.product.catalogue-quantity-enabled {
+  height:auto!important;min-height:0!important;max-height:none!important;
+}
+#products > article.product.catalogue-quantity-enabled .quantity-control {
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  justify-content:center!important;align-items:center!important;gap:6px 10px!important;
+  width:100%!important;max-width:100%!important;margin:8px 0 4px!important;padding:0!important;
+}
+#products > article.product.catalogue-quantity-enabled .quantity-label {
+  font-weight:800!important;font-size:12px!important;line-height:1.3!important;
+}
+#products > article.product.catalogue-quantity-enabled .quantity-buttons {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;flex:0 0 auto!important;
+}
+#products > article.product.catalogue-quantity-enabled .quantity-buttons .qty-btn {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;
+  height:36px!important;min-height:36px!important;max-height:36px!important;padding:0!important;
+  border:1px solid #20eaff!important;border-radius:10px!important;
+  background:#071a2d!important;color:#fff!important;font-size:22px!important;
+  font-weight:800!important;line-height:1!important;box-shadow:0 0 7px rgba(32,234,255,.3)!important;
+  cursor:pointer!important;
+}
+#products > article.product.catalogue-quantity-enabled .quantity-buttons .qty-btn:focus-visible {
+  outline:2px solid #fff!important;outline-offset:2px!important;
+}
+#products > article.product.catalogue-quantity-enabled .qty-value {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:28px!important;height:34px!important;padding:0 5px!important;
+  border-radius:8px!important;background:#fff!important;color:#111!important;
+  font-size:16px!important;font-weight:800!important;line-height:1!important;
+}
+@media(max-width:700px) {
+  #products > article.product.catalogue-quantity-enabled .quantity-control {gap:4px 8px!important;}
+  #products > article.product.catalogue-quantity-enabled .quantity-buttons .qty-btn {
+    flex-basis:34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+  }
+}
+#products > article.product.catalogue-quantity-enabled > .product-body {
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+}
+</style>
 </body>
 </html>
 
