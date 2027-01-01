@@ -253,4 +253,20 @@ window.FENUA_PRODUCTS = [
     { name: "Noir", image: "images/aigle_mexicain_noir.webp" }
   ]
 },
+    {
+  id: 214,
+  cat: "Casquettes",
+  subcat: "Autres marques",
+  brand: "AUTRES MARQUES",
+  name: "Casquettes M Mexique SnapBack",
+  desc: "",
+  price: 3500,
+  image: "images/m_mexique_collection.webp",
+  colors: [
+    { name: "Beige / Rouge", image: "images/m_mexique_beige_rouge.webp" },
+    { name: "Vert / Rouge", image: "images/m_mexique_vert_rouge.webp" },
+    { name: "Rouge / Vert", image: "images/m_mexique_rouge_vert.webp" },
+    { name: "Bleu ciel / Rose", image: "images/m_mexique_bleu_ciel_rose.webp" }
+  ]
+},
 ];
