@@ -274,7 +274,7 @@ window.FENUA_PRODUCTS = [
   cat: "Montres connectées",
   subcat: "Montres connectées",
   brand: "FENUA SELECT",
-  name: "Montre connectée",
+  name: "Montre connectée H9 PRO MAX",
   desc: "Appels Bluetooth, notifications, suivi santé et sport au poignet ! Écran tactile 2,01″, compatible Android et iOS, jusqu’à 2 jours d’autonomie.",
   price: 5500,
   image: "images/montre-connectee-3-coloris.webp",
