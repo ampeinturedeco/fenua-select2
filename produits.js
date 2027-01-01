@@ -269,4 +269,19 @@ window.FENUA_PRODUCTS = [
     { name: "Bleu ciel / Rose", image: "images/m_mexique_bleu_ciel_rose.webp" }
   ]
 },
+{
+  id: 215,
+  cat: "Montres connectées",
+  subcat: "Montres connectées",
+  brand: "FENUA SELECT",
+  name: "Montre connectée",
+  desc: "Appels Bluetooth, notifications, suivi santé et sport au poignet ! Écran tactile 2,01″, compatible Android et iOS, jusqu’à 2 jours d’autonomie.",
+  price: 5500,
+  image: "images/montre-connectee-3-coloris.webp",
+  colors: [
+    { name: "Argentée", image: "images/montre-connectee-argentee.webp" },
+    { name: "Noire", image: "images/montre-connectee-noire.webp" },
+    { name: "Rose", image: "images/montre-connectee-rose.webp" }
+  ]
+},
 ];
