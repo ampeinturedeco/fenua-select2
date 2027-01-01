@@ -1294,7 +1294,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function setupProductImage(container) {
-    if (!container || container.closest('.product-id-215') || container.dataset.zoomReady === '1') return;
+    if (!container || container.closest('.product-category-casquettes') || container.closest('.product-id-215') || container.dataset.zoomReady === '1') return;
     container.dataset.zoomReady = '1';
 
     container.addEventListener('mousemove', function(e) {
@@ -1348,6 +1348,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener('click', function(e) {
     if (!pcOnly()) return;
     const container = e.target.closest('.product-img');
+    if (container && container.closest('.product-category-casquettes') && e.target !== container.querySelector('img')) return;
     if (container && container.closest('.product-id-215') && e.target !== container.querySelector('img')) return;
     if (container) {
       const img = container.querySelector('img');
@@ -1371,6 +1372,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener('click', function(e) {
     if (pcOnly()) return;
     const container = e.target.closest('.product-img');
+    if (container && container.closest('.product-category-casquettes') && e.target !== container.querySelector('img')) return;
     if (container && container.closest('.product-id-215') && e.target !== container.querySelector('img')) return;
     if (!container) return;
     const img = container.querySelector('img');
@@ -2049,7 +2051,7 @@ function renderProducts(){
 
         return `
 
-    <article class="product product-id-${p.id} catalogue-quantity-enabled ${p.cat === "Précommande" ? "precommande-card" : ""}">
+    <article class="product product-id-${p.id} catalogue-quantity-enabled ${p.cat === "Casquettes" ? "product-category-casquettes" : ""} ${p.cat === "Précommande" ? "precommande-card" : ""}">
 
       <div class="product-img">
         ${[200,201,202,203,204,205,206,207,215].includes(Number(p.id)) ? `<button
@@ -2074,7 +2076,7 @@ function renderProducts(){
 
         <h3>${p.name}*</h3>
 
-        <p>${p.desc}</p>
+        ${p.cat === "Casquettes" ? "" : `<p>${p.desc}</p>`}
 
         ${Number(p.id) === 36 && p.extraImage ? `
           <div class="product-size-guide" style="margin:10px 0;width:100%;">
@@ -6510,6 +6512,15 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 #products > article.product.product-id-215 > .product-img > img {cursor:zoom-in!important;}
 #products > article.product.product-id-215 .bicolor-thumb > img {transform:none!important;scale:1!important;}
+</style>
+<style id="fenua-casquettes-no-description-no-zoom">
+#products > article.product.product-category-casquettes > .product-body > p { display:none!important; }
+#products > article.product.product-category-casquettes > .product-img,
+#products > article.product.product-category-casquettes > .product-img > img {
+  cursor:default!important;transform:none!important;scale:1!important;transition:none!important;
+}
+#products > article.product.product-category-casquettes > .product-img > img { cursor:zoom-in!important; }
+#products > article.product.product-category-casquettes .bicolor-thumb > img { transform:none!important;scale:1!important; }
 </style>
 </body>
 </html>
