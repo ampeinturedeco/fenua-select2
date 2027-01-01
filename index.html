@@ -2052,7 +2052,7 @@ function renderProducts(){
     <article class="product product-id-${p.id} catalogue-quantity-enabled ${p.cat === "Précommande" ? "precommande-card" : ""}">
 
       <div class="product-img">
-        ${[200,202].includes(Number(p.id)) ? `<button
+        ${[200,202,204].includes(Number(p.id)) ? `<button
           type="button"
           class="product-favorite${isProductFavorite(p.id) ? " is-active" : ""}"
           onclick="toggleProductFavorite(this, ${p.id})"
@@ -2185,7 +2185,7 @@ function renderProducts(){
                 <select
                   id="color-${p.id}"
                   class="color-select"
-                  ${[200,202,208,209,210,211,212,213,214].includes(Number(p.id)) ? `onchange="chooseThugColor(${p.id},this.selectedIndex)"` : ""}
+                  ${[200,202,204,208,209,210,211,212,213,214].includes(Number(p.id)) ? `onchange="chooseThugColor(${p.id},this.selectedIndex)"` : ""}
                 >
                   ${p.colors.map(color => `
                     <option value="${color}">
@@ -2201,7 +2201,7 @@ function renderProducts(){
         }
 
 
-        ${[200,202,208,209,210,211,212,213,214].includes(Number(p.id)) && p.colorImages ? `
+        ${[200,202,204,208,209,210,211,212,213,214].includes(Number(p.id)) && p.colorImages ? `
           <div class="bicolor-color-preview">
             <span class="bicolor-selected-label" id="thug-label-${p.id}" aria-live="polite">Coloris sélectionné : ${p.colors[0]}</span>
             <button type="button" class="bicolor-show-colors" aria-expanded="false" aria-controls="thug-gallery-${p.id}" onclick="toggleThugColors(${p.id},this)">Voir les ${p.colors.length} coloris</button>
@@ -5211,5 +5211,191 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 </style>
 
+<style id="fenua-motocross-204">
+/* Motocross : 3 coloris carrés, indépendants des tailles des boutons. */
+#products > article.product.product-id-204 {height:auto!important;min-height:0!important;max-height:none!important;}
+#products > article.product.product-id-204 > .product-img {
+  width:100%!important;max-width:420px!important;aspect-ratio:1/1!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  flex:0 0 auto!important;position:relative!important;box-sizing:border-box!important;
+  margin:0 auto!important;padding:9px!important;display:block!important;
+}
+#products > article.product.product-id-204 > .product-img > img {
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  max-width:100%!important;max-height:none!important;object-fit:contain!important;
+  padding:0!important;mix-blend-mode:normal!important;border-radius:10px!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery[hidden] {display:none!important;}
+#products > article.product.product-id-204 .bicolor-gallery:not([hidden]) {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;align-items:start!important;gap:10px!important;
+  width:100%!important;max-width:100%!important;margin:10px 0!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb {
+  position:relative!important;display:block!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:1/1!important;flex:none!important;align-self:start!important;
+  padding:0!important;margin:0!important;border:2px solid transparent!important;
+  border-radius:10px!important;background:#101010!important;overflow:hidden!important;
+  box-shadow:none!important;cursor:pointer;line-height:0!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb::before {
+  content:""!important;display:block!important;width:100%!important;padding-top:100%!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb > img {
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+  max-width:none!important;object-fit:contain!important;aspect-ratio:1/1!important;
+  mix-blend-mode:normal!important;padding:0!important;margin:0!important;
+  border-radius:7px!important;background:transparent!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb.is-selected,
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb:focus-visible {
+  border-color:#c7fa00!important;box-shadow:0 0 8px #c7fa00!important;outline:2px solid #fff;outline-offset:-3px;
+}
+#products > article.product.product-id-204 .bicolor-show-colors {
+  width:100%!important;min-height:36px!important;cursor:pointer;background:#080808!important;
+  color:#fff!important;border:1px solid #c7fa00!important;border-radius:22px!important;font-weight:800!important;
+}
+#products > article.product.product-id-204 .bicolor-selected-label {display:block;font-size:12px;font-weight:700;margin:6px 0;}
+#products > article.product.product-id-204:has(.bicolor-gallery:not([hidden])) {grid-column:span 2;}
+@media(max-width:700px){
+  #products > article.product.product-id-204 .bicolor-gallery:not([hidden]) {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;}
+  #products > article.product.product-id-204:has(.bicolor-gallery:not([hidden])) {grid-column:1/-1;}
+}
+</style>
+<style id="fenua-motocross-204-visuel-seul">
+/* Motocross : le fichier image contient déjà tout le design. */
+#products > article.product.product-id-204,
+#products > article.product.product-id-204:hover {
+  background:none!important;background-image:none!important;background-color:transparent!important;
+  border:none!important;border-radius:0!important;box-shadow:none!important;
+  outline:none!important;clip-path:none!important;filter:none!important;
+  transform:none!important;overflow:visible!important;padding:0!important;
+  color:#fff!important;
+}
+#products > article.product.product-id-204::before,
+#products > article.product.product-id-204::after {
+  content:none!important;display:none!important;
+}
+#products > article.product.product-id-204 > .product-img {
+  background:none!important;border:none!important;box-shadow:none!important;
+  padding:0!important;border-radius:0!important;max-width:none!important;
+}
+#products > article.product.product-id-204:has(.bicolor-gallery:not([hidden])) > .product-img {
+  max-width:420px!important;
+}
+#products > article.product.product-id-204 > .product-img > img,
+#products > article.product.product-id-204:hover > .product-img > img {
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  filter:none!important;background:transparent!important;mix-blend-mode:normal!important;
+  object-fit:contain!important;
+}
+#products > article.product.product-id-204 > .product-body,
+#products > article.product.product-id-204 .beauty-options,
+#products > article.product.product-id-204 .beauty-option,
+#products > article.product.product-id-204 .bicolor-color-preview,
+#products > article.product.product-id-204 .bicolor-gallery,
+#products > article.product.product-id-204 .product-bottom {
+  background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;
+}
+#products > article.product.product-id-204 > .product-body {
+  padding:10px 0 0!important;
+}
+#products > article.product.product-id-204 h3,
+#products > article.product.product-id-204 label,
+#products > article.product.product-id-204 .bicolor-selected-label,
+#products > article.product.product-id-204 .quantity-label {
+  color:#fff!important;text-shadow:0 1px 3px #000!important;
+}
+#products > article.product.product-id-204 .color-select {
+  color:#111!important;background:#fff!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  border-radius:0!important;outline:none!important;filter:none!important;transform:none!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb > img {
+  border:0!important;border-radius:0!important;filter:none!important;background:transparent!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb.is-selected,
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb:focus-visible {
+  outline:2px solid #c7fa00!important;outline-offset:2px!important;box-shadow:0 0 6px #c7fa00!important;
+}
+</style>
+<style id="fenua-motocross-204-final">
+#products > article.product.product-id-204 {
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;justify-self:stretch!important;
+  height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;
+}
+#products > article.product.product-id-204 > .product-img {
+  overflow:hidden!important;max-height:none!important;min-height:0!important;
+  border-radius:0!important;
+}
+#products > article.product.product-id-204 > .product-body {
+  flex:1 1 auto!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;
+  overflow:visible!important;gap:7px!important;
+}
+#products > article.product.product-id-204 h3 {
+  font-size:16px!important;line-height:1.25!important;white-space:normal!important;
+  max-height:none!important;overflow:visible!important;
+}
+#products > article.product.product-id-204 .color-select {
+  width:100%!important;min-height:36px!important;height:auto!important;
+  color:#111!important;-webkit-text-fill-color:#111!important;
+}
+#products > article.product.product-id-204 .bicolor-show-colors {
+  display:block!important;padding:9px 12px!important;min-height:36px!important;
+  font-size:12px!important;border:1px solid #c7fa00!important;border-radius:22px!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb::before {
+  content:none!important;display:none!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb {
+  aspect-ratio:1 / 1!important; height:auto!important;
+}
+#products > article.product.product-id-204 .bicolor-gallery > button.bicolor-thumb > img {
+  position:static!important;width:100%!important;height:auto!important;aspect-ratio:1 / 1!important;
+}
+#products > article.product.product-id-204 .product-bottom {
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px!important;width:100%!important;
+  padding:6px 0 0!important;margin-top:auto!important;
+}
+#products > article.product.product-id-204 .product-bottom > strong {
+  display:inline-block!important;color:white!important;background:#000!important;border-radius:24px!important;
+  max-width:none!important;white-space:nowrap!important;padding:8px 12px!important;font-size:18px!important;
+}
+#products > article.product.product-id-204 .product-bottom > button {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 1 auto!important;width:auto!important;min-width:0!important;min-height:36px!important;
+  background:#000!important;color:white!important;border:0!important;border-radius:24px!important;
+  box-shadow:none!important;padding:9px 14px!important;font-size:11px!important;
+}
+#products > article.product.product-id-204 .quantity-control {background:transparent!important;}
+#products > article.product.product-id-204 .product-favorite {
+  position:absolute!important;top:8px!important;right:8px!important;z-index:20!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  padding:0!important;border:0!important;border-radius:50%!important;background:#fff!important;
+  color:#101820!important;font-size:25px!important;line-height:1!important;cursor:pointer!important;
+}
+#products > article.product.product-id-204 .product-favorite.is-active {color:#ed145b!important;}
+@media(max-width:700px) {
+ #products > article.product.product-id-204 h3 {font-size:13px!important;}
+ #products > article.product.product-id-204 .product-bottom > strong {font-size:14px!important;padding:6px 9px!important;}
+ #products > article.product.product-id-204 .product-bottom > button {font-size:10px!important;padding:8px 10px!important;}
+}
+</style>
+<style id="fenua-motocross-204-stepper">
+#products > article.product.product-id-204 .quantity-control {
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;
+}
+#products > article.product.product-id-204 .quantity-buttons .qty-btn {
+  border-color:#c7fa00!important;box-shadow:0 0 7px rgba(199,250,0,.35)!important;
+}
+</style>
 </body>
 </html>
