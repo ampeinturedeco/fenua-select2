@@ -299,4 +299,18 @@ window.FENUA_PRODUCTS = [
     { name: "Verte", image: "images/montre-sport-verte.webp" }
   ]
 },
+{
+  id: 217,
+  cat: "Bijoux",
+  subcat: "Colliers",
+  brand: "FENUA SELECT",
+  name: "Collier croix Fast And Furious",
+  desc: "",
+  price: 1000,
+  image: "images/collier-croix-fast-furious-2-coloris.webp",
+  colors: [
+    { name: "Argenté", image: "images/collier-croix-fast-furious-argent.webp" },
+    { name: "Or", image: "images/collier-croix-fast-furious-or.webp" }
+  ]
+},
 ];
