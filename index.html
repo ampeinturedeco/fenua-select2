@@ -1449,7 +1449,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <div class="categories main-categories" aria-label="Catégories principales">
     <button type="button" aria-label="Lunettes" onclick="window.location.href='lunettes.html'"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 18h5l3 14h9l4-10h3l4 10h9l3-14h4M9 18l2-5h26l2 5M21 22h6"/></svg></span><span class="category-label">Lunettes</span></button>
     <button type="button" onclick="setCategory('Casquettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 28c1-11 8-18 17-18 8 0 13 6 14 15l5 4c-7 4-16 6-26 4-5-1-9-2-12-5zM8 28c8 2 18 1 27-3M24 11v8"/></svg></span><span class="category-label">Casquettes</span></button>
-    <button type="button" onclick="setCategory('Vêtements',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements</span></button>
+    <button type="button" id="category-vetements" aria-label="Vêtements – bientôt disponible" onclick="setCategory('Vêtements',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements</span><span id="vetements-bientot-badge" class="category-coming-soon" aria-hidden="true">BIENTÔT</span></button>
     <button type="button" onclick="setCategory('Montres connectées',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
     <button type="button" class="category-bijoux" aria-label="Bijoux" onclick="setCategory('Bijoux',this)"><span class="category-label">Bijoux</span></button>
   </div>
@@ -1945,6 +1945,26 @@ function renderProducts(){
   const q = searchEl ? searchEl.value.toLowerCase().trim() : "";
   const activeCategory = catalogFilterCategory || category;
 
+  // La mention disparaît automatiquement dès qu'un vêtement rejoint le catalogue.
+  const clothingComingSoon = !products.some(p => p.cat === "Vêtements");
+  const clothingBadge = document.getElementById("vetements-bientot-badge");
+  const clothingButton = document.getElementById("category-vetements");
+  if (clothingBadge) clothingBadge.hidden = !clothingComingSoon;
+  if (clothingButton) clothingButton.setAttribute("aria-label", clothingComingSoon ? "Vêtements – bientôt disponible" : "Vêtements");
+  if (activeCategory === "Vêtements" && clothingComingSoon) {
+    const clothingFilters = document.getElementById("clothing-subcategories");
+    if (clothingFilters) clothingFilters.hidden = true;
+    const grid = document.getElementById("products");
+    if (grid) grid.innerHTML = '<div class="catalog-empty-prompt clothing-coming-soon" role="status"><strong>Bientôt disponible</strong><span>Notre collection de vêtements arrive prochainement.</span></div>';
+    const count = document.getElementById("catalog-result-count");
+    if (count) count.textContent = "Bientôt disponible";
+    ["pagination-top", "pagination-bottom"].forEach(id => {
+      const pagination = document.getElementById(id);
+      if (pagination) pagination.innerHTML = "";
+    });
+    return;
+  }
+
   // Aucun produit ni image avant que le visiteur choisisse une catégorie.
   if (!activeCategory) {
     const productsContainer=document.getElementById('products');
@@ -2357,7 +2377,7 @@ function renderProducts(){
         <!-- ===== PRIX / QUANTITÉ / AJOUTER ===== -->
         ${quantityControls}
 
-   <div class="product-bottom${p.cat === "Casquettes" ? " casquettes-price-row" : ""}">
+   <div class="product-bottom">
 
   <strong id="price-${p.id}">${money(firstPrice)}</strong>
 
@@ -6981,49 +7001,36 @@ document.addEventListener("DOMContentLoaded", function () {
 #products > article.product.product-id-217 > .product-img > img {cursor:zoom-in!important;}
 #products > article.product.product-id-217 .bicolor-thumb > img {transform:none!important;scale:1!important;}
 </style>
-<style id="fenua-casquettes-prix-ajouter-uniformes">
-/* Même présentation prix / Ajouter que les cartes lunettes, montres et bijoux. */
-#products > article.product.product .product-bottom.casquettes-price-row {
-  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
-  align-items:center!important;justify-content:space-between!important;
-  gap:8px!important;width:100%!important;min-width:0!important;
-  padding:6px 0 0!important;margin-top:auto!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
+<style id="fenua-vetements-bientot">
+#boutique .categories.main-categories > #category-vetements > .category-coming-soon {
+  display:inline-flex!important;position:absolute!important;top:7%!important;right:5%!important;
+  z-index:5!important;align-items:center!important;justify-content:center!important;
+  padding:7px 12px!important;max-width:70%!important;box-sizing:border-box!important;
+  border:1px solid #5bf8ee!important;border-radius:999px!important;
+  background:#07262a!important;color:#e9fffd!important;
+  -webkit-text-fill-color:#e9fffd!important;
+  box-shadow:0 0 12px rgba(68,255,241,.5)!important;
+  font-size:clamp(10px,1.15vw,16px)!important;font-weight:900!important;
+  line-height:1.1!important;letter-spacing:1px!important;text-shadow:none!important;
+  white-space:nowrap!important;pointer-events:none!important;
 }
-#products > article.product.product .product-bottom.casquettes-price-row > strong {
-  display:inline-block!important;flex:0 1 auto!important;width:auto!important;
-  min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
-  align-self:center!important;text-align:center!important;margin:0!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-  background:#000!important;border:0!important;border-radius:24px!important;
-  box-shadow:none!important;text-shadow:none!important;
-  white-space:nowrap!important;padding:8px 12px!important;font-size:18px!important;
-  line-height:1.2!important;font-weight:900!important;
+#boutique .categories.main-categories > #category-vetements > .category-coming-soon[hidden] {
+  display:none!important;
 }
-#products > article.product.product .product-bottom.casquettes-price-row > button {
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;
-  height:auto!important;min-height:36px!important;align-self:center!important;
-  position:static!important;margin:0!important;box-sizing:border-box!important;
-  color:#fff!important;-webkit-text-fill-color:#fff!important;
-  background:#000!important;border:0!important;border-radius:24px!important;
-  box-shadow:none!important;text-shadow:none!important;
-  padding:9px 14px!important;font-size:11px!important;line-height:1.2!important;
-  font-weight:900!important;letter-spacing:normal!important;text-align:center!important;
+#products > .clothing-coming-soon {
+  grid-column:1/-1!important;text-align:center!important;
+  padding:34px 16px!important;border-color:rgba(68,255,241,.5)!important;
+  box-shadow:0 0 20px rgba(68,255,241,.09)!important;
 }
-#products > article.product.product .product-bottom.casquettes-price-row > button:not(:disabled):hover {
-  filter:brightness(1.12)!important;box-shadow:none!important;
+#products > .clothing-coming-soon strong {
+  display:block;font-size:clamp(19px,3vw,27px);color:#9dfff8;margin-bottom:8px;
 }
-#products > article.product.product .product-bottom.casquettes-price-row > button:disabled {
-  background:#687982!important;color:#fff!important;cursor:not-allowed!important;
-  white-space:normal!important;
+#products > .clothing-coming-soon span {
+  display:block;color:#d6e6f2;font-size:14px;
 }
-@media(max-width:700px) {
-  #products > article.product.product .product-bottom.casquettes-price-row > strong {
-    font-size:14px!important;padding:6px 9px!important;
-  }
-  #products > article.product.product .product-bottom.casquettes-price-row > button {
-    font-size:10px!important;padding:8px 10px!important;
+@media(max-width:560px) {
+  #boutique .categories.main-categories > #category-vetements > .category-coming-soon {
+    padding:5px 8px!important;font-size:10px!important;letter-spacing:.6px!important;
   }
 }
 </style>
