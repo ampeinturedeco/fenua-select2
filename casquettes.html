@@ -5306,7 +5306,7 @@ document.addEventListener('keydown', event => { if(event.key === 'Escape') close
 </style>
 
 <style id="fenua-casquettes-design-lunettes">
-#products.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;align-items:start!important;max-width:1100px;margin-inline:auto!important}
+#products.grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important;max-width:none!important;margin-inline:auto!important}
 #products.grid article.product{display:flex!important;flex-direction:column!important;position:relative!important;height:auto!important;min-height:0!important;max-height:none!important;border:0!important;border-radius:0!important;clip-path:none!important;background:transparent!important;box-shadow:none!important;color:white!important;overflow:visible!important;transform:none!important;padding:0!important}
 #products.grid article.product::before{display:none!important}
 #products.grid article.product > .product-img{position:relative!important;flex:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:hidden!important}
@@ -5336,4 +5336,12 @@ document.addEventListener('keydown', event => { if(event.key === 'Escape') close
 #products.grid article.product button.product-favorite{position:absolute!important;top:9px!important;right:9px!important;background:white!important;color:#111!important;border-radius:50%!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;padding:0!important;font-size:28px!important;z-index:20!important}
 #products.grid article.product button.product-favorite.is-active{color:#ed145b!important}
 @media(max-width:600px){#products.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 10px!important}#products.grid article.product > .product-body{gap:8px!important}#products.grid article.product .quantity-control{gap:5px!important;flex-wrap:wrap!important}#products.grid article.product .quantity-label{font-size:11px!important}#products.grid article.product .qty-btn{width:30px!important;height:32px!important;min-width:30px!important;font-size:19px!important}#products.grid article.product .qty-value{min-width:24px!important;height:30px!important;font-size:15px!important}#products.grid article.product .product-bottom > strong,#products.grid article.product .product-bottom > button{padding:8px!important;min-height:34px!important}#products.grid article.product .product-bottom > button{font-size:9px!important}#products.grid article.product .product-bottom > strong{font-size:13px!important}#products.grid article.product .bicolor-selected-label,#products.grid article.product button.bicolor-show-colors{font-size:11px!important}#products.grid article.product button.product-favorite{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;font-size:23px!important}}
+</style>
+
+<style id="caps-size-match">
+#products.grid article.product{box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;justify-self:stretch!important;grid-column:auto!important}
+#products.grid article.product > .product-img{aspect-ratio:1/1!important;height:auto!important;flex:0 0 auto!important}
+@media(max-width:1050px){#products.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}}
+@media(max-width:700px){#products.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+@media(max-width:360px){#products.grid{gap:8px!important}}
 </style>
