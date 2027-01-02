@@ -2377,7 +2377,7 @@ function renderProducts(){
         <!-- ===== PRIX / QUANTITÉ / AJOUTER ===== -->
         ${quantityControls}
 
-   <div class="product-bottom">
+   <div class="product-bottom${p.cat === "Casquettes" ? " casquettes-price-row" : ""}">
 
   <strong id="price-${p.id}">${money(firstPrice)}</strong>
 
@@ -7031,6 +7031,52 @@ document.addEventListener("DOMContentLoaded", function () {
 @media(max-width:560px) {
   #boutique .categories.main-categories > #category-vetements > .category-coming-soon {
     padding:5px 8px!important;font-size:10px!important;letter-spacing:.6px!important;
+  }
+}
+</style>
+<style id="fenua-casquettes-prix-ajouter-uniformes">
+/* Même présentation prix / Ajouter que les cartes lunettes, montres et bijoux. */
+#products > article.product.product .product-bottom.casquettes-price-row {
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;width:100%!important;min-width:0!important;
+  padding:6px 0 0!important;margin-top:auto!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#products > article.product.product .product-bottom.casquettes-price-row > strong {
+  display:inline-block!important;flex:0 1 auto!important;width:auto!important;
+  min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+  align-self:center!important;text-align:center!important;margin:0!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#000!important;border:0!important;border-radius:24px!important;
+  box-shadow:none!important;text-shadow:none!important;
+  white-space:nowrap!important;padding:8px 12px!important;font-size:18px!important;
+  line-height:1.2!important;font-weight:900!important;
+}
+#products > article.product.product .product-bottom.casquettes-price-row > button {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;min-height:36px!important;align-self:center!important;
+  position:static!important;margin:0!important;box-sizing:border-box!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#000!important;border:0!important;border-radius:24px!important;
+  box-shadow:none!important;text-shadow:none!important;
+  padding:9px 14px!important;font-size:11px!important;line-height:1.2!important;
+  font-weight:900!important;letter-spacing:normal!important;text-align:center!important;
+}
+#products > article.product.product .product-bottom.casquettes-price-row > button:not(:disabled):hover {
+  filter:brightness(1.12)!important;box-shadow:none!important;
+}
+#products > article.product.product .product-bottom.casquettes-price-row > button:disabled {
+  background:#687982!important;color:#fff!important;cursor:not-allowed!important;
+  white-space:normal!important;
+}
+@media(max-width:700px) {
+  #products > article.product.product .product-bottom.casquettes-price-row > strong {
+    font-size:14px!important;padding:6px 9px!important;
+  }
+  #products > article.product.product .product-bottom.casquettes-price-row > button {
+    font-size:10px!important;padding:8px 10px!important;
   }
 }
 </style>
