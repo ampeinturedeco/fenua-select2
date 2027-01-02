@@ -178,7 +178,7 @@ window.FENUA_PRODUCTS = [
   brand: "VOLCOM",
   name: "Casquette VOLCOM Trucker",
   desc: "",
-  price: 2000,
+  price: 2500,
   image: "images/volcom_trucker_collection.webp",
   colors: [
     { name: "Bleu", image: "images/volcom_street_nocturne_bleu.webp" },
