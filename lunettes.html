@@ -6846,5 +6846,16 @@ document.addEventListener('keydown', event => { if(event.key === 'Escape') close
 #commande .payment-option input{accent-color:#22e6ed}
 @media(max-width:600px){#commande .payment-global{margin-bottom:22px}#commande .payment-methods{gap:8px}#commande .payment-method-badge{flex-direction:column;gap:7px;min-height:88px;padding:10px 5px;font-size:13px;text-align:center}#commande .payment-icon{width:30px;height:30px}#commande .payment-option{grid-template-columns:22px 30px minmax(0,1fr);gap:9px}}
 </style>
+
+<style id="fenua-quantites-couleur-uniforme">
+/* Tous les boutons de quantite utilisent le meme bleu nuit et cyan. */
+#products > article.product.catalogue-quantity-enabled .quantity-buttons button.qty-btn {
+  background:#071a2d!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border:1px solid #20eaff!important;
+  box-shadow:0 0 7px rgba(32,234,255,.3)!important;
+}
+</style>
 </body>
 </html>
