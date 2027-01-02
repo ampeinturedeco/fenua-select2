@@ -178,7 +178,7 @@ window.FENUA_PRODUCTS = [
   brand: "VOLCOM",
   name: "Casquette VOLCOM Trucker",
   desc: "",
-  price: 2500,
+  price: 2000,
   image: "images/volcom_trucker_collection.webp",
   colors: [
     { name: "Bleu", image: "images/volcom_street_nocturne_bleu.webp" },
@@ -274,7 +274,7 @@ window.FENUA_PRODUCTS = [
   cat: "Montres connectées",
   subcat: "Montres connectées",
   brand: "FENUA SELECT",
-  name: "Montre connectée H9 PRO MAX",
+  name: "Montre connectée",
   desc: "Appels Bluetooth, notifications, suivi santé et sport au poignet ! Écran tactile 2,01″, compatible Android et iOS, jusqu’à 2 jours d’autonomie.",
   price: 5500,
   image: "images/montre-connectee-3-coloris.webp",
@@ -282,6 +282,21 @@ window.FENUA_PRODUCTS = [
     { name: "Argentée", image: "images/montre-connectee-argentee.webp" },
     { name: "Noire", image: "images/montre-connectee-noire.webp" },
     { name: "Rose", image: "images/montre-connectee-rose.webp" }
+  ]
+},
+{
+  id: 216,
+  cat: "Montres connectées",
+  subcat: "Montres connectées",
+  brand: "FENUA SELECT",
+  name: "Montre Connectée Sport",
+  desc: "Écran 2,01″, appels Bluetooth, assistant vocal, suivi santé, sport et sommeil. Bracelet interchangeable, fonction lampe de poche et jusqu’à 3 jours d’autonomie. Compatible Android et iOS.",
+  price: 7500,
+  image: "images/montre-sport-3-coloris.webp",
+  colors: [
+    { name: "Marron", image: "images/montre-sport-marron.webp" },
+    { name: "Noire", image: "images/montre-sport-noire.webp" },
+    { name: "Verte", image: "images/montre-sport-verte.webp" }
   ]
 },
 ];
