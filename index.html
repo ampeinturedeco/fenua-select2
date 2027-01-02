@@ -1451,6 +1451,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <button type="button" onclick="setCategory('Casquettes',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 28c1-11 8-18 17-18 8 0 13 6 14 15l5 4c-7 4-16 6-26 4-5-1-9-2-12-5zM8 28c8 2 18 1 27-3M24 11v8"/></svg></span><span class="category-label">Casquettes</span></button>
     <button type="button" onclick="setCategory('Vêtements',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 7l9 5 9-5 11 8-6 9-5-3v20H15V21l-5 3-6-9 11-8z"/></svg></span><span class="category-label">Vêtements</span></button>
     <button type="button" onclick="setCategory('Montres connectées',this)"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="3"/><path d="M20 9h8M22 38h4"/></svg></span><span class="category-label">Montres connectées</span></button>
+    <button type="button" class="category-bijoux" aria-label="Bijoux" onclick="setCategory('Bijoux',this)"><span class="category-label">Bijoux</span></button>
   </div>
 
   <div id="caps-subcategories" class="categories jewelry-audience-filters" aria-label="Marques de casquettes" hidden>
@@ -1474,6 +1475,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <option value="Casquettes">🧢 Casquettes</option>
           <option value="Vêtements">👕 Vêtements</option>
           <option value="Montres connectées">📱 Montres connectées</option>
+          <option value="Bijoux">💎 Bijoux</option>
         </select>
       </label>
 
@@ -3956,7 +3958,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const brandButton=[...document.querySelectorAll("#lunettes-subcategories button")].find(b=>b.textContent.trim().toLowerCase()===brand.toLowerCase());
       if(brandButton) setCatalogSubcategory(brand,brandButton);
     }
-  } else if(cat === "Montres connectées"){
+  } else if(cat === "Montres connectées" || cat === "Bijoux"){
     const button=[...document.querySelectorAll(".main-categories button")].find(b=>b.textContent.trim()===cat);
     setCategory(cat,button || null);
   }
@@ -6774,6 +6776,23 @@ document.addEventListener("DOMContentLoaded", function () {
   -webkit-text-fill-color:#fff!important;
   border:1px solid #20eaff!important;
   box-shadow:0 0 7px rgba(32,234,255,.3)!important;
+}
+</style>
+<style id="fenua-categorie-bijoux">
+/* Cinq visuels carres de categories. */
+#boutique .categories.main-categories {grid-template-columns:repeat(5,minmax(0,1fr))!important;}
+#boutique .categories.main-categories > button.category-bijoux {
+  background:#241900 url("images/categorie-bijoux.webp") center/cover no-repeat!important;
+  aspect-ratio:1/1!important;
+}
+@media(max-width:900px){
+  #boutique .categories.main-categories {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  #boutique .categories.main-categories > button.category-bijoux {
+    grid-column:1/-1!important;justify-self:center!important;width:calc((100% - 12px)/2)!important;
+  }
+}
+@media(max-width:560px){
+  #boutique .categories.main-categories > button.category-bijoux {width:calc((100% - 9px)/2)!important;}
 }
 </style>
 </body>
