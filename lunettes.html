@@ -1989,7 +1989,34 @@ let jewelryAudience="";
 let beautyAudience="";
 let catalogSubcategory="";
 let sunglassesBrand="";
-let cart=[];
+// Panier commun aux pages du catalogue (aucune donnee client enregistree).
+const FENUA_CART_KEY = "fenuaSelectCartV1";
+let fenuaCartStorageAvailable = true;
+function readFenuaCart(){
+  if(!fenuaCartStorageAvailable) return null;
+  try {
+    const value = localStorage.getItem(FENUA_CART_KEY);
+    if(value === null) return [];
+    const list = JSON.parse(value);
+    if(!Array.isArray(list)) return null;
+    return list.filter(item => item && typeof item.cartId === "string" &&
+      Number.isFinite(item.price) && item.price >= 0 &&
+      Number.isInteger(item.qty) && item.qty > 0);
+  } catch(error) {
+    fenuaCartStorageAvailable = false;
+    return null;
+  }
+}
+let cart = readFenuaCart() || [];
+function refreshFenuaCart(){
+  const stored = readFenuaCart();
+  if(stored !== null) cart = stored;
+}
+function saveFenuaCart(){
+  if(!fenuaCartStorageAvailable) return;
+  try { localStorage.setItem(FENUA_CART_KEY, JSON.stringify(cart)); }
+  catch(error) { fenuaCartStorageAvailable = false; }
+}
 let currentPage=1;
 const productsPerPage=8;
 const outOfStockIds = new Set([1, 2, 3, 4, 29, 30, 31, 32, 33, 34, 35, 147]);
@@ -2743,6 +2770,7 @@ function updateStoragePrice(id){
 
 
 function add(id){
+  refreshFenuaCart();
 
   const p = products.find(x => x.id === id);
 
@@ -2906,6 +2934,7 @@ function add(id){
   }
 
 
+  saveFenuaCart();
   updateCart();
 
   // Ouvre automatiquement le panier après l'ajout d'un produit.
@@ -2914,8 +2943,9 @@ function add(id){
 
 
 function removeFromCart(cartId){
-
+  refreshFenuaCart();
   cart = cart.filter(x => x.cartId !== cartId);
+  saveFenuaCart();
 
   updateCart();
   openCart();
@@ -3026,7 +3056,7 @@ function updateCart(){
 
           <span>
 
-            <strong>${x.name}</strong> <button type="button" class="cart-delete-btn" onclick="removeFromCart(${x.cartId})" aria-label="Supprimer ${x.name}">🗑️ Supprimer</button>
+            <strong>${x.name}</strong> <button type="button" class="cart-delete-btn" onclick="removeFromCart(decodeURIComponent('${encodeURIComponent(x.cartId).replace(/'/g, "%27")}'))" aria-label="Supprimer ${x.name}">🗑️ Supprimer</button>
             × ${x.qty}
 
             ${
@@ -3091,6 +3121,8 @@ function updateCart(){
 
 
 function openCart(){
+  refreshFenuaCart();
+  updateCart();
 
   const productsTotal =
     cart.reduce(
@@ -3171,7 +3203,7 @@ function openCart(){
           <button
             type="button"
             class="remove-cart-btn"
-            onclick="removeFromCart('${x.cartId}')">
+            onclick="removeFromCart(decodeURIComponent('${encodeURIComponent(x.cartId).replace(/'/g, "%27")}'))">
             🗑️ Supprimer
           </button>
 
@@ -3218,6 +3250,7 @@ async function sendOrderToGoogleSheets(payload){
 function sendOrder(e){
 
   e.preventDefault();
+  refreshFenuaCart();
 
   if(!cart.length){
     alert("Ajoute au moins un produit au panier.");
@@ -3469,6 +3502,7 @@ const internalOrder = {
     );
 
     cart.length = 0;
+    saveFenuaCart();
 
     updateCart();
 
@@ -3509,6 +3543,17 @@ if(addressForDelivery){
 // Au chargement, la boutique reste vide jusqu'au choix d'une catégorie.
 renderProducts();
 updateCart();
+// Recharger aussi apres un retour arriere et une modification dans un autre onglet.
+function syncFenuaCart(){
+  refreshFenuaCart();
+  updateCart();
+  const modal = document.getElementById("cartModal");
+  if(modal && modal.classList.contains("show")) openCart();
+}
+window.addEventListener("pageshow", syncFenuaCart);
+window.addEventListener("storage", function(event){
+  if(event.key === FENUA_CART_KEY || event.key === null) syncFenuaCart();
+});
 </script>
 <style id="catalog-empty-prompt-style">
 .catalog-empty-prompt{grid-column:1/-1;text-align:center;padding:32px 18px;margin:8px 0 18px;border:1px dashed rgba(53,217,255,.42);border-radius:14px;background:rgba(7,15,24,.78);color:#dbeafe;font-size:16px;font-weight:800}
